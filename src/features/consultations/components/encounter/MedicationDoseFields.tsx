@@ -3,7 +3,7 @@ import { MedicationFrequencyField } from '@/features/patient-medications'
 import type { MedicationScheduleState } from '../../hooks/useMedicationSchedule'
 
 type MedicationDoseFieldsProps = {
-  schedule: MedicationScheduleState
+  schedule: Pick<MedicationScheduleState, 'values' | 'set'>
 }
 
 // Esquema del medicamento en edición. Cada campo conserva un ancho
@@ -29,8 +29,8 @@ export function MedicationDoseFields({
           sx={{ flex: '2 1 220px', minWidth: 180 }}
         />
       </Stack>
-      <TextField size="small" label="Nota de frecuencia (opcional)" multiline minRows={2} value={values.frequencyNotes} onChange={(event) => set({ frequencyNotes: event.target.value })} slotProps={{ htmlInput: { maxLength: 500 } }} />
-      <TextField size="small" label="Duración" placeholder="Ej. 7 días o uso continuo" value={values.duration} onChange={(event) => set({ duration: event.target.value })} />
+      <TextField size="small" label="Nota de frecuencia (opcional)" multiline minRows={2} value={values.frequencyNotes ?? ''} onChange={(event) => set({ frequencyNotes: event.target.value })} slotProps={{ htmlInput: { maxLength: 500 } }} />
+      <TextField size="small" label="Duración" placeholder="Ej. 7 días o uso continuo" value={values.duration ?? ''} onChange={(event) => set({ duration: event.target.value })} />
     </Stack>
   )
 }

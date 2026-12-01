@@ -1,7 +1,7 @@
 import EventAvailableIcon from '@mui/icons-material/EventAvailable'
 import EventBusyOutlinedIcon from '@mui/icons-material/EventBusyOutlined'
 import { AppButton } from '@/components/AppButton'
-import { canViewAllAppointments, useMe } from '@/features/identity'
+import { canConfirmAppointments, useMe } from '@/features/identity'
 import { useUpdateAppointment } from '../hooks/useAppointmentMutations'
 import type { Appointment } from '../types'
 
@@ -9,13 +9,14 @@ type ConfirmAppointmentButtonProps = {
   appointment: Appointment
 }
 
-// Recepción/administración confirma la cita: solo entonces aparece en la
-// lista del médico. También se puede quitar la confirmación.
+// Recepción/administración (o quien creó la cita) la confirma: solo entonces
+// aparece en la lista del médico. También se puede quitar la confirmación.
 export function ConfirmAppointmentButton({ appointment }: ConfirmAppointmentButtonProps) {
   const { data: me } = useMe()
   const update = useUpdateAppointment()
 
-  if (!canViewAllAppointments(me)) return null
+  const isCreator = me != null && appointment.createdBy === me.id && me.permissions.includes('citas:update')
+  if (!canConfirmAppointments(me) && !isCreator) return null
 
   if (appointment.status === 'scheduled') {
     return (
@@ -34,13 +35,13 @@ export function ConfirmAppointmentButton({ appointment }: ConfirmAppointmentButt
   if (appointment.status === 'confirmed') {
     return (
       <AppButton
-        variant="text"
+        variant="outlined"
         color="inherit"
         startIcon={<EventBusyOutlinedIcon sx={{ fontSize: 18 }} />}
         loading={update.isPending}
         onClick={() => update.mutate({ id: appointment.id, payload: { status: 'scheduled' } })}
       >
-        Quitar confirmación (el médico deja de verla)
+        Quitar confirmación
       </AppButton>
     )
   }

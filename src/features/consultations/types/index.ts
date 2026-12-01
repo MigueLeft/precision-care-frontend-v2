@@ -1,3 +1,5 @@
+import type { PhysicalExam } from '@/features/physical-exam'
+
 export type ConsultationStatus = 'in_progress' | 'completed'
 
 export type VisitType = 'first' | 'subsequent'
@@ -43,6 +45,7 @@ export interface Consultation {
   treatmentPlan: string | null
   evolution: string | null
   problems: ConsultationProblems | null
+  physicalExam: PhysicalExam | null
   status: ConsultationStatus
   visitType: VisitType
   // Adjuntado por GET /consultations/patient/:patientId
@@ -164,6 +167,13 @@ export interface ConsultationAllergy {
   reaction: string | null
   onsetYear: number | null
   createdAt: string
+}
+
+// Editar una alergia (el agente no cambia); null borra reacción o año.
+export interface UpdateAllergyInput {
+  severityId?: number
+  reaction?: string | null
+  onsetYear?: number | null
 }
 
 export interface AddAllergyInput {
@@ -338,6 +348,35 @@ export interface IntakeLandingResult {
 
 // Resultado de recalcular el scoring del IM1 (estilo de vida y demás
 // mapeos) con las respuestas ya guardadas por el paciente.
+// Pregunta del IM1 que falta para un componente del Life's Essential 8 y que
+// se puede completar desde la consulta (GET /consultations/:id/lifestyle/pending).
+export type LifestyleClinicalTarget =
+  | { kind: 'anthropometry'; field: 'weightKg' | 'heightCm' | 'systolicBp' | 'diastolicBp' }
+  | { kind: 'lab'; loinc: string }
+
+export interface PendingLifestyleQuestion {
+  questionId: number
+  component: string
+  componentLabel: string
+  text: string
+  type: 'numeric' | 'boolean' | 'single_choice'
+  options: { id: number; text: string }[]
+  target: LifestyleClinicalTarget | null
+  suggestedValue: number | null
+}
+
+export interface LifestylePending {
+  intakeResponseId: number | null
+  questions: PendingLifestyleQuestion[]
+}
+
+export interface LifestyleAnswerInput {
+  questionId: number
+  numericValue?: number
+  booleanValue?: boolean
+  optionId?: number
+}
+
 export interface RecalculateLifestyleResult {
   mappingId: number
   scoringType: string
