@@ -5,7 +5,12 @@ import { AppButton } from '@/components/AppButton'
 import { hasPermission } from '@/features/identity'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
-import { canViewAllAppointments, useMe, useSpecialistsLookup } from '@/features/identity'
+import {
+  canViewAllAppointments,
+  canViewUnconfirmedAppointments,
+  useMe,
+  useSpecialistsLookup,
+} from '@/features/identity'
 import { useAppointments } from '../hooks/useAppointments'
 import { useCalendarNavigation } from '../hooks/useCalendarNavigation'
 import {
@@ -49,10 +54,13 @@ export function AppointmentsPage() {
 
   const editing = appointments.find((a) => a.id === editingId) ?? null
   const canViewAll = canViewAllAppointments(me)
+  const canViewUnconfirmed = canViewUnconfirmedAppointments(me)
   const isCalendar = calendar.view !== 'list'
   const filtered = filterAppointments(appointments, filters, {
     mySpecialistId: me?.specialistId ?? null,
+    myUserId: me?.id ?? null,
     restrictToMine: !canViewAll,
+    hideUnconfirmed: !canViewUnconfirmed,
     range: calendar.range,
   })
   const updateFilters = (patch: Partial<AppointmentFilters>) => setFilters((prev) => ({ ...prev, ...patch }))
@@ -89,6 +97,7 @@ export function AppointmentsPage() {
         filters={filters}
         specialists={specialists}
         isSpecialist={!canViewAll}
+        showConfirmationFilter={canViewUnconfirmed}
         showDateRange={!isCalendar}
         onChange={updateFilters}
       />
@@ -121,6 +130,7 @@ export function AppointmentsPage() {
       </QueryBoundary>
 
       <AppointmentFormModal
+        priceLocked={!!editing?.paidAt}
         open={createDraft !== null || editingId !== null}
         mode={editingId ? 'edit' : 'create'}
         initialValues={editing ? mapAppointmentToForm(editing) : (createDraft ?? undefined)}

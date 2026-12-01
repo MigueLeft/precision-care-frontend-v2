@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as MobileRouteRouteImport } from './routes/_mobile/route'
 import { Route as AuthRouteRouteImport } from './routes/_auth/route'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
@@ -23,8 +24,11 @@ import { Route as AppMiCuentaRouteImport } from './routes/_app/mi-cuenta'
 import { Route as AppIngresablesRouteImport } from './routes/_app/ingresables'
 import { Route as AppEspecialistasRouteImport } from './routes/_app/especialistas'
 import { Route as AppEntregablesRouteImport } from './routes/_app/entregables'
+import { Route as AppContabilidadRouteImport } from './routes/_app/contabilidad'
 import { Route as AppCitasRouteImport } from './routes/_app/citas'
 import { Route as AppCatalogosRouteImport } from './routes/_app/catalogos'
+import { Route as MobileAgendaIndexRouteImport } from './routes/_mobile/agenda/index'
+import { Route as MobileAgendaPacientesRouteImport } from './routes/_mobile/agenda/pacientes'
 import { Route as AppIngresablesIdRouteImport } from './routes/_app/ingresables_.$id'
 import { Route as AppEspecialistasNuevoRouteImport } from './routes/_app/especialistas_.nuevo'
 import { Route as AppEspecialistasSpecialistIdRouteImport } from './routes/_app/especialistas_.$specialistId'
@@ -32,6 +36,8 @@ import { Route as AppConsultasConsultationIdRouteImport } from './routes/_app/co
 import { Route as AppPacientesPatientIdRouteRouteImport } from './routes/_app/pacientes_.$patientId/route'
 import { Route as AppPacientesPatientIdIndexRouteImport } from './routes/_app/pacientes_.$patientId/index'
 import { Route as AppPacientesPatientIdSintomasRouteImport } from './routes/_app/pacientes_.$patientId/sintomas'
+import { Route as AppPacientesPatientIdRiesgoHistoricoRouteImport } from './routes/_app/pacientes_.$patientId/riesgo-historico'
+import { Route as AppPacientesPatientIdRiesgoRouteImport } from './routes/_app/pacientes_.$patientId/riesgo'
 import { Route as AppPacientesPatientIdResumenRouteImport } from './routes/_app/pacientes_.$patientId/resumen'
 import { Route as AppPacientesPatientIdParaclinicosRouteImport } from './routes/_app/pacientes_.$patientId/paraclinicos'
 import { Route as AppPacientesPatientIdNotasRouteImport } from './routes/_app/pacientes_.$patientId/notas'
@@ -47,6 +53,10 @@ import { Route as AppPacientesPatientIdAntecedentesRouteImport } from './routes/
 import { Route as AppEspecialistasSpecialistIdEditarRouteImport } from './routes/_app/especialistas_.$specialistId_.editar'
 import { Route as AppCitasAppointmentIdPrecargaRouteImport } from './routes/_app/citas_.$appointmentId_.precarga'
 
+const MobileRouteRoute = MobileRouteRouteImport.update({
+  id: '/_mobile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
@@ -116,6 +126,13 @@ const AppEntregablesRoute = AppEntregablesRouteImport.update({
   path: '/entregables',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppContabilidadRoute = AppContabilidadRouteImport.update({
+  id: '/contabilidad',
+  path: '/contabilidad',
+  getParentRoute: () => AppRouteRoute,
+} as any).lazy(() =>
+  import('./routes/_app/contabilidad.lazy').then((d) => d.Route),
+)
 const AppCitasRoute = AppCitasRouteImport.update({
   id: '/citas',
   path: '/citas',
@@ -125,6 +142,16 @@ const AppCatalogosRoute = AppCatalogosRouteImport.update({
   id: '/catalogos',
   path: '/catalogos',
   getParentRoute: () => AppRouteRoute,
+} as any)
+const MobileAgendaIndexRoute = MobileAgendaIndexRouteImport.update({
+  id: '/agenda/',
+  path: '/agenda/',
+  getParentRoute: () => MobileRouteRoute,
+} as any)
+const MobileAgendaPacientesRoute = MobileAgendaPacientesRouteImport.update({
+  id: '/agenda/pacientes',
+  path: '/agenda/pacientes',
+  getParentRoute: () => MobileRouteRoute,
 } as any)
 const AppIngresablesIdRoute = AppIngresablesIdRouteImport.update({
   id: '/ingresables_/$id',
@@ -164,6 +191,18 @@ const AppPacientesPatientIdSintomasRoute =
   AppPacientesPatientIdSintomasRouteImport.update({
     id: '/sintomas',
     path: '/sintomas',
+    getParentRoute: () => AppPacientesPatientIdRouteRoute,
+  } as any)
+const AppPacientesPatientIdRiesgoHistoricoRoute =
+  AppPacientesPatientIdRiesgoHistoricoRouteImport.update({
+    id: '/riesgo-historico',
+    path: '/riesgo-historico',
+    getParentRoute: () => AppPacientesPatientIdRouteRoute,
+  } as any)
+const AppPacientesPatientIdRiesgoRoute =
+  AppPacientesPatientIdRiesgoRouteImport.update({
+    id: '/riesgo',
+    path: '/riesgo',
     getParentRoute: () => AppPacientesPatientIdRouteRoute,
   } as any)
 const AppPacientesPatientIdResumenRoute =
@@ -255,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/catalogos': typeof AppCatalogosRoute
   '/citas': typeof AppCitasRoute
+  '/contabilidad': typeof AppContabilidadRoute
   '/entregables': typeof AppEntregablesRoute
   '/especialistas': typeof AppEspecialistasRoute
   '/ingresables': typeof AppIngresablesRoute
@@ -271,6 +311,8 @@ export interface FileRoutesByFullPath {
   '/especialistas/$specialistId': typeof AppEspecialistasSpecialistIdRoute
   '/especialistas/nuevo': typeof AppEspecialistasNuevoRoute
   '/ingresables/$id': typeof AppIngresablesIdRoute
+  '/agenda/pacientes': typeof MobileAgendaPacientesRoute
+  '/agenda/': typeof MobileAgendaIndexRoute
   '/citas/$appointmentId/precarga': typeof AppCitasAppointmentIdPrecargaRoute
   '/especialistas/$specialistId/editar': typeof AppEspecialistasSpecialistIdEditarRoute
   '/pacientes/$patientId/antecedentes': typeof AppPacientesPatientIdAntecedentesRoute
@@ -285,6 +327,8 @@ export interface FileRoutesByFullPath {
   '/pacientes/$patientId/notas': typeof AppPacientesPatientIdNotasRoute
   '/pacientes/$patientId/paraclinicos': typeof AppPacientesPatientIdParaclinicosRoute
   '/pacientes/$patientId/resumen': typeof AppPacientesPatientIdResumenRoute
+  '/pacientes/$patientId/riesgo': typeof AppPacientesPatientIdRiesgoRoute
+  '/pacientes/$patientId/riesgo-historico': typeof AppPacientesPatientIdRiesgoHistoricoRoute
   '/pacientes/$patientId/sintomas': typeof AppPacientesPatientIdSintomasRoute
   '/pacientes/$patientId/': typeof AppPacientesPatientIdIndexRoute
 }
@@ -292,6 +336,7 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/catalogos': typeof AppCatalogosRoute
   '/citas': typeof AppCitasRoute
+  '/contabilidad': typeof AppContabilidadRoute
   '/entregables': typeof AppEntregablesRoute
   '/especialistas': typeof AppEspecialistasRoute
   '/ingresables': typeof AppIngresablesRoute
@@ -307,6 +352,8 @@ export interface FileRoutesByTo {
   '/especialistas/$specialistId': typeof AppEspecialistasSpecialistIdRoute
   '/especialistas/nuevo': typeof AppEspecialistasNuevoRoute
   '/ingresables/$id': typeof AppIngresablesIdRoute
+  '/agenda/pacientes': typeof MobileAgendaPacientesRoute
+  '/agenda': typeof MobileAgendaIndexRoute
   '/citas/$appointmentId/precarga': typeof AppCitasAppointmentIdPrecargaRoute
   '/especialistas/$specialistId/editar': typeof AppEspecialistasSpecialistIdEditarRoute
   '/pacientes/$patientId/antecedentes': typeof AppPacientesPatientIdAntecedentesRoute
@@ -321,6 +368,8 @@ export interface FileRoutesByTo {
   '/pacientes/$patientId/notas': typeof AppPacientesPatientIdNotasRoute
   '/pacientes/$patientId/paraclinicos': typeof AppPacientesPatientIdParaclinicosRoute
   '/pacientes/$patientId/resumen': typeof AppPacientesPatientIdResumenRoute
+  '/pacientes/$patientId/riesgo': typeof AppPacientesPatientIdRiesgoRoute
+  '/pacientes/$patientId/riesgo-historico': typeof AppPacientesPatientIdRiesgoHistoricoRoute
   '/pacientes/$patientId/sintomas': typeof AppPacientesPatientIdSintomasRoute
   '/pacientes/$patientId': typeof AppPacientesPatientIdIndexRoute
 }
@@ -328,8 +377,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
   '/_auth': typeof AuthRouteRouteWithChildren
+  '/_mobile': typeof MobileRouteRouteWithChildren
   '/_app/catalogos': typeof AppCatalogosRoute
   '/_app/citas': typeof AppCitasRoute
+  '/_app/contabilidad': typeof AppContabilidadRoute
   '/_app/entregables': typeof AppEntregablesRoute
   '/_app/especialistas': typeof AppEspecialistasRoute
   '/_app/ingresables': typeof AppIngresablesRoute
@@ -347,6 +398,8 @@ export interface FileRoutesById {
   '/_app/especialistas_/$specialistId': typeof AppEspecialistasSpecialistIdRoute
   '/_app/especialistas_/nuevo': typeof AppEspecialistasNuevoRoute
   '/_app/ingresables_/$id': typeof AppIngresablesIdRoute
+  '/_mobile/agenda/pacientes': typeof MobileAgendaPacientesRoute
+  '/_mobile/agenda/': typeof MobileAgendaIndexRoute
   '/_app/citas_/$appointmentId_/precarga': typeof AppCitasAppointmentIdPrecargaRoute
   '/_app/especialistas_/$specialistId_/editar': typeof AppEspecialistasSpecialistIdEditarRoute
   '/_app/pacientes_/$patientId/antecedentes': typeof AppPacientesPatientIdAntecedentesRoute
@@ -361,6 +414,8 @@ export interface FileRoutesById {
   '/_app/pacientes_/$patientId/notas': typeof AppPacientesPatientIdNotasRoute
   '/_app/pacientes_/$patientId/paraclinicos': typeof AppPacientesPatientIdParaclinicosRoute
   '/_app/pacientes_/$patientId/resumen': typeof AppPacientesPatientIdResumenRoute
+  '/_app/pacientes_/$patientId/riesgo': typeof AppPacientesPatientIdRiesgoRoute
+  '/_app/pacientes_/$patientId/riesgo-historico': typeof AppPacientesPatientIdRiesgoHistoricoRoute
   '/_app/pacientes_/$patientId/sintomas': typeof AppPacientesPatientIdSintomasRoute
   '/_app/pacientes_/$patientId/': typeof AppPacientesPatientIdIndexRoute
 }
@@ -370,6 +425,7 @@ export interface FileRouteTypes {
     | '/'
     | '/catalogos'
     | '/citas'
+    | '/contabilidad'
     | '/entregables'
     | '/especialistas'
     | '/ingresables'
@@ -386,6 +442,8 @@ export interface FileRouteTypes {
     | '/especialistas/$specialistId'
     | '/especialistas/nuevo'
     | '/ingresables/$id'
+    | '/agenda/pacientes'
+    | '/agenda/'
     | '/citas/$appointmentId/precarga'
     | '/especialistas/$specialistId/editar'
     | '/pacientes/$patientId/antecedentes'
@@ -400,6 +458,8 @@ export interface FileRouteTypes {
     | '/pacientes/$patientId/notas'
     | '/pacientes/$patientId/paraclinicos'
     | '/pacientes/$patientId/resumen'
+    | '/pacientes/$patientId/riesgo'
+    | '/pacientes/$patientId/riesgo-historico'
     | '/pacientes/$patientId/sintomas'
     | '/pacientes/$patientId/'
   fileRoutesByTo: FileRoutesByTo
@@ -407,6 +467,7 @@ export interface FileRouteTypes {
     | '/'
     | '/catalogos'
     | '/citas'
+    | '/contabilidad'
     | '/entregables'
     | '/especialistas'
     | '/ingresables'
@@ -422,6 +483,8 @@ export interface FileRouteTypes {
     | '/especialistas/$specialistId'
     | '/especialistas/nuevo'
     | '/ingresables/$id'
+    | '/agenda/pacientes'
+    | '/agenda'
     | '/citas/$appointmentId/precarga'
     | '/especialistas/$specialistId/editar'
     | '/pacientes/$patientId/antecedentes'
@@ -436,14 +499,18 @@ export interface FileRouteTypes {
     | '/pacientes/$patientId/notas'
     | '/pacientes/$patientId/paraclinicos'
     | '/pacientes/$patientId/resumen'
+    | '/pacientes/$patientId/riesgo'
+    | '/pacientes/$patientId/riesgo-historico'
     | '/pacientes/$patientId/sintomas'
     | '/pacientes/$patientId'
   id:
     | '__root__'
     | '/_app'
     | '/_auth'
+    | '/_mobile'
     | '/_app/catalogos'
     | '/_app/citas'
+    | '/_app/contabilidad'
     | '/_app/entregables'
     | '/_app/especialistas'
     | '/_app/ingresables'
@@ -461,6 +528,8 @@ export interface FileRouteTypes {
     | '/_app/especialistas_/$specialistId'
     | '/_app/especialistas_/nuevo'
     | '/_app/ingresables_/$id'
+    | '/_mobile/agenda/pacientes'
+    | '/_mobile/agenda/'
     | '/_app/citas_/$appointmentId_/precarga'
     | '/_app/especialistas_/$specialistId_/editar'
     | '/_app/pacientes_/$patientId/antecedentes'
@@ -475,6 +544,8 @@ export interface FileRouteTypes {
     | '/_app/pacientes_/$patientId/notas'
     | '/_app/pacientes_/$patientId/paraclinicos'
     | '/_app/pacientes_/$patientId/resumen'
+    | '/_app/pacientes_/$patientId/riesgo'
+    | '/_app/pacientes_/$patientId/riesgo-historico'
     | '/_app/pacientes_/$patientId/sintomas'
     | '/_app/pacientes_/$patientId/'
   fileRoutesById: FileRoutesById
@@ -482,12 +553,20 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   AuthRouteRoute: typeof AuthRouteRouteWithChildren
+  MobileRouteRoute: typeof MobileRouteRouteWithChildren
   IngresablePublicoTokenRoute: typeof IngresablePublicoTokenRoute
   Recordatorio24hTokenRoute: typeof Recordatorio24hTokenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_mobile': {
+      id: '/_mobile'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof MobileRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth': {
       id: '/_auth'
       path: ''
@@ -586,6 +665,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppEntregablesRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/contabilidad': {
+      id: '/_app/contabilidad'
+      path: '/contabilidad'
+      fullPath: '/contabilidad'
+      preLoaderRoute: typeof AppContabilidadRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/citas': {
       id: '/_app/citas'
       path: '/citas'
@@ -599,6 +685,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/catalogos'
       preLoaderRoute: typeof AppCatalogosRouteImport
       parentRoute: typeof AppRouteRoute
+    }
+    '/_mobile/agenda/': {
+      id: '/_mobile/agenda/'
+      path: '/agenda'
+      fullPath: '/agenda/'
+      preLoaderRoute: typeof MobileAgendaIndexRouteImport
+      parentRoute: typeof MobileRouteRoute
+    }
+    '/_mobile/agenda/pacientes': {
+      id: '/_mobile/agenda/pacientes'
+      path: '/agenda/pacientes'
+      fullPath: '/agenda/pacientes'
+      preLoaderRoute: typeof MobileAgendaPacientesRouteImport
+      parentRoute: typeof MobileRouteRoute
     }
     '/_app/ingresables_/$id': {
       id: '/_app/ingresables_/$id'
@@ -647,6 +747,20 @@ declare module '@tanstack/react-router' {
       path: '/sintomas'
       fullPath: '/pacientes/$patientId/sintomas'
       preLoaderRoute: typeof AppPacientesPatientIdSintomasRouteImport
+      parentRoute: typeof AppPacientesPatientIdRouteRoute
+    }
+    '/_app/pacientes_/$patientId/riesgo-historico': {
+      id: '/_app/pacientes_/$patientId/riesgo-historico'
+      path: '/riesgo-historico'
+      fullPath: '/pacientes/$patientId/riesgo-historico'
+      preLoaderRoute: typeof AppPacientesPatientIdRiesgoHistoricoRouteImport
+      parentRoute: typeof AppPacientesPatientIdRouteRoute
+    }
+    '/_app/pacientes_/$patientId/riesgo': {
+      id: '/_app/pacientes_/$patientId/riesgo'
+      path: '/riesgo'
+      fullPath: '/pacientes/$patientId/riesgo'
+      preLoaderRoute: typeof AppPacientesPatientIdRiesgoRouteImport
       parentRoute: typeof AppPacientesPatientIdRouteRoute
     }
     '/_app/pacientes_/$patientId/resumen': {
@@ -763,6 +877,8 @@ interface AppPacientesPatientIdRouteRouteChildren {
   AppPacientesPatientIdNotasRoute: typeof AppPacientesPatientIdNotasRoute
   AppPacientesPatientIdParaclinicosRoute: typeof AppPacientesPatientIdParaclinicosRoute
   AppPacientesPatientIdResumenRoute: typeof AppPacientesPatientIdResumenRoute
+  AppPacientesPatientIdRiesgoRoute: typeof AppPacientesPatientIdRiesgoRoute
+  AppPacientesPatientIdRiesgoHistoricoRoute: typeof AppPacientesPatientIdRiesgoHistoricoRoute
   AppPacientesPatientIdSintomasRoute: typeof AppPacientesPatientIdSintomasRoute
   AppPacientesPatientIdIndexRoute: typeof AppPacientesPatientIdIndexRoute
 }
@@ -790,6 +906,9 @@ const AppPacientesPatientIdRouteRouteChildren: AppPacientesPatientIdRouteRouteCh
     AppPacientesPatientIdParaclinicosRoute:
       AppPacientesPatientIdParaclinicosRoute,
     AppPacientesPatientIdResumenRoute: AppPacientesPatientIdResumenRoute,
+    AppPacientesPatientIdRiesgoRoute: AppPacientesPatientIdRiesgoRoute,
+    AppPacientesPatientIdRiesgoHistoricoRoute:
+      AppPacientesPatientIdRiesgoHistoricoRoute,
     AppPacientesPatientIdSintomasRoute: AppPacientesPatientIdSintomasRoute,
     AppPacientesPatientIdIndexRoute: AppPacientesPatientIdIndexRoute,
   }
@@ -802,6 +921,7 @@ const AppPacientesPatientIdRouteRouteWithChildren =
 interface AppRouteRouteChildren {
   AppCatalogosRoute: typeof AppCatalogosRoute
   AppCitasRoute: typeof AppCitasRoute
+  AppContabilidadRoute: typeof AppContabilidadRoute
   AppEntregablesRoute: typeof AppEntregablesRoute
   AppEspecialistasRoute: typeof AppEspecialistasRoute
   AppIngresablesRoute: typeof AppIngresablesRoute
@@ -821,6 +941,7 @@ interface AppRouteRouteChildren {
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppCatalogosRoute: AppCatalogosRoute,
   AppCitasRoute: AppCitasRoute,
+  AppContabilidadRoute: AppContabilidadRoute,
   AppEntregablesRoute: AppEntregablesRoute,
   AppEspecialistasRoute: AppEspecialistasRoute,
   AppIngresablesRoute: AppIngresablesRoute,
@@ -858,9 +979,24 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
   AuthRouteRouteChildren,
 )
 
+interface MobileRouteRouteChildren {
+  MobileAgendaPacientesRoute: typeof MobileAgendaPacientesRoute
+  MobileAgendaIndexRoute: typeof MobileAgendaIndexRoute
+}
+
+const MobileRouteRouteChildren: MobileRouteRouteChildren = {
+  MobileAgendaPacientesRoute: MobileAgendaPacientesRoute,
+  MobileAgendaIndexRoute: MobileAgendaIndexRoute,
+}
+
+const MobileRouteRouteWithChildren = MobileRouteRoute._addFileChildren(
+  MobileRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
   AuthRouteRoute: AuthRouteRouteWithChildren,
+  MobileRouteRoute: MobileRouteRouteWithChildren,
   IngresablePublicoTokenRoute: IngresablePublicoTokenRoute,
   Recordatorio24hTokenRoute: Recordatorio24hTokenRoute,
 }

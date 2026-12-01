@@ -19,8 +19,10 @@ import type {
 
 function useInvalidateAppointments() {
   const queryClient = useQueryClient()
-  return () =>
-    queryClient.invalidateQueries({ queryKey: appointmentsKeys.all })
+  return () => Promise.all([
+    queryClient.invalidateQueries({ queryKey: appointmentsKeys.all }),
+    queryClient.invalidateQueries({ queryKey: ['accounting'] }),
+  ])
 }
 
 export function useCreateAppointment(options?: { onSuccess?: (a: Appointment) => void }) {
@@ -29,7 +31,7 @@ export function useCreateAppointment(options?: { onSuccess?: (a: Appointment) =>
     mutationFn: (payload: CreateAppointmentPayload) => createAppointment(payload),
     onSuccess: (appointment) => {
       invalidate()
-      toast.success('Cita creada correctamente')
+      toast.success('Cita creada sin confirmar: confírmala cuando esté lista')
       options?.onSuccess?.(appointment)
     },
     onError: (error) => {

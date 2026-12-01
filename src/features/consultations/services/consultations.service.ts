@@ -10,6 +10,7 @@ import type {
   PatientSymptom,
   ConsultationAllergy,
   AddAllergyInput,
+  UpdateAllergyInput,
   ConsultationDisease,
   AddDiseaseInput,
   UpdateDiseaseInput,
@@ -23,6 +24,8 @@ import type {
   ConsultationEvolution,
   IntakeLandingResult,
   RecalculateLifestyleResult,
+  LifestylePending,
+  LifestyleAnswerInput,
 } from '../types'
 
 export async function fetchConsultationsByPatient(
@@ -55,6 +58,7 @@ export type UpdateConsultationPatch = Partial<
     Consultation,
     | 'consultationReason'
     | 'reasonType'
+    | 'physicalExam'
     | 'currentIllness'
     | 'diagnosticPlan'
     | 'treatmentPlan'
@@ -164,6 +168,18 @@ export async function addConsultationAllergy(
 ): Promise<ConsultationAllergy> {
   const { data } = await api.post<{ allergy: ConsultationAllergy }>(
     `/consultations/${id}/allergies`,
+    input,
+  )
+  return data.allergy
+}
+
+export async function updateConsultationAllergy(
+  id: number,
+  allergyId: number,
+  input: UpdateAllergyInput,
+): Promise<ConsultationAllergy> {
+  const { data } = await api.patch<{ allergy: ConsultationAllergy }>(
+    `/consultations/${id}/allergies/${allergyId}`,
     input,
   )
   return data.allergy
@@ -324,6 +340,20 @@ export async function landConsultationIntake(id: number): Promise<IntakeLandingR
     `/consultations/${id}/land-intake`,
   )
   return data.landing
+}
+
+export async function fetchLifestylePending(id: number): Promise<LifestylePending> {
+  const { data } = await api.get<LifestylePending>(`/consultations/${id}/lifestyle/pending`)
+  return data
+}
+
+// Completa las preguntas faltantes del IM1, carga los valores en la consulta y recalcula.
+export async function completeLifestyle(id: number, answers: LifestyleAnswerInput[]): Promise<RecalculateLifestyleResult[]> {
+  const { data } = await api.post<{ results: RecalculateLifestyleResult[] }>(
+    `/consultations/${id}/lifestyle/complete`,
+    { answers },
+  )
+  return data.results
 }
 
 // Recalcula el estilo de vida (Life's Essential 8) y demás scores del último

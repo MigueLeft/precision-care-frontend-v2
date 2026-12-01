@@ -50,6 +50,9 @@ export interface IntakeAssignment {
 }
 
 export interface Appointment {
+  basePrice: number | null
+  discountPercent: number
+  paidAt: string | null
   id: number
   patientId: number
   startAtUtc: string
@@ -64,8 +67,12 @@ export interface Appointment {
   // Adjuntado por el backend.
   specialists: AppointmentSpecialist[]
   patientName: string | null
+  // Teléfono del paciente (E.164) para llamarle desde la agenda.
+  patientPhone: string | null
   reminders?: AppointmentReminder[]
   intakeAssignments: IntakeAssignment[]
+  // Usuario que creó la cita (la ve sin confirmar para confirmarla después).
+  createdBy?: number | null
   // Notas clínicas precargadas (pasan a la consulta al iniciarla).
   preloadNotes?: ClinicalNotesDraft | null
   createdAt: string
@@ -73,6 +80,8 @@ export interface Appointment {
 }
 
 export interface CreateAppointmentPayload {
+  basePrice?: number | null
+  discountPercent?: number
   patientId: number
   startAtUtc: string
   endAtUtc: string

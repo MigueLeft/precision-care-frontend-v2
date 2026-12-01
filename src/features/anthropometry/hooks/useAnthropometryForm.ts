@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { isoToLocalDay, todayIsoDate } from '@/utils/format-date'
 import { ANTHROPOMETRY_PARAMS } from '../config'
 import { SEGMENTS } from '../segment-config'
@@ -60,7 +59,7 @@ export function useAnthropometryForm(existing: Anthropometry | null | undefined)
   )
   const [notes, setNotes] = useConsultationDraftState(`anthropometry:${existing?.id ?? "new"}.notes`, existing?.notes ?? '')
   // Composición por segmento habilitada (por defecto, si la medición ya la tiene).
-  const [segmentsEnabled, setSegmentsEnabled] = useState(() => (existing?.segments.length ?? 0) > 0)
+  const [segmentsEnabled, setSegmentsEnabled] = useConsultationDraftState(`anthropometry:${existing?.id ?? "new"}.segmentsEnabled`, () => (existing?.segments.length ?? 0) > 0)
 
   const setField = (field: string, value: string) =>
     setRaw((prev) => ({ ...prev, [field]: value }))
