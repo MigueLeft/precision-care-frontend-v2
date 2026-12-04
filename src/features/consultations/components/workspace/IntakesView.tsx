@@ -6,7 +6,6 @@ import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined'
 import PushPinIcon from '@mui/icons-material/PushPin'
 import { IntakeResponseDetailContent, useIntakeResponsesByPatient } from '@/features/intake-responses'
 import { NutritionRecallSidebarSection } from '@/features/nutrition-recall'
-import { LandIntakeButton } from '../encounter/LandIntakeButton'
 import { BoardEmpty, BoardHeader } from './BoardHeader'
 import { useEncounterWorkspace } from './workspace-context'
 import type { Consultation } from '../../types'
@@ -26,12 +25,11 @@ export function PinIntakeButton({ responseId }: { responseId: number }) {
 
 type IntakesViewProps = {
   consultation: Consultation
-  readOnly: boolean
 }
 
 // Ingresables del paciente en el panel central: la lista y, al elegir uno
 // completado, sus respuestas. Cualquiera se puede fijar a la derecha.
-export function IntakesView({ consultation, readOnly }: IntakesViewProps) {
+export function IntakesView({ consultation }: IntakesViewProps) {
   const patientId = consultation.patientId
   const { data: responses = [] } = useIntakeResponsesByPatient(patientId)
   const [openId, setOpenId] = useState<number | null>(null)
@@ -73,9 +71,7 @@ export function IntakesView({ consultation, readOnly }: IntakesViewProps) {
   return (
     <Stack spacing={3}>
       <div>
-        <BoardHeader title="Ingresables" meta={`${responses.length} asignados`}>
-          {!readOnly && consultation.visitType === 'first' && <LandIntakeButton consultation={consultation} />}
-        </BoardHeader>
+        <BoardHeader title="Ingresables" meta={`${responses.length} asignados`} />
         {responses.length === 0 && <BoardEmpty>Sin ingresables asignados.</BoardEmpty>}
         <Stack spacing={1}>
           {responses.map((response) => (

@@ -14,7 +14,7 @@ import {
 
 interface EncounterPatientBarProps {
   patient: Patient
-  // Contenido al extremo derecho (duración y Finalizar consulta).
+  // Acciones de la consulta al extremo derecho de la barra.
   endAction?: ReactNode
 }
 
