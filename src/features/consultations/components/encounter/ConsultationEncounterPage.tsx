@@ -5,9 +5,9 @@ import { useMe, hasPermission } from '@/features/identity'
 import { useConsultation } from '../../hooks/useConsultationDetail'
 import { useConsultationLocalBackup } from '../../hooks/useConsultationLocalBackup'
 import { ConsultationWorkspace } from '../workspace/ConsultationWorkspace'
-import { EncounterDuration } from './EncounterDuration'
 import { EncounterPatientBar } from './EncounterPatientBar'
 import { FinalizeConsultationButton } from './FinalizeConsultationButton'
+import { LandIntakeButton } from './LandIntakeButton'
 
 interface ConsultationEncounterPageProps {
   consultationId: number
@@ -39,7 +39,9 @@ export function ConsultationEncounterPage({ consultationId }: ConsultationEncoun
             patient={patient}
             endAction={
               <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-                {!readOnly && <EncounterDuration startAt={consultation.startAt} />}
+                {!readOnly && consultation.visitType === 'first' && (
+                  <LandIntakeButton consultation={consultation} />
+                )}
                 <FinalizeConsultationButton consultation={consultation} readOnly={readOnly} />
               </Stack>
             }

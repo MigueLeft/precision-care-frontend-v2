@@ -28,8 +28,10 @@ export function LandIntakeButton({ consultation }: LandIntakeButtonProps) {
       >
         <span>
           <AppButton
-            variant="outlined"
+            variant="contained"
             size="small"
+            color="inherit"
+            sx={{ color: 'text.primary' }}
             startIcon={<MoveToInboxOutlinedIcon sx={{ fontSize: 16 }} />}
             disabled={!hasCompletedIntake}
             loading={landMutation.isPending}

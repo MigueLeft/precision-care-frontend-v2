@@ -60,7 +60,7 @@ export function SectionContent({ section, consultation, readOnly }: SectionConte
     case 'previous':
       return <PreviousConsultationSection index={1} consultation={consultation} />
     case 'intakes':
-      return <IntakesView consultation={consultation} readOnly={readOnly} />
+      return <IntakesView consultation={consultation} />
     case 'deliverables':
       return <DeliverablesView consultationId={consultationId} patientId={patientId} readOnly={readOnly} />
   }
