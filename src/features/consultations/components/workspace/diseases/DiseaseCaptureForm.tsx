@@ -65,7 +65,7 @@ export function DiseaseCaptureForm({ consultationId, current, disease }: Disease
   const status = statusOptions.includes(values.status) ? values.status : statusOptions[0]
 
   function submit(duration: DiagnosisDuration) {
-    const dxDate = diagnosisDate(duration, reference)
+    const dxDate = disease && !values.duration && disease.dxDate ? disease.dxDate : diagnosisDate(duration, reference)
     const notes = values.notes.trim()
     if (disease) {
       updateMutation.mutate(
