@@ -22,7 +22,9 @@ export function ConsultationSummary({ consultation }: { consultation: Consultati
 type SummaryProps = { consultation: Consultation; previous?: Consultation; comparison?: Consultation; title?: string }
 export function ClinicalConsultationSummary({ consultation, previous, comparison, title = 'Resumen de la última consulta' }: SummaryProps) {
   const diseases = useConsultationDiseases(consultation.id)
-  const medications = useConsultationMedications(consultation.id)
+  // Dentro de la consulta, el tratamiento reúne los medicamentos vigentes del
+  // paciente, incluidas las altas y suspensiones de la consulta abierta.
+  const medications = useConsultationMedications(comparison?.id ?? consultation.id)
   const active = medications.data?.filter((item) => item.status === 'current') ?? []
   return (
     <Stack spacing={3}>
