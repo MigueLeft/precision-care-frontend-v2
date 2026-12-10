@@ -4,7 +4,7 @@ import { QueryBoundary } from '@/components/ui/QueryBoundary'
 import { EmptyState } from '@/components/EmptyState'
 import { useConsultationDiseases } from '../../hooks/useConsultationDiseases'
 import { useConsultationMedications } from '../../hooks/useConsultationMedications'
-import { useConsultationsByPatient } from '../../hooks/useConsultationsByPatient'
+import { usePreviousConsultation } from '../../hooks/usePreviousConsultation'
 import { DISEASE_STATUS_LABELS, DISEASE_STATUS_COLORS } from '../../utils/consultation-format'
 import { SummaryLifestyle } from './SummaryLifestyle'
 import { SummaryMeasurements } from './SummaryMeasurements'
@@ -12,9 +12,8 @@ import { SummaryLaboratories } from './SummaryLaboratories'
 import type { Consultation } from '../../types'
 
 export function ConsultationSummary({ consultation }: { consultation: Consultation }) {
-  const history = useConsultationsByPatient(consultation.patientId)
-  const previous = history.data?.find((item) => item.id !== consultation.id && item.status === 'completed' && item.startAt < consultation.startAt)
-  if (consultation.visitType === 'first') return null
+  const history = usePreviousConsultation(consultation)
+  const { previous } = history
   return <QueryBoundary isLoading={history.isLoading} isError={history.isError} error={history.error}>
     {previous ? <ClinicalConsultationSummary consultation={previous} comparison={consultation} title="Resumen de la consulta anterior" /> : <Alert severity="info">No hay una consulta anterior finalizada.</Alert>}
   </QueryBoundary>

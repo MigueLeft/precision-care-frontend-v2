@@ -37,7 +37,6 @@ export function ConsultationEncounterPage({ consultationId }: ConsultationEncoun
         {patient && (
           <EncounterPatientBar
             patient={patient}
-            readOnly={readOnly}
             endAction={
               <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                 {!readOnly && consultation.visitType === 'first' && (
