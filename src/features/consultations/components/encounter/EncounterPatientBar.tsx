@@ -1,4 +1,3 @@
-import { EncounterDemographics } from './EncounterDemographics'
 import type { ReactNode } from 'react'
 import { Box, Chip, Stack, Typography } from '@mui/material'
 import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined'
@@ -15,12 +14,11 @@ import {
 
 interface EncounterPatientBarProps {
   patient: Patient
-  readOnly?: boolean
   // Acciones de la consulta al extremo derecho de la barra.
   endAction?: ReactNode
 }
 
-export function EncounterPatientBar({ patient, endAction, readOnly = false }: EncounterPatientBarProps) {
+export function EncounterPatientBar({ patient, endAction }: EncounterPatientBarProps) {
   const { data: allergies = [] } = usePatientAllergies(patient.id)
   // En la barra del paciente solo se muestran las alergias severas.
   const severeAllergies = allergies.filter(isSevereAllergy)
@@ -46,7 +44,6 @@ export function EncounterPatientBar({ patient, endAction, readOnly = false }: En
         ))}
         {endAction && <Box sx={{ ml: 'auto' }}>{endAction}</Box>}
       </Stack>
-      <EncounterDemographics patient={patient} readOnly={readOnly} />
     </Box>
   )
 }

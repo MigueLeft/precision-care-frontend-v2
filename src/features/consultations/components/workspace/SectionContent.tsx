@@ -5,6 +5,7 @@ import { ParaclinicalSection } from '../encounter/ParaclinicalSection'
 import { PhysicalExamSection } from '../encounter/PhysicalExamSection'
 import { NutritionRecallsPanel } from '@/features/nutrition-recall'
 import { ConsultationSummary } from '../summary/ConsultationSummary'
+import { PersonalDataSection } from '../encounter/PersonalDataSection'
 import { PreviousConsultationSection } from '../encounter/PreviousConsultationSection'
 import { ProblemsSection } from '../encounter/ProblemsSection'
 import { AntecedentsBoard } from './antecedents/AntecedentsBoard'
@@ -28,6 +29,8 @@ export function SectionContent({ section, consultation, readOnly }: SectionConte
   const index = sectionNumber(section)
 
   switch (section) {
+    case 'personal':
+      return <PersonalDataSection patientId={patientId} readOnly={readOnly} />
     case 'summary':
       return <ConsultationSummary consultation={consultation} />
     case 'antecedents':

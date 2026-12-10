@@ -14,7 +14,7 @@ export type ClinicalSectionId =
   | 'problems'
 
 // Vistas de apoyo (sin check de revisión) al final del índice.
-export type ExtraSectionId = 'summary' | 'previous' | 'intakes' | 'deliverables'
+export type ExtraSectionId = 'summary' | 'personal' | 'previous' | 'intakes' | 'deliverables'
 
 export type WorkspaceSectionId = ClinicalSectionId | ExtraSectionId
 
@@ -33,7 +33,8 @@ export const CLINICAL_SECTIONS: { id: ClinicalSectionId; label: string }[] = [
 ]
 
 export const EXTRA_SECTION_LABELS: Record<ExtraSectionId, string> = {
-  summary: 'Resumen de la consulta',
+  summary: 'Resumen',
+  personal: 'Datos personales',
   previous: 'Consulta anterior',
   intakes: 'Ingresables',
   deliverables: 'Entregables',
