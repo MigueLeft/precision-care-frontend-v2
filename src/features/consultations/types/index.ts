@@ -261,6 +261,7 @@ export interface ConsultationMedication {
   status: 'current' | 'previous'
   dose: string | null
   frequency: string | null
+  duration: string | null
   startAt: string | null
   endAt: string | null
   discontinuationReason: string | null

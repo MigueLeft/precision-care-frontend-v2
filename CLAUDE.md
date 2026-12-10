@@ -136,3 +136,12 @@ import { TextField } from '@mui/material';
 - **Loaders:** Utiliza la función `loader` de la ruta para pre-cargar datos de la API antes de que el componente se renderice.
 - **Integración con TanStack Query:** Dentro de los loaders, utiliza `queryClient.ensureQueryData()` para evitar peticiones duplicadas.
 - Always use Context7 when I need library/API documentation, code generation, setup or configuration steps without me having to explicitly ask.
+
+## Regla obligatoria: conservar la información de la base de datos
+
+- Todo cambio de base de datos debe conservar la información existente. La información de producción nunca se borra como parte de un cambio técnico o una migración.
+- No ejecutar resets, limpiezas, truncados, seeds destructivos, eliminación de tablas/columnas con datos ni reemplazos de la base de producción.
+- Preferir migraciones aditivas y compatibles. Para transformar o trasladar datos, copiar y verificar primero su integridad; conservar los originales.
+- Revisar el SQL generado antes de aplicarlo: una herramienta de migraciones no autoriza operaciones destructivas. No aplicar DROP, TRUNCATE ni DELETE masivos sobre producción.
+- Confirmar la base destino antes de cualquier escritura de mantenimiento. Antes de una migración de producción, disponer de un respaldo recuperable y verificar después que se conservaron registros, relaciones e información clínica y contable.
+- Si una operación puede perder o sobrescribir información, detenerla y preparar una alternativa que preserve los datos. No usar producción como base de pruebas.

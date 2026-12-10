@@ -30,7 +30,7 @@ export function SummaryMeasurements({ consultation, previous, compact }: Props) 
       </> : <TableContainer>
         <Table size="small" sx={{ minWidth: 550 }}>
           <TableHead><TableRow>{['Parámetro', `Anterior (${prior?.assessmentDate ?? 'sin medición'})`, `Actual (${current?.assessmentDate ?? 'sin medición'})`, 'Cambio'].map((label) => <TableCell key={label}>{label}</TableCell>)}</TableRow></TableHead>
-          <TableBody>{measurementComparisonRows(current, prior, ANTHROPOMETRY_PARAMS).map((row) => <TableRow key={row.label}>
+          <TableBody>{measurementComparisonRows(current, prior, ANTHROPOMETRY_PARAMS).map((row) => <TableRow key={`${row.label}-${row.unit}`}>
             <TableCell>{row.label} {row.unit && `(${row.unit})`}</TableCell>
             <TableCell>{formatNumber(row.previous)}</TableCell><TableCell>{formatNumber(row.current)}</TableCell>
             <TableCell>{row.current != null && row.previous != null ? formatNumber(row.current - row.previous) : '—'}</TableCell>
