@@ -22,7 +22,7 @@ export function usePatientDemographics(patient: Patient) {
   const suggestions = {
     sex: sexAnswer === 'masculino' ? 'male' as const : sexAnswer === 'femenino' ? 'female' as const : undefined,
     occupation: answer(/ocupacion|profesion/),
-    nationalityCountryId: countries.data?.find((country) => [country.name, country.nationalityName ?? ''].some((name) => normalize(name) === normalize(nationalityAnswer)))?.id,
+    nationalityCountryId: nationalityAnswer ? countries.data?.find((country) => [country.name, country.nationalityName ?? ''].some((name) => normalize(name) === normalize(nationalityAnswer)))?.id : undefined,
     residenceCountryId: countries.data?.find((country) => normalize(country.name) === normalize(residenceAnswer))?.id,
     civilStatusId: statuses.data?.find((status) => normalize(status.name) === normalize(civilAnswer))?.id,
   }
