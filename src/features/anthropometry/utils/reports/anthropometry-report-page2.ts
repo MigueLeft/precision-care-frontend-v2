@@ -29,7 +29,7 @@ function segmentsTable(row: Anthropometry) {
   const mma = num(row.appendicularLeanMassKg)
   const mmaIndex = num(row.appendicularLeanMassIndex)
   return `<h2>Antropometría por segmento</h2><table class="box">
-    <tr><th>Segmento</th><th class="num">Grasa %</th><th class="num">Grasa kg</th><th class="num">Masa magra</th><th class="num">Masa músculo esquelética</th><th class="num">Masa muscular prevista</th></tr>
+    <tr><th>Segmento</th><th class="num">Grasa %</th><th class="num">Grasa kg</th><th class="num">Masa magra</th><th class="num">Masa muscular Esqueletica</th><th class="num">Masa muscular prevista</th></tr>
     ${body}
     ${mma !== null ? `<tr class="calc"><td colspan="3"><strong>Masa magra apendicular</strong></td><td class="num">${valueUnit(mma, 'kg')}</td><td colspan="2"></td></tr>` : ''}
     ${mmaIndex !== null ? `<tr class="calc"><td colspan="3"><strong>Masa magra apendicular / altura²</strong></td><td class="num">${valueUnit(mmaIndex, 'kg/m²', 2)}</td><td colspan="2"></td></tr>` : ''}

@@ -15,12 +15,13 @@ type SectionNavProps = {
 }
 
 const EXTRA_ICONS: Record<ExtraSectionId, SvgIconComponent> = {
+  summary: AssignmentOutlinedIcon,
   previous: HistoryOutlinedIcon,
   intakes: AssignmentOutlinedIcon,
   deliverables: ReceiptLongOutlinedIcon,
 }
 
-const EXTRAS: ExtraSectionId[] = ['previous', 'intakes', 'deliverables']
+const EXTRAS: ExtraSectionId[] = ['summary', 'previous', 'intakes', 'deliverables']
 
 const itemSx = { borderRadius: '6px', py: 0.5, px: 1, mb: 0.25 }
 
@@ -55,7 +56,7 @@ export function SectionNav({ consultation }: SectionNavProps) {
       <Divider sx={{ my: 1 }} />
 
       <List dense disablePadding>
-        {EXTRAS.map((id) => {
+        {EXTRAS.filter((id) => id !== 'summary' || consultation.visitType !== 'first').map((id) => {
           const Icon = EXTRA_ICONS[id]
           return (
             <ListItemButton key={id} selected={isActive(id)} onClick={() => selectSection(id)} sx={itemSx}>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Box, Paper, Stack, Typography } from '@mui/material'
+import { Box, Chip, Paper, Stack, Typography } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
 import { AppButton } from '@/components/AppButton'
 import { EmptyState } from '@/components/EmptyState'
@@ -68,6 +68,7 @@ export function ConsultationsPanel({ patientId }: ConsultationsPanelProps) {
               >
                 <Typography sx={{ fontSize: '13px', fontWeight: 600 }}>
                   {formatShortDate(consultation.startAt)}
+                  <Chip size="small" sx={{ ml: 1 }} label={consultation.paidAt ? 'Pagada' : 'Pendiente por pagar'} color={consultation.paidAt ? 'success' : 'warning'} />
                 </Typography>
                 <Typography sx={{ fontSize: '12px', color: 'text.secondary' }} noWrap>
                   {formatConsultationReason(consultation) || 'Consulta'}

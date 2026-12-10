@@ -9,6 +9,7 @@ export interface Patient {
   identityDocument: string | null
   birthDate: string
   // Sexo biológico (define la silueta y las referencias de los reportes).
+  occupation: string | null
   sex: 'male' | 'female' | null
   email: string | null
   // Formato internacional E.164 (+584121234567).

@@ -17,7 +17,7 @@ const has = (value: number | undefined): value is number =>
   value !== undefined && Number.isFinite(value)
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
 
-// Masa músculo esquelética de un segmento = 0.566 × masa magra del segmento.
+// Masa muscular Esqueletica de un segmento = 0.566 × masa magra del segmento.
 export function segmentSkeletalKg(leanKg: number | undefined): number | undefined {
   return has(leanKg) ? round(0.566 * leanKg) : undefined
 }

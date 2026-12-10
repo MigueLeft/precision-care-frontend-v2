@@ -25,13 +25,14 @@ export function AccountingTable({ appointments, onPay, onPrice, onVoid }: Props)
                 <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
                   <Chip size="small" label={a.paidAt ? 'Pagada' : 'Por pagar'} color={a.paidAt ? 'success' : 'warning'} />
                   {a.paidAt && <><Chip size="small" variant="outlined" label={a.paymentMethodName} sx={{ borderColor: a.paymentMethodColor, borderLeftWidth: 5 }} /><Typography variant="caption">{a.paymentDate ? formatPaymentDate(a.paymentDate) : new Date(a.paidAt).toLocaleDateString('es-VE')}</Typography></>}
+                  {a.paidAt && a.paymentReference && <Typography variant="caption">Ref. {a.paymentReference}</Typography>}
                   {excluded && <Typography variant="caption" color="text.secondary">{a.status === 'no_show' ? 'No asistió' : 'Cancelada'} · excluida de cuentas por cobrar</Typography>}
                 </Stack>
               </TableCell>
               <TableCell>
                 <Stack direction="row" spacing={1}>
-                  {!a.paidAt && !excluded && can('contabilidad:create') && <Button variant="contained" size="small" onClick={() => onPay(a)}>Pagar</Button>}
-                  {!a.paidAt && can('contabilidad:update') && <Button size="small" onClick={() => onPrice(a)}>Precio</Button>}
+                  {!a.paidAt && a.basePrice !== null && !excluded && can('contabilidad:create') && <Button variant="contained" size="small" onClick={() => onPay(a)}>Pagar</Button>}
+                  {!a.paidAt && a.basePrice === null && can('contabilidad:update') && <Button size="small" onClick={() => onPrice(a)}>Definir precio</Button>}
                   {a.paidAt && can('contabilidad:delete') && <Button color="error" size="small" onClick={() => onVoid(a)}>Anular</Button>}
                 </Stack>
               </TableCell>

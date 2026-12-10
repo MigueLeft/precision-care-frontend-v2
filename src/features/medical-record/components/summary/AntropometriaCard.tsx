@@ -48,7 +48,7 @@ export function AntropometriaCard({ patientId }: AntropometriaCardProps) {
     },
     { label: 'Masa grasa', value: formatNumber(values.fatMassKg), unit: 'kg' },
     { label: 'Masa magra', value: formatNumber(values.leanMassKg), unit: 'kg' },
-    { label: 'Masa músculo esq.', value: formatNumber(values.skeletalMuscleMassKg), unit: 'kg' },
+    { label: 'Masa muscular Esqueletica', value: formatNumber(values.skeletalMuscleMassKg), unit: 'kg' },
     { label: 'Cintura-cadera', value: formatNumber(values.waistHipRatio, 2) },
   ]
 

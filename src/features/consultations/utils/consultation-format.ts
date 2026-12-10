@@ -54,6 +54,7 @@ export const ACTIVE_DISEASE_STATUSES: DiseaseStatus[] = [
 // Opciones de estado según si la enfermedad es aguda o crónica.
 const ACUTE_DISEASE_STATUSES: DiseaseStatus[] = [
   'active',
+  'controlled',
   'resolved',
   'discarded',
   'to_diagnose',

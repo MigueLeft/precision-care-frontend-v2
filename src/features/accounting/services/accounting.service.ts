@@ -3,7 +3,7 @@ import type { AccountingFilters, AccountingList, AccountingReport, PaymentPayloa
 import type { AccountingTransactionFilters, AccountingTransactionsList } from '../types'
 
 export async function fetchAccountingAppointments(params: AccountingFilters) {
-  return (await api.get<AccountingList>('/accounting/appointments', { params })).data
+  return (await api.get<AccountingList>('/accounting/appointments', { params: { ...params, from: params.from || undefined, to: params.to || undefined } })).data
 }
 export async function fetchAccountingReport(from: string, to: string) {
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone

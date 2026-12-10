@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@mui/material'
+import { Box, Chip, Stack, Typography } from '@mui/material'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import { Link } from '@tanstack/react-router'
 import { SectionCard } from '@/components/ui/SectionCard'
@@ -59,6 +59,7 @@ export function ConsultasRecientesCard({ patientId }: ConsultasRecientesCardProp
                   {consultation.specialistName ? ` · ${consultation.specialistName}` : ''}
                 </Typography>
               </Box>
+              <Chip size="small" label={consultation.paidAt ? 'Pagada' : 'Pendiente por pagar'} color={consultation.paidAt ? 'success' : 'warning'} />
               <ChevronRightIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
             </Stack>
           </Link>

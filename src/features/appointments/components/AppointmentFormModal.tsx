@@ -42,6 +42,7 @@ function AppointmentFormDialog({
   onSubmit,
   onClose,
 }: AppointmentFormModalProps) {
+  priceLocked = mode === 'edit' || priceLocked
   const values = initialValues ?? appointmentFormDefaultValues
   // En el teléfono (app de citas) el formulario ocupa toda la pantalla.
   const fullScreen = useMediaQuery(useTheme().breakpoints.down('sm'))
@@ -56,7 +57,7 @@ function AppointmentFormDialog({
       <DialogContent>
         <AppointmentFormFields control={control} setValue={setValue} lockPatient={lockPatient} priceLocked={priceLocked} />
         <Stack spacing={1} sx={{ mt: 3 }}>
-          <Typography variant="body2" color="text.secondary">Precio de la cita en USD{priceLocked ? ' · Pagada: importe protegido' : ''}</Typography>
+          <Typography variant="body2" color="text.secondary">Precio de la cita en USD{priceLocked ? ' · Precio y descuento guardados: importe protegido' : ''}</Typography>
           <PricingFields control={control} disabled={priceLocked} />
         </Stack>
       </DialogContent>

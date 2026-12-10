@@ -20,3 +20,6 @@ export {
   isSevereAllergy,
 } from './utils/allergy-format'
 export type { Patient, Allergy, PatientLegacyHistory, LegacySymptom } from './types'
+
+export { usePatientDemographics } from './hooks/usePatientDemographics'
+export { PatientDemographicsDialog } from './components/PatientDemographicsDialog'

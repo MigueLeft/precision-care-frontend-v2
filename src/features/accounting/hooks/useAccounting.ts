@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { consultationsKeys } from '@/features/consultations'
 import { appointmentsKeys } from '@/features/appointments'
 import { toast } from '@/utils/toast'
 import { getApiErrorMessage } from '@/utils/get-api-error-message'
@@ -11,8 +12,8 @@ export const accountingKeys = { all: ['accounting'] as const }
 export function useAccountingTransactions(filters: AccountingTransactionFilters, enabled: boolean) {
   return useQuery({ queryKey: [...accountingKeys.all, 'transactions', filters], queryFn: () => fetchAccountingTransactions(filters), enabled })
 }
-export function useAccountingAppointments(filters: AccountingFilters) {
-  return useQuery({ queryKey: [...accountingKeys.all, 'appointments', filters], queryFn: () => fetchAccountingAppointments(filters) })
+export function useAccountingAppointments(filters: AccountingFilters, enabled = true) {
+  return useQuery({ queryKey: [...accountingKeys.all, 'appointments', filters], queryFn: () => fetchAccountingAppointments(filters), enabled })
 }
 export function useAccountingReport(from: string, to: string, enabled: boolean) {
   return useQuery({ queryKey: [...accountingKeys.all, 'report', from, to], queryFn: () => fetchAccountingReport(from, to), enabled })
@@ -22,6 +23,7 @@ function useAccountingMutation<T>(mutationFn: (variables: T) => Promise<unknown>
   return useMutation({ mutationFn, onSuccess: () => {
     void client.invalidateQueries({ queryKey: accountingKeys.all })
     void client.invalidateQueries({ queryKey: appointmentsKeys.all })
+    void client.invalidateQueries({ queryKey: consultationsKeys.all })
     toast.success(message)
     onSuccess?.()
   }, onError: (error) => toast.error(getApiErrorMessage(error, 'No se pudo guardar el cambio en contabilidad.')) })

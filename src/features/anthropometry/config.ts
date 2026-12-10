@@ -47,7 +47,7 @@ export const ANTHROPOMETRY_GROUPS: AnthropometryGroup[] = [
       { key: 'basalMetabolismKcal', label: 'Metabolismo basal', unit: 'kcal' },
       {
         key: 'skeletalMuscleMassKg',
-        label: 'Masa músculo esquelética',
+        label: 'Masa muscular Esqueletica',
         unit: 'kg',
         calcWithSegments: true,
         betterWhen: 'higher',

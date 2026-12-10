@@ -1,38 +1,12 @@
-import { Grid, Stack } from '@mui/material'
+import { Alert } from '@mui/material'
+import { QueryBoundary } from '@/components/ui/QueryBoundary'
 import type { Patient } from '@/features/patients'
-import { AntropometriaCard } from './AntropometriaCard'
-import { ProximasCitasCard } from './ProximasCitasCard'
-import { EnfermedadActualCard } from './EnfermedadActualCard'
-import { ConsultasRecientesCard } from './ConsultasRecientesCard'
-import { MedicamentosActivosCard } from './MedicamentosActivosCard'
-import { AlergiasCard } from './AlergiasCard'
-import { DatosPacienteCard } from './DatosPacienteCard'
-import { UltimosLaboratoriosCard } from './UltimosLaboratoriosCard'
+import { ClinicalConsultationSummary, useCompletedConsultations } from '@/features/consultations'
 
-interface SummaryPanelProps {
-  patient: Patient
-}
-
-// Tab "Resumen" del expediente: dos columnas de tarjetas.
-export function SummaryPanel({ patient }: SummaryPanelProps) {
-  return (
-    <Grid container spacing={3}>
-      <Grid size={{ xs: 12, lg: 8 }}>
-        <Stack spacing={3}>
-          <AntropometriaCard patientId={patient.id} />
-          <EnfermedadActualCard patientId={patient.id} />
-          <ConsultasRecientesCard patientId={patient.id} />
-          <UltimosLaboratoriosCard patientId={patient.id} />
-        </Stack>
-      </Grid>
-      <Grid size={{ xs: 12, lg: 4 }}>
-        <Stack spacing={3}>
-          <ProximasCitasCard patientId={patient.id} />
-          <MedicamentosActivosCard patientId={patient.id} />
-          <AlergiasCard patientId={patient.id} />
-          <DatosPacienteCard patient={patient} />
-        </Stack>
-      </Grid>
-    </Grid>
-  )
+export function SummaryPanel({ patient }: { patient: Patient }) {
+  const query = useCompletedConsultations(patient.id)
+  const [latest, previous] = query.data ?? []
+  return <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
+    {latest ? <ClinicalConsultationSummary consultation={latest} previous={previous} /> : <Alert severity="info">El resumen estará disponible al finalizar la primera consulta.</Alert>}
+  </QueryBoundary>
 }
