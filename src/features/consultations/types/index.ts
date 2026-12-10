@@ -49,6 +49,7 @@ export interface Consultation {
   status: ConsultationStatus
   visitType: VisitType
   // Adjuntado por GET /consultations/patient/:patientId
+  paidAt?: string | null
   specialistName?: string | null
   createdAt: string
   updatedAt: string

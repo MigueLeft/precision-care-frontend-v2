@@ -17,6 +17,7 @@ export function AccountingTransactions() {
     <Stack spacing={2}>
       <Typography color="text.secondary">Historial de cobros, ordenado por fecha de pago. Las transacciones anuladas conservan su importe y motivo.</Typography>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
+        <TextField label="Buscar paciente" value={filters.q ?? ''} onChange={(e) => update({ q: e.target.value })} />
         <TextField type="date" label="Pago desde" value={filters.from} onChange={(e) => update({ from: e.target.value })}
           slotProps={{ inputLabel: { shrink: true } }} />
         <TextField type="date" label="Pago hasta (inclusive)" value={filters.to} onChange={(e) => update({ to: e.target.value })}

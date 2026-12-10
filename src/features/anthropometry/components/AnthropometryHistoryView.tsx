@@ -26,7 +26,7 @@ export function AnthropometryHistoryView({ rows, selectedId, onSelectRow }: Anth
   const trends = [
     { label: 'Peso (kg)', key: 'weightKg', color: theme.palette.primary.main },
     { label: 'Masa grasa (%)', key: 'fatMassPct', color: theme.palette.error.main },
-    { label: 'Masa músculo esq. (kg)', key: 'skeletalMuscleMassKg', color: theme.palette.secondary.main },
+    { label: 'Masa muscular Esqueletica (kg)', key: 'skeletalMuscleMassKg', color: theme.palette.secondary.main },
   ] as const
 
   return (

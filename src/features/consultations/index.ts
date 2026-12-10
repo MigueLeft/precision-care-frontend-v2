@@ -52,3 +52,5 @@ export type {
   DiagnosisType,
   DiseaseStatus,
 } from './types'
+
+export { ClinicalConsultationSummary } from './components/summary/ConsultationSummary'

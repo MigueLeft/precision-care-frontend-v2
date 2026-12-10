@@ -1,7 +1,10 @@
 import { Checkbox, FormControlLabel, MenuItem, Stack, TextField } from '@mui/material'
 import { toast } from '@/utils/toast'
 import { CatalogPicker, type CatalogPick } from '@/components/ui/CatalogPicker'
-import { PartialDateField } from '@/components/ui/PartialDateField'
+import { useForm } from 'react-hook-form'
+import { useConsultation } from '../../../hooks/useConsultationDetail'
+import { diagnosisDate, diagnosisDuration, type DiagnosisDuration } from '../../../utils/diagnosis-duration'
+import { DiagnosisDurationFields } from './DiagnosisDurationFields'
 import { useDiseases } from '@/features/catalogs'
 import { useAntecedentDiseaseOptions } from '@/features/antecedents'
 import { isLettersOnly } from '@/utils/text-validation'
@@ -19,6 +22,7 @@ type DiseaseFormValues = {
   manualChronic: boolean
   status: DiseaseStatus
   dxDate: string
+  duration?: DiagnosisDuration
   notes: string
 }
 
@@ -32,7 +36,7 @@ type DiseaseCaptureFormProps = {
 }
 
 // Captura de un diagnóstico: buscador, estado (según sea crónico o agudo),
-// fecha de diagnóstico y notas.
+// antigüedad del diagnóstico y notas.
 export function DiseaseCaptureForm({ consultationId, current, disease }: DiseaseCaptureFormProps) {
   const { clearEdit } = useEncounterWorkspace()
   const { data: catalog = [] } = useDiseases()
@@ -46,8 +50,11 @@ export function DiseaseCaptureForm({ consultationId, current, disease }: Disease
         ? { pick: { name: disease.name ?? '', catalogId: disease.diseaseCatalogId }, manualChronic: false, status: disease.status, dxDate: disease.dxDate ?? '', notes: disease.notes ?? '' }
         : EMPTY,
   )
+  const { data: consultation } = useConsultation(consultationId)
+  const reference = consultation?.startAt ?? disease?.createdAt ?? new Date().toISOString()
+  const { control, handleSubmit, reset: resetDuration } = useForm<DiagnosisDuration>({ defaultValues: values.duration ?? diagnosisDuration(values.dxDate, reference) })
   const set = (patch: Partial<DiseaseFormValues>) => setValues((prev) => ({ ...prev, ...patch }))
-  const cancel = disease ? () => { clearDraft(); clearEdit() } : () => setValues(EMPTY)
+  const cancel = disease ? () => { clearDraft(); clearEdit() } : () => { setValues(EMPTY); resetDuration(diagnosisDuration(null, reference)) }
   useCaptureCancel(cancel, addMutation.isPending || updateMutation.isPending)
 
   const used = new Set(current.map((item) => item.diseaseCatalogId))
@@ -57,11 +64,12 @@ export function DiseaseCaptureForm({ consultationId, current, disease }: Disease
   const statusOptions = options.includes(values.status) ? options : disease ? [values.status, ...options] : options
   const status = statusOptions.includes(values.status) ? values.status : statusOptions[0]
 
-  function submit() {
+  function submit(duration: DiagnosisDuration) {
+    const dxDate = diagnosisDate(duration, reference)
     const notes = values.notes.trim()
     if (disease) {
       updateMutation.mutate(
-        { diseaseId: disease.id, input: { status, dxDate: values.dxDate, notes } },
+        { diseaseId: disease.id, input: { status, dxDate, notes } },
         { onSuccess: () => { clearDraft(); clearEdit() } },
       )
       return
@@ -79,10 +87,10 @@ export function DiseaseCaptureForm({ consultationId, current, disease }: Disease
         name: catalogId ? undefined : name,
         isChronic: catalogId ? undefined : values.manualChronic,
         status,
-        dxDate: values.dxDate || undefined,
+        dxDate,
         notes: notes || undefined,
       },
-      { onSuccess: () => setValues(EMPTY) },
+      { onSuccess: () => { setValues(EMPTY); resetDuration(diagnosisDuration(null, reference)) } },
     )
   }
 
@@ -113,11 +121,7 @@ export function DiseaseCaptureForm({ consultationId, current, disease }: Disease
               </MenuItem>
             ))}
           </TextField>
-          <PartialDateField
-            label="Fecha de diagnóstico (vacío = fecha de la consulta)"
-            value={values.dxDate}
-            onChange={(dxDate) => set({ dxDate })}
-          />
+          <DiagnosisDurationFields control={control} onChange={(key, value) => set({ duration: { ...(values.duration ?? diagnosisDuration(values.dxDate, reference)), [key]: value } })} />
           <TextField
             size="small"
             label="Notas del diagnóstico"
@@ -129,7 +133,7 @@ export function DiseaseCaptureForm({ consultationId, current, disease }: Disease
           <CaptureActions
             editing={!!disease}
             loading={addMutation.isPending || updateMutation.isPending}
-            onSubmit={submit}
+            onSubmit={handleSubmit(submit)}
             onCancel={cancel}
           />
         </>

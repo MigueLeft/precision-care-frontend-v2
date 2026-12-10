@@ -29,5 +29,5 @@ export const SEGMENT_PARAMS: SegmentParam[] = [
   { key: 'fatMassKg', label: 'Masa grasa', unit: 'kg' },
   { key: 'leanMassKg', label: 'Masa magra', unit: 'kg' },
   { key: 'predictedMuscleMassKg', label: 'Masa muscular prevista', unit: 'kg' },
-  { key: 'skeletalMuscleMassKg', label: 'Masa músculo esquelética', unit: 'kg', calc: true },
+  { key: 'skeletalMuscleMassKg', label: 'Masa muscular Esqueletica', unit: 'kg', calc: true },
 ]

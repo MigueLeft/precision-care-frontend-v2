@@ -6,7 +6,7 @@ import { AppButton } from '@/components/AppButton'
 import { PricingFields } from '@/components/ui/PricingFields'
 import { usePaymentMethods } from '@/features/catalogs'
 import { usePayAppointment, useUpdateAppointmentPricing } from '../hooks/useAccounting'
-import { paymentSchema } from '../schemas/accounting.schema'
+import { paymentSchema, paymentToday } from '../schemas/accounting.schema'
 import type { AccountingAppointment, PaymentPayload } from '../types'
 
 type Props = { appointment: AccountingAppointment; mode: 'pay' | 'price'; onClose: () => void }
@@ -18,8 +18,9 @@ export function PaymentDialog({ appointment, mode, onClose }: Props) {
     resolver: zodResolver(paymentSchema.extend({
       paymentMethodId: paying ? paymentSchema.shape.paymentMethodId : z.number(),
       paymentDate: paying ? paymentSchema.shape.paymentDate : z.string(),
+      paymentReference: paying ? paymentSchema.shape.paymentReference : z.string(),
     })),
-    defaultValues: { basePrice: appointment.basePrice ?? undefined, discountPercent: appointment.discountPercent, paymentMethodId: 0, paymentDate: '' },
+    defaultValues: { basePrice: appointment.basePrice ?? undefined, discountPercent: appointment.discountPercent, paymentMethodId: 0, paymentDate: '', paymentReference: '' },
   })
   const pay = usePayAppointment(onClose)
   const price = useUpdateAppointmentPricing(onClose)
@@ -32,12 +33,16 @@ export function PaymentDialog({ appointment, mode, onClose }: Props) {
         <Stack spacing={2.5} sx={{ pt: 1 }}>
           <Typography>{appointment.patientName} · {appointment.specialistName ?? 'Sin especialista'}</Typography>
           <Typography color="text.secondary">Importes en USD</Typography>
-          <PricingFields control={control} disabled={pending} />
+          <PricingFields control={control} disabled={pending || paying || appointment.basePrice !== null} />
           {paying && <>
             <Controller name="paymentDate" control={control} render={({ field, fieldState }) => (
               <TextField {...field} type="date" label="Fecha de pago" required fullWidth disabled={pending}
                 error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Indica el día en que se realizó el pago.'}
-                slotProps={{ inputLabel: { shrink: true } }} />
+                slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: paymentToday() } }} />
+            )} />
+            <Controller name="paymentReference" control={control} render={({ field, fieldState }) => (
+              <TextField {...field} label="Número de referencia" required fullWidth disabled={pending}
+                error={!!fieldState.error} helperText={fieldState.error?.message} slotProps={{ htmlInput: { maxLength: 100 } }} />
             )} />
             {methods.isError && <Alert severity="error">No se pudieron cargar los métodos. <Button onClick={() => void methods.refetch()}>Reintentar</Button></Alert>}
             {!methods.isLoading && !methods.isError && available.length === 0 && <Alert severity="warning">Crea o activa un método de pago en Catálogos para continuar.</Alert>}

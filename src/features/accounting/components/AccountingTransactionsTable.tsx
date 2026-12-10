@@ -4,7 +4,7 @@ import type { AccountingTransaction } from '../types'
 import { formatAmount, formatPaymentDate } from '../utils/accounting-format'
 
 type Props = { transactions: AccountingTransaction[] }
-const HEADERS = ['Fecha de pago', 'Cita', 'Paciente / especialista', 'Método de pago', 'Descuento', 'Importe (USD)', 'Estado']
+const HEADERS = ['Fecha de pago', 'Cita', 'Paciente / especialista', 'Método de pago', 'Referencia', 'Descuento', 'Importe (USD)', 'Estado']
 
 export function AccountingTransactionsTable({ transactions }: Props) {
   if (!transactions.length) return <EmptyState message="No hay transacciones para los filtros seleccionados." />
@@ -27,6 +27,7 @@ export function AccountingTransactionsTable({ transactions }: Props) {
                 <Chip size="small" variant="outlined" label={transaction.paymentMethodName ?? 'Sin método'}
                   sx={{ borderColor: transaction.paymentMethodColor, borderLeftWidth: 5 }} />
               </TableCell>
+              <TableCell>{transaction.paymentReference ?? '—'}</TableCell>
               <TableCell>{transaction.discountPercent} %</TableCell>
               <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(transaction.amount)}</TableCell>
               <TableCell>

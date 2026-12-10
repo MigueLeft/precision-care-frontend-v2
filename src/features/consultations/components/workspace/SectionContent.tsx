@@ -3,7 +3,8 @@ import { RiskSection } from '@/features/risk'
 import { LifeEssential8Section } from '../encounter/LifeEssential8Section'
 import { ParaclinicalSection } from '../encounter/ParaclinicalSection'
 import { PhysicalExamSection } from '../encounter/PhysicalExamSection'
-import { PlaceholderSection } from '../encounter/PlaceholderSection'
+import { NutritionRecallsPanel } from '@/features/nutrition-recall'
+import { ConsultationSummary } from '../summary/ConsultationSummary'
 import { PreviousConsultationSection } from '../encounter/PreviousConsultationSection'
 import { ProblemsSection } from '../encounter/ProblemsSection'
 import { AntecedentsBoard } from './antecedents/AntecedentsBoard'
@@ -27,6 +28,8 @@ export function SectionContent({ section, consultation, readOnly }: SectionConte
   const index = sectionNumber(section)
 
   switch (section) {
+    case 'summary':
+      return <ConsultationSummary consultation={consultation} />
     case 'antecedents':
       return <AntecedentsBoard patientId={patientId} consultationId={consultationId} readOnly={readOnly} />
     case 'symptoms':
@@ -52,7 +55,7 @@ export function SectionContent({ section, consultation, readOnly }: SectionConte
     case 'risk':
       return <RiskSection index={index} patientId={patientId} consultationId={consultationId} readOnly={readOnly} />
     case 'nutrition':
-      return <PlaceholderSection index={index} title="Nutrición" subtitle="Respuestas de ingreso · asignación de plan" />
+      return <NutritionRecallsPanel patientId={patientId} />
     case 'lifestyle':
       return <LifeEssential8Section index={index} consultationId={consultationId} patientId={patientId} readOnly={readOnly} />
     case 'problems':

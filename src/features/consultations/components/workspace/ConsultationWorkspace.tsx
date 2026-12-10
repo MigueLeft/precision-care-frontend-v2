@@ -15,8 +15,8 @@ type ConsultationWorkspaceProps = {
 // Consulta en tres columnas: índice de apartados (izquierda), panel central y
 // panel de captura / ingresable fijado (derecha).
 export function ConsultationWorkspace({ consultation, readOnly }: ConsultationWorkspaceProps) {
-  // Toda consulta (primera o subsecuente) abre igual, en Antecedentes.
-  const workspace = useEncounterWorkspaceState('antecedents')
+  // El seguimiento abre con el resumen clínico; la primera consulta, con antecedentes.
+  const workspace = useEncounterWorkspaceState(consultation.visitType === 'first' ? 'antecedents' : 'summary')
   const showRight = hasRightPanel(workspace.section, readOnly, workspace.pinnedIntakeId)
 
   return (

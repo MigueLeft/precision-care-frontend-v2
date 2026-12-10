@@ -89,7 +89,7 @@ export function AnthropometryForm({
       <Typography sx={{ fontSize: '11px', color: 'text.secondary', fontStyle: 'italic' }}>
         Las filas "calc." se calculan solas: masa magra % = 100 − masa grasa %; masa grasa y magra
         en kg a partir del peso; circunferencia muscular del brazo = circ. braquial − π × pliegue
-        tricipital. Con composición por segmento, la masa músculo esquelética (0,566 × masa magra) y
+        tricipital. Con composición por segmento, la Masa muscular Esqueletica (0,566 × masa magra) y
         la masa magra apendicular (brazos + piernas) salen de los segmentos; sin ella se escriben
         del reporte de bioimpedancia. MMA/talla² se calcula siempre.
       </Typography>

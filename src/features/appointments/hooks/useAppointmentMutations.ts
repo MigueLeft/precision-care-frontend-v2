@@ -32,6 +32,7 @@ export function useCreateAppointment(options?: { onSuccess?: (a: Appointment) =>
     onSuccess: (appointment) => {
       invalidate()
       toast.success('Cita creada sin confirmar: confírmala cuando esté lista')
+      if (appointment.basePrice == null || appointment.basePrice * (1 - appointment.discountPercent / 100) <= 0) toast.warning('La cita no tiene un monto a cobrar. Revisa el precio y el descuento.')
       options?.onSuccess?.(appointment)
     },
     onError: (error) => {

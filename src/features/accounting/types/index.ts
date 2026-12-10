@@ -11,6 +11,7 @@ export interface AccountingAppointment {
   paidAt: string | null
   paymentDate: string | null
   paidAmount: number | null
+  paymentReference: string | null
   paymentMethodName: string | null
   paymentMethodColor: string | null
   paidSpecialistName: string | null
@@ -36,9 +37,9 @@ export interface AccountingReport {
   methods: AccountingGroup[]
   receivables: { amount: number; count: number; unpricedCount: number }
 }
-export type AccountingFilters = { page: number; pageSize: number; status: 'all' | 'paid' | 'unpaid' }
+export type AccountingFilters = { page: number; pageSize: number; status: 'all' | 'paid' | 'unpaid'; q?: string; from?: string; to?: string }
 export type PricingPayload = { basePrice: number; discountPercent: number }
-export type PaymentPayload = PricingPayload & { paymentMethodId: number; paymentDate: string }
+export type PaymentPayload = PricingPayload & { paymentMethodId: number; paymentDate: string; paymentReference: string }
 
 export interface AccountingTransaction {
   id: number
@@ -53,6 +54,7 @@ export interface AccountingTransaction {
   basePrice: number
   discountPercent: number
   amount: number
+  paymentReference: string | null
   paymentMethodName: string | null
   paymentMethodColor: string | null
 }
@@ -63,6 +65,7 @@ export interface AccountingTransactionsList {
   pageSize: number
 }
 export type AccountingTransactionFilters = {
+  q?: string
   page: number
   pageSize: number
   status: 'all' | 'paid' | 'voided'
