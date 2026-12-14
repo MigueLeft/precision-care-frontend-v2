@@ -141,3 +141,4 @@ export type {
 } from './types'
 export { usePaymentMethods } from './hooks/usePaymentMethods'
 export type { PaymentMethod } from './types/payment-method'
+export { paymentMethodRequiresReference } from './utils/payment-method'

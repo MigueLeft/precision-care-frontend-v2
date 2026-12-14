@@ -8,6 +8,7 @@ import type { AccountingCatalogFilters, AccountingCatalogItem, AccountingCatalog
 import { AccountingPagination } from '../AccountingPagination'
 import { AccountingCatalogDialog } from './AccountingCatalogDialog'
 import { formatAmount } from '../../utils/accounting-format'
+import { Link } from '@tanstack/react-router'
 
 export function AccountingCatalogPage() {
   const { can } = useCan()
@@ -16,6 +17,7 @@ export function AccountingCatalogPage() {
   const query = useAccountingCatalog(filters)
   const kind = filters.kind as AccountingCatalogKind
   return <Stack spacing={2.5}>
+    <Button component={Link} to="/contabilidad" variant="outlined" sx={{ alignSelf: 'flex-start' }}>Volver a contabilidad</Button>
     <Typography variant="h1">Configuración · Catálogos contables</Typography>
     <Typography color="text.secondary">Productos, servicios y conceptos de gastos con sus precios. Cambiar un precio conserva los movimientos ya registrados.</Typography>
     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

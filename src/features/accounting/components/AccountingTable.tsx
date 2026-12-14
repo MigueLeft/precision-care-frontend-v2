@@ -29,8 +29,8 @@ export function AccountingTable({ appointments, onPay, onPrice, onVoid }: Props)
                   {excluded && <Typography variant="caption" color="text.secondary">{a.status === 'no_show' ? 'No asistió' : 'Cancelada'} · excluida de cuentas por cobrar</Typography>}
                 </Stack>
               </TableCell>
-              <TableCell>
-                <Stack direction="row" spacing={1}>
+              <TableCell align="left" sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
+                <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', justifyContent: 'flex-start', '& .MuiButton-root': { m: 0 } }}>
                   {!a.paidAt && a.basePrice !== null && !excluded && can('contabilidad:create') && <Button variant="contained" size="small" onClick={() => onPay(a)}>Pagar</Button>}
                   {!a.paidAt && a.basePrice === null && can('contabilidad:update') && <Button size="small" onClick={() => onPrice(a)}>Definir precio</Button>}
                   {a.paidAt && can('contabilidad:delete') && <Button color="error" size="small" onClick={() => onVoid(a)}>Anular</Button>}

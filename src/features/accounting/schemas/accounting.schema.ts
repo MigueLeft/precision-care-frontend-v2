@@ -8,6 +8,6 @@ export const pricingSchema = z.object({
 })
 export const paymentSchema = pricingSchema.extend({
   paymentMethodId: z.number().int().positive('Selecciona un método de pago.'),
-  paymentReference: z.string().trim().min(1, 'Indica el número de referencia.').max(100),
+  paymentReference: z.string().trim().max(100),
   paymentDate: z.iso.date({ error: 'La fecha de pago es obligatoria y debe ser válida.' }).refine((value) => value <= paymentToday(), 'La fecha de pago no puede ser futura.'),
 })

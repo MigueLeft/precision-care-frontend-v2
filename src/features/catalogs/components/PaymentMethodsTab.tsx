@@ -7,6 +7,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { useDeletePaymentMethod, usePaymentMethods } from '../hooks/usePaymentMethods'
 import { PaymentMethodForm } from './PaymentMethodForm'
 import type { PaymentMethod } from '../types/payment-method'
+import { paymentMethodRequiresReference } from '../utils/payment-method'
 
 export function PaymentMethodsTab() {
   const { can } = useCan()
@@ -27,7 +28,7 @@ export function PaymentMethodsTab() {
           <Paper key={method.id} variant="outlined" sx={{ p: 2 }}>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'center' } }}>
               <Chip label={method.name} variant="outlined" sx={{ borderColor: method.color, borderLeftWidth: 6 }} />
-              <Typography color="text.secondary" sx={{ flex: 1 }}>{method.active ? 'Activo' : 'Inactivo'}</Typography>
+              <Stack sx={{ flex: 1 }}><Typography color="text.secondary">{method.active ? 'Activo' : 'Inactivo'}</Typography><Typography variant="caption">{paymentMethodRequiresReference(method) ? 'Solicita referencia o comprobante' : 'Sin referencia ni comprobante'}</Typography></Stack>
               {can('catalogos:update') && <Button onClick={() => setEditing(method)}>Editar</Button>}
               {can('catalogos:delete') && <Button color="error" onClick={() => setDeleting(method)}>Eliminar</Button>}
             </Stack>

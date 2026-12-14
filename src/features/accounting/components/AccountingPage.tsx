@@ -6,8 +6,9 @@ import { AccountingEntries } from './AccountingEntries'
 import { AccountingAppointments } from './AccountingAppointments'
 import { AccountingAudit } from './AccountingAudit'
 import { AccountingTransactions } from './AccountingTransactions'
+import { AccountingCancellations } from './AccountingCancellations'
 
-const TAB_IDS = ['accounting-payments-tab', 'accounting-transactions-tab', 'accounting-audit-tab', 'accounting-income-tab', 'accounting-expenses-tab'] as const
+const TAB_IDS = ['accounting-payments-tab', 'accounting-transactions-tab', 'accounting-audit-tab', 'accounting-income-tab', 'accounting-expenses-tab', 'accounting-cancellations-tab'] as const
 
 export function AccountingPage() {
   const [tab, setTab] = useState(0)
@@ -20,10 +21,11 @@ export function AccountingPage() {
         <Tab label="Auditoría" id="accounting-audit-tab" aria-controls="accounting-panel" />
         <Tab label="Productos y servicios" id="accounting-income-tab" aria-controls="accounting-panel" />
         <Tab label="Gastos" id="accounting-expenses-tab" aria-controls="accounting-panel" />
+        <Tab label="Anulaciones" id="accounting-cancellations-tab" aria-controls="accounting-panel" />
       </Tabs>
       <ErrorBoundary resetKey={tab} title="No se pudo mostrar contabilidad">
         <div role="tabpanel" id="accounting-panel" aria-labelledby={TAB_IDS[tab]}>
-          {tab === 0 ? <AccountingAppointments /> : tab === 1 ? <AccountingTransactions /> : tab === 2 ? <AccountingAudit /> : <AccountingEntries key={tab} kind={tab === 3 ? 'income' : 'expense'} />}
+          {tab === 0 ? <AccountingAppointments /> : tab === 1 ? <AccountingTransactions /> : tab === 2 ? <AccountingAudit /> : tab === 5 ? <AccountingCancellations /> : <AccountingEntries key={tab} kind={tab === 3 ? 'income' : 'expense'} />}
         </div>
       </ErrorBoundary>
     </Stack>

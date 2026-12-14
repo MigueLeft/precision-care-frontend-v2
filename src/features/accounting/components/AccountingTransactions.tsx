@@ -8,8 +8,9 @@ import { AccountingPagination } from './AccountingPagination'
 
 const DEFAULT_FILTERS: AccountingTransactionFilters = { page: 1, pageSize: 25, status: 'all', from: '', to: '' }
 
-export function AccountingTransactions() {
-  const [filters, setFilters] = useState(DEFAULT_FILTERS)
+export function AccountingTransactions({ voidedOnly = false }: { voidedOnly?: boolean }) {
+  const defaults: AccountingTransactionFilters = { ...DEFAULT_FILTERS, status: voidedOnly ? 'voided' : 'all' }
+  const [filters, setFilters] = useState(defaults)
   const valid = !filters.from || !filters.to || filters.from <= filters.to
   const query = useAccountingTransactions(filters, valid)
   const update = (patch: Partial<AccountingTransactionFilters>) => setFilters({ ...filters, ...patch, page: 1 })
@@ -22,11 +23,11 @@ export function AccountingTransactions() {
           slotProps={{ inputLabel: { shrink: true } }} />
         <TextField type="date" label="Pago hasta (inclusive)" value={filters.to} onChange={(e) => update({ to: e.target.value })}
           slotProps={{ inputLabel: { shrink: true } }} />
-        <TextField select label="Estado" value={filters.status} sx={{ minWidth: 180 }}
+        <TextField select disabled={voidedOnly} label="Estado" value={filters.status} sx={{ minWidth: 180 }}
           onChange={(e) => update({ status: e.target.value as AccountingTransactionFilters['status'] })}>
           <MenuItem value="all">Todas</MenuItem><MenuItem value="paid">Pagadas</MenuItem><MenuItem value="voided">Anuladas</MenuItem>
         </TextField>
-        <Button onClick={() => setFilters(DEFAULT_FILTERS)}>Limpiar filtros</Button>
+        <Button onClick={() => setFilters(defaults)}>Limpiar filtros</Button>
         <Button disabled={!valid || query.isFetching} onClick={() => void query.refetch()}>Actualizar</Button>
       </Stack>
       {!valid ? <Alert severity="warning">La fecha final debe ser posterior o igual a la inicial.</Alert> : (

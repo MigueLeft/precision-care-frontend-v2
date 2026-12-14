@@ -13,6 +13,7 @@ import { saleItemsSchema } from '../schemas/accounting-catalog.schema'
 import type { CheckoutItem } from '../types/catalog'
 import { CheckoutItems } from './CheckoutItems'
 import { PaymentDetailsFields } from './PaymentDetailsFields'
+import { hasRequiredPaymentReference } from '../utils/payment-reference'
 
 type PaymentFormValues = Omit<PaymentPayload, 'items'> & { items: CheckoutItem[] }
 type Props = { appointment: AccountingAppointment; mode: 'pay' | 'price'; onClose: () => void }
@@ -20,13 +21,13 @@ type Props = { appointment: AccountingAppointment; mode: 'pay' | 'price'; onClos
 export function PaymentDialog({ appointment, mode, onClose }: Props) {
   const paying = mode === 'pay'
   const methods = usePaymentMethods('accounting', paying)
-  const { control, handleSubmit } = useForm<PaymentFormValues>({
+  const { control, handleSubmit, setValue, clearErrors } = useForm<PaymentFormValues>({
     resolver: zodResolver(paymentSchema.extend({
       items: saleItemsSchema,
       paymentMethodId: paying ? paymentSchema.shape.paymentMethodId : z.number(),
       paymentDate: paying ? paymentSchema.shape.paymentDate : z.string(),
       paymentReference: paying ? paymentSchema.shape.paymentReference : z.string(),
-    })),
+    }).refine((value) => !paying || hasRequiredPaymentReference(methods.data ?? [], value.paymentMethodId, value.paymentReference), { path: ['paymentReference'], message: 'Indica la referencia o comprobante para este método.' })),
     defaultValues: { basePrice: appointment.basePrice ?? undefined, discountPercent: appointment.discountPercent, paymentMethodId: 0, paymentDate: '', paymentReference: '', items: [] },
   })
   const pay = usePayAppointment(onClose)
@@ -46,7 +47,7 @@ export function PaymentDialog({ appointment, mode, onClose }: Props) {
               <CheckoutItems value={field.value} onChange={field.onChange} disabled={pending} appointmentTotal={appointment.total ?? 0} />
               {fieldState.error && <Typography color="error.main">Revisa las cantidades: deben ser enteras entre 1 y 10.000.</Typography>}
             </Stack>} />
-            <PaymentDetailsFields control={control} dateName="paymentDate" disabled={pending} />
+            <PaymentDetailsFields control={control} dateName="paymentDate" disabled={pending} onMethodChange={() => { setValue('paymentReference', ''); clearErrors('paymentReference') }} />
           </>}
         </Stack>
       </DialogContent>
