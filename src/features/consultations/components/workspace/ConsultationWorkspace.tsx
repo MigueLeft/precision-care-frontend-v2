@@ -27,7 +27,7 @@ export function ConsultationWorkspace({ consultation, readOnly }: ConsultationWo
 type LoadedWorkspaceProps = ConsultationWorkspaceProps & { hasPreviousConsultation: boolean }
 
 function LoadedConsultationWorkspace({ consultation, readOnly, hasPreviousConsultation }: LoadedWorkspaceProps) {
-  const workspace = useEncounterWorkspaceState(hasPreviousConsultation ? 'summary' : 'personal')
+  const workspace = useEncounterWorkspaceState((hasPreviousConsultation || consultation.visitType === 'subsequent') ? 'summary' : 'personal')
   const showRight = hasRightPanel(workspace.section, readOnly, workspace.pinnedIntakeId)
 
   return (

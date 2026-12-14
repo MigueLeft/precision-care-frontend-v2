@@ -1,4 +1,5 @@
 export { consultationsKeys } from './hooks/consultations.keys'
+export { ConsultationNotesEditor } from './components/ConsultationNotesEditor'
 export {
   fetchConsultationsByPatient,
   fetchConsultation,

@@ -5,10 +5,11 @@ import type { ClinicalNoteEntry } from './clinical-notes'
 import { NoteProblems, NoteSymptoms, NoteText } from './NoteBlocks'
 
 // Una entrada de "Notas": encabezado (fecha, origen, médico) y el texto libre.
-export function ClinicalNoteCard({ entry }: { entry: ClinicalNoteEntry }) {
+export function ClinicalNoteCard({ entry, action }: { entry: ClinicalNoteEntry; action?: import('react').ReactNode }) {
   const legacy = entry.source === 'legacy'
   return (
     <SectionCard
+      action={action}
       title={
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <Typography sx={{ fontSize: '14px', fontWeight: 700 }}>
@@ -32,8 +33,8 @@ export function ClinicalNoteCard({ entry }: { entry: ClinicalNoteEntry }) {
         <NoteText title="Evolución" text={entry.evolution} />
         <NoteText title="Plan diagnóstico" text={entry.diagnosticPlan} />
         <NoteText title="Plan de tratamiento" text={entry.treatmentPlan} />
-        <NoteProblems title="Problemas actuales" items={entry.problems?.actuales} />
-        <NoteProblems title="Problemas previos" items={entry.problems?.previos} />
+        <NoteProblems title={legacy ? 'Problemas actuales' : 'Diagnósticos actuales'} items={entry.problems?.actuales} />
+        <NoteProblems title={legacy ? 'Problemas previos' : 'Diagnósticos previos'} items={entry.problems?.previos} />
         <NoteSymptoms symptoms={entry.symptoms} />
       </Stack>
     </SectionCard>

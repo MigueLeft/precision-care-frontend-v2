@@ -92,7 +92,7 @@ export function ProblemsSection({ index, consultation, readOnly }: ProblemsSecti
 
   return (
     <CollapsibleSection
-      title={`${index}. Problemas`}
+      title={`${index}. Diagnósticos`}
       headerMeta={
         <Typography sx={{ fontSize: '12px', color: 'text.secondary' }}>
           {problems.actuales.length + problems.previos.length}

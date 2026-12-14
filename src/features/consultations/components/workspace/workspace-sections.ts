@@ -1,6 +1,9 @@
 // Apartados de la consulta en el índice lateral. Los "de captura" abren a la
 // derecha el panel para buscar y registrar; el resto se muestra en el centro.
 export type ClinicalSectionId =
+  | 'reason'
+  | 'currentIllness'
+  | 'treatmentPlan'
   | 'antecedents'
   | 'symptoms'
   | 'treatment'
@@ -14,28 +17,31 @@ export type ClinicalSectionId =
   | 'problems'
 
 // Vistas de apoyo (sin check de revisión) al final del índice.
-export type ExtraSectionId = 'summary' | 'personal' | 'previous' | 'intakes' | 'deliverables'
+export type ExtraSectionId = 'summary' | 'personal' | 'evolution' | 'intakes' | 'deliverables'
 
 export type WorkspaceSectionId = ClinicalSectionId | ExtraSectionId
 
 export const CLINICAL_SECTIONS: { id: ClinicalSectionId; label: string }[] = [
+  { id: 'reason', label: 'Motivo de consulta' },
+  { id: 'currentIllness', label: 'Enfermedad actual' },
   { id: 'antecedents', label: 'Antecedentes' },
   { id: 'symptoms', label: 'Síntomas' },
   { id: 'treatment', label: 'Tratamiento' },
   { id: 'anthropometry', label: 'Antropometría' },
   { id: 'physicalExam', label: 'Examen físico' },
   { id: 'paraclinical', label: 'Paraclínicos' },
-  { id: 'diagnoses', label: 'Diagnósticos' },
-  { id: 'risk', label: 'Riesgos' },
+  { id: 'diagnoses', label: 'Enfermedades' },
+  { id: 'risk', label: 'Puntuaciones de riesgo' },
+  { id: 'problems', label: 'Diagnósticos' },
+  { id: 'treatmentPlan', label: 'Plan de tratamiento' },
   { id: 'nutrition', label: 'Nutrición · R24' },
   { id: 'lifestyle', label: 'Estilo de vida' },
-  { id: 'problems', label: 'Problemas' },
 ]
 
 export const EXTRA_SECTION_LABELS: Record<ExtraSectionId, string> = {
   summary: 'Resumen',
-  personal: 'Datos personales',
-  previous: 'Consulta anterior',
+  personal: 'Datos de identificaciones',
+  evolution: 'Nota evolutiva',
   intakes: 'Ingresables',
   deliverables: 'Entregables',
 }
@@ -58,5 +64,5 @@ export function sectionLabel(id: WorkspaceSectionId): string {
 }
 
 export function sectionNumber(id: WorkspaceSectionId): number {
-  return CLINICAL_SECTIONS.findIndex((section) => section.id === id) + 1
+  return CLINICAL_SECTIONS.findIndex((section) => section.id === id) + 2
 }

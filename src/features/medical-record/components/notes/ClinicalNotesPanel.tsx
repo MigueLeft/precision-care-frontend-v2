@@ -1,35 +1,36 @@
-import { Stack, Typography } from '@mui/material'
+﻿import { useState } from 'react'
+import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
+import { AppButton } from '@/components/AppButton'
 import { EmptyState } from '@/components/EmptyState'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
-import { useCompletedConsultations } from '@/features/consultations'
+import { ConsultationNotesEditor, useCompletedConsultations, type Consultation } from '@/features/consultations'
+import { hasPermission, useMe } from '@/features/identity'
 import { usePatientLegacyHistory } from '@/features/patients'
 import { buildClinicalNotes } from './clinical-notes'
 import { ClinicalNoteCard } from './ClinicalNoteCard'
 
-// Pestaña "Notas": el texto libre de las consultas finalizadas (motivo,
-// enfermedad actual, evolución, planes), sus problemas y lo migrado del
-// sistema anterior. Solo lectura; se edita en cada consulta.
 export function ClinicalNotesPanel({ patientId }: { patientId: number }) {
+  const [source, setSource] = useState<'consultation' | 'legacy'>('consultation')
+  const [editing, setEditing] = useState<Consultation | null>(null)
+  const { data: me } = useMe()
   const consultations = useCompletedConsultations(patientId)
   const legacy = usePatientLegacyHistory(patientId)
-  const entries = buildClinicalNotes(consultations.data ?? [], legacy.data)
-
-  return (
-    <QueryBoundary
-      isLoading={consultations.isLoading || legacy.isLoading}
-      isError={consultations.isError || legacy.isError}
-      error={consultations.error ?? legacy.error}
-    >
-      <Stack spacing={2}>
-        <Typography sx={{ fontSize: '13px', color: 'text.secondary' }}>
-          Texto libre y problemas de cada consulta finalizada, y la historia traída del sistema
-          anterior. Se editan desde la consulta.
-        </Typography>
-        {entries.length === 0 && <EmptyState message="Sin notas registradas." />}
-        {entries.map((entry) => (
-          <ClinicalNoteCard key={entry.key} entry={entry} />
-        ))}
-      </Stack>
+  const entries = buildClinicalNotes(consultations.data ?? [], legacy.data).filter((entry) => entry.source === source)
+  const query = source === 'legacy' ? legacy : consultations
+  return <Stack spacing={2}>
+    <ToggleButtonGroup exclusive value={source} onChange={(_, value: typeof source | null) => { if (value) setSource(value) }} aria-label="Origen de las notas">
+      <ToggleButton value="consultation">Notas de consultas</ToggleButton>
+      <ToggleButton value="legacy">Sistema anterior</ToggleButton>
+    </ToggleButtonGroup>
+    <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
+      {!entries.length && <EmptyState message="Sin notas registradas." />}
+      {entries.map((entry) => {
+        const consultation = consultations.data?.find((item) => item.id === entry.consultationId)
+        const canEdit = consultation && hasPermission(me, 'consultas:update') &&
+          (me?.specialistId == null || me.specialistId === consultation.specialistId)
+        return <ClinicalNoteCard key={entry.key} entry={entry} action={canEdit && <AppButton size="small" onClick={() => setEditing(consultation)}>Editar notas</AppButton>} />
+      })}
     </QueryBoundary>
-  )
+    {editing && <ConsultationNotesEditor key={editing.id} consultation={editing} onClose={() => setEditing(null)} />}
+  </Stack>
 }

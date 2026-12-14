@@ -12,7 +12,7 @@ export function EncounterDemographics({ patient, readOnly }: { patient: Patient;
   const { labels } = demographics
   const { can } = useCan()
   const fields = [['Sexo', labels.sex], ['Ocupación', labels.occupation], ['Nacionalidad', labels.nationality], ['País de residencia', labels.residence], ['Estado civil', labels.civilStatus]]
-  return <SectionCard title="Datos personales" action={
+  return <SectionCard title="Datos de identificaciones" action={
     !readOnly && can('pacientes:update') && !demographics.isError && !demographics.isLoading && (
       <Tooltip title="Editar datos del paciente · IM1">
         <IconButton aria-label="Editar datos del paciente" color="primary" sx={{ minWidth: 44, minHeight: 44 }} onClick={() => setEditing(true)}>

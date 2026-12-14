@@ -19,12 +19,12 @@ type SectionNavProps = {
 const EXTRA_ICONS: Record<ExtraSectionId, SvgIconComponent> = {
   summary: AssignmentOutlinedIcon,
   personal: PersonOutlineIcon,
-  previous: HistoryOutlinedIcon,
+  evolution: HistoryOutlinedIcon,
   intakes: AssignmentOutlinedIcon,
   deliverables: ReceiptLongOutlinedIcon,
 }
 
-const EXTRAS: ExtraSectionId[] = ['previous', 'intakes', 'deliverables']
+const EXTRAS: ExtraSectionId[] = ['intakes', 'deliverables']
 
 const itemSx = { borderRadius: '6px', py: 0.5, px: 1, mb: 0.25, minHeight: 44 }
 
@@ -39,7 +39,7 @@ export function SectionNav({ consultation, hasPreviousConsultation }: SectionNav
   return (
     <nav aria-label="Apartados de la consulta">
       <List dense disablePadding>
-        {(['summary', 'personal'] as const).filter((id) => id !== 'summary' || hasPreviousConsultation).map((id) => {
+        {(['summary', 'evolution', 'personal'] as const).filter((id) => id === 'personal' || hasPreviousConsultation || consultation.visitType === 'subsequent').map((id) => {
           const Icon = EXTRA_ICONS[id]
           return <ListItemButton key={id} selected={isActive(id)} aria-current={isActive(id) ? 'true' : undefined} onClick={() => selectSection(id)} sx={itemSx}>
             <ListItemIcon sx={{ minWidth: 28 }}><Icon sx={{ fontSize: 18, color: isActive(id) ? 'primary.main' : 'text.secondary' }} /></ListItemIcon>

@@ -5,6 +5,7 @@ import type { LegacySymptom, PatientLegacyHistory } from '@/features/patients'
 // finalizada o de la historia del sistema anterior.
 export interface ClinicalNoteEntry {
   key: string
+  consultationId?: number
   date: string | null
   source: 'consultation' | 'legacy'
   author: string | null
@@ -29,6 +30,7 @@ export function buildClinicalNotes(
 ): ClinicalNoteEntry[] {
   const entries: ClinicalNoteEntry[] = consultations.map((c) => ({
     key: `c-${c.id}`,
+    consultationId: c.id,
     date: c.startAt,
     source: 'consultation',
     author: c.specialistName ?? null,
