@@ -4,6 +4,7 @@ import type { Consultation } from '@/features/consultations'
 // finalizada. La historia del sistema anterior es su propia tarjeta (editable).
 export interface ClinicalNoteEntry {
   key: string
+  consultationId: number
   date: string | null
   author: string | null
   reason?: string | null
@@ -22,6 +23,7 @@ const hasContent = (entry: ClinicalNoteEntry) =>
 export function buildClinicalNotes(consultations: Consultation[]): ClinicalNoteEntry[] {
   const entries: ClinicalNoteEntry[] = consultations.map((c) => ({
     key: `c-${c.id}`,
+    consultationId: c.id,
     date: c.startAt,
     author: c.specialistName ?? null,
     reason: c.consultationReason,

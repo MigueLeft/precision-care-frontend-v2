@@ -26,7 +26,7 @@ export function DiseasesBoard({ consultationId, readOnly }: DiseasesBoardProps) 
 
   return (
     <div>
-      <BoardHeader title="Diagnósticos" meta={`${diseases.length} registrados`} />
+      <BoardHeader title="Enfermedades" meta={`${diseases.length} registradas`} />
       {diseases.length === 0 ? (
         <BoardEmpty>Sin diagnósticos registrados. Búscalos en el panel de la derecha.</BoardEmpty>
       ) : (

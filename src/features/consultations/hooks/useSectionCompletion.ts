@@ -30,6 +30,9 @@ export function useSectionCompletion(consultation: Consultation): Record<Clinica
   const started = new Date(startAt).getTime()
 
   return {
+    reason: !!consultation.consultationReason || consultation.reasonType === 'control',
+    currentIllness: !!consultation.currentIllness?.trim(),
+    treatmentPlan: !!consultation.treatmentPlan?.trim(),
     antecedents:
       antecedents.length + (allergies?.allergies.length ?? 0) > 0 || !!allergies?.noKnownAllergies,
     symptoms: symptoms.some((symptom) => symptom.capturedHere),

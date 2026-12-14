@@ -2,9 +2,10 @@ import { Grid, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
 import { SectionCard } from '@/components/ui/SectionCard'
 import { StatTile } from '@/components/ui/StatTile'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
-import { ANTHROPOMETRY_PARAMS, anthropometryValues, sortAnthropometries, useAnthropometriesByPatient } from '@/features/anthropometry'
+import { anthropometryValues, sortAnthropometries, useAnthropometriesByPatient } from '@/features/anthropometry'
 import { formatNumber } from '@/utils/parse-numeric'
 import type { Consultation } from '../../types'
+import { SUMMARY_MEASUREMENT_PARAMS } from '../../utils/summary-measurement-params'
 import { measurementComparisonRows } from '../../utils/summary-measurements'
 
 type Props = { consultation: Consultation; previous?: Consultation; compact?: boolean }
@@ -30,7 +31,7 @@ export function SummaryMeasurements({ consultation, previous, compact }: Props) 
       </> : <TableContainer>
         <Table size="small" sx={{ minWidth: 550 }}>
           <TableHead><TableRow>{['Parámetro', `Anterior (${prior?.assessmentDate ?? 'sin medición'})`, `Actual (${current?.assessmentDate ?? 'sin medición'})`, 'Cambio'].map((label) => <TableCell key={label}>{label}</TableCell>)}</TableRow></TableHead>
-          <TableBody>{measurementComparisonRows(current, prior, ANTHROPOMETRY_PARAMS).map((row) => <TableRow key={`${row.label}-${row.unit}`}>
+          <TableBody>{measurementComparisonRows(current, prior, SUMMARY_MEASUREMENT_PARAMS).map((row) => <TableRow key={`${row.label}-${row.unit}`}>
             <TableCell>{row.label} {row.unit && `(${row.unit})`}</TableCell>
             <TableCell>{formatNumber(row.previous)}</TableCell><TableCell>{formatNumber(row.current)}</TableCell>
             <TableCell>{row.current != null && row.previous != null ? formatNumber(row.current - row.previous) : '—'}</TableCell>

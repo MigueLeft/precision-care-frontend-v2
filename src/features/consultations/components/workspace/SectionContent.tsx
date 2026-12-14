@@ -6,7 +6,9 @@ import { PhysicalExamSection } from '../encounter/PhysicalExamSection'
 import { NutritionRecallsPanel } from '@/features/nutrition-recall'
 import { ConsultationSummary } from '../summary/ConsultationSummary'
 import { PersonalDataSection } from '../encounter/PersonalDataSection'
-import { PreviousConsultationSection } from '../encounter/PreviousConsultationSection'
+import { Stack } from '@mui/material'
+import { ConsultationTextSection } from './ConsultationTextSection'
+import { EvolutionNoteSection } from './EvolutionNoteSection'
 import { ProblemsSection } from '../encounter/ProblemsSection'
 import { AntecedentsBoard } from './antecedents/AntecedentsBoard'
 import { DeliverablesView } from './DeliverablesView'
@@ -29,6 +31,12 @@ export function SectionContent({ section, consultation, readOnly }: SectionConte
   const index = sectionNumber(section)
 
   switch (section) {
+    case 'reason':
+    case 'currentIllness':
+    case 'treatmentPlan':
+      return <ConsultationTextSection field={section} consultation={consultation} readOnly={readOnly} />
+    case 'evolution':
+      return <EvolutionNoteSection consultation={consultation} readOnly={readOnly} />
     case 'personal':
       return <PersonalDataSection patientId={patientId} readOnly={readOnly} />
     case 'summary':
@@ -62,9 +70,7 @@ export function SectionContent({ section, consultation, readOnly }: SectionConte
     case 'lifestyle':
       return <LifeEssential8Section index={index} consultationId={consultationId} patientId={patientId} readOnly={readOnly} />
     case 'problems':
-      return <ProblemsSection index={index} consultation={consultation} readOnly={readOnly} />
-    case 'previous':
-      return <PreviousConsultationSection index={1} consultation={consultation} />
+      return <Stack spacing={2}><ProblemsSection index={index} consultation={consultation} readOnly={readOnly} /><ConsultationTextSection field="diagnosticPlan" consultation={consultation} readOnly={readOnly} /></Stack>
     case 'intakes':
       return <IntakesView consultation={consultation} />
     case 'deliverables':
