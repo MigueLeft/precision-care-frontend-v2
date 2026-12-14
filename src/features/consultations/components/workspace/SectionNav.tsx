@@ -39,7 +39,7 @@ export function SectionNav({ consultation, hasPreviousConsultation }: SectionNav
   return (
     <nav aria-label="Apartados de la consulta">
       <List dense disablePadding>
-        {(['summary', 'evolution', 'personal'] as const).filter((id) => id === 'personal' || hasPreviousConsultation || consultation.visitType === 'subsequent').map((id) => {
+        {(['summary', 'evolution', 'personal'] as const).filter((id) => id !== 'summary' || hasPreviousConsultation || consultation.visitType === 'subsequent').map((id) => {
           const Icon = EXTRA_ICONS[id]
           return <ListItemButton key={id} selected={isActive(id)} aria-current={isActive(id) ? 'true' : undefined} onClick={() => selectSection(id)} sx={itemSx}>
             <ListItemIcon sx={{ minWidth: 28 }}><Icon sx={{ fontSize: 18, color: isActive(id) ? 'primary.main' : 'text.secondary' }} /></ListItemIcon>
