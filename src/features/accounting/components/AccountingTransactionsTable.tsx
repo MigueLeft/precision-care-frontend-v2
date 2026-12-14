@@ -29,7 +29,7 @@ export function AccountingTransactionsTable({ transactions }: Props) {
               </TableCell>
               <TableCell>{transaction.paymentReference ?? '—'}</TableCell>
               <TableCell>{transaction.discountPercent} %</TableCell>
-              <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(transaction.amount)}</TableCell>
+              <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(transaction.amount)}{transaction.additionalAmount > 0 && <Typography variant="caption" sx={{ display: 'block' }}>Incluye {formatAmount(transaction.additionalAmount)} en productos y servicios</Typography>}</TableCell>
               <TableCell>
                 <Stack spacing={0.5} sx={{ alignItems: 'flex-start', maxWidth: 260 }}>
                   <Chip size="small" label={transaction.status === 'voided' ? 'Anulada' : 'Pagada'}

@@ -12,7 +12,7 @@ export function AccountingBreakdown({ title, rows }: Props) {
       <Stack spacing={0}>
         {rows.map((row, index) => (
           <Stack key={`${row.id}-${index}`} direction="row" spacing={2} sx={{ justifyContent: 'space-between', py: 1.5, borderBottom: '1px solid', borderColor: 'divider', borderLeft: row.color ? '4px solid' : undefined, borderLeftColor: row.color, pl: row.color ? 1.5 : 0 }}>
-            <Stack sx={{ minWidth: 0 }}><Typography sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{row.name}</Typography><Typography variant="caption" color="text.secondary">{row.count} pagos</Typography></Stack>
+            <Stack sx={{ minWidth: 0 }}><Typography sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{row.name}</Typography><Typography variant="caption" color="text.secondary">{row.count} movimientos de ingreso</Typography></Stack>
             <Typography sx={{ fontWeight: 600, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{formatAmount(row.amount)} USD</Typography>
           </Stack>
         ))}

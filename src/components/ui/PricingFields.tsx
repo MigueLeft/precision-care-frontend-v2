@@ -1,10 +1,10 @@
 import { Controller, useWatch, type Control, type FieldValues, type Path } from 'react-hook-form'
 import { Stack, TextField, Typography } from '@mui/material'
 
-type Props<T extends FieldValues> = { control: Control<T>; disabled?: boolean }
+type Props<T extends FieldValues> = { control: Control<T>; disabled?: boolean; totalLabel?: string }
 
 // Los formularios que lo usan incluyen basePrice y discountPercent.
-export function PricingFields<T extends FieldValues>({ control, disabled }: Props<T>) {
+export function PricingFields<T extends FieldValues>({ control, disabled, totalLabel = 'Total a cobrar' }: Props<T>) {
   const price = useWatch({ control, name: 'basePrice' as Path<T> })
   const discount = useWatch({ control, name: 'discountPercent' as Path<T> })
   const total = price == null || price === '' ? null
@@ -26,7 +26,7 @@ export function PricingFields<T extends FieldValues>({ control, disabled }: Prop
         )} />
       </Stack>
       <Typography sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
-        Total a cobrar: {total == null ? 'Sin precio' : total.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+        {totalLabel}: {total == null ? 'Sin precio' : total.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
       </Typography>
     </Stack>
   )

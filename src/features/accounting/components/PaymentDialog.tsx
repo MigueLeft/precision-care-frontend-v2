@@ -1,26 +1,33 @@
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField, Typography } from '@mui/material'
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material'
 import { AppButton } from '@/components/AppButton'
 import { PricingFields } from '@/components/ui/PricingFields'
 import { usePaymentMethods } from '@/features/catalogs'
 import { usePayAppointment, useUpdateAppointmentPricing } from '../hooks/useAccounting'
-import { paymentSchema, paymentToday } from '../schemas/accounting.schema'
+import { paymentSchema } from '../schemas/accounting.schema'
 import type { AccountingAppointment, PaymentPayload } from '../types'
 
+import { saleItemsSchema } from '../schemas/accounting-catalog.schema'
+import type { CheckoutItem } from '../types/catalog'
+import { CheckoutItems } from './CheckoutItems'
+import { PaymentDetailsFields } from './PaymentDetailsFields'
+
+type PaymentFormValues = Omit<PaymentPayload, 'items'> & { items: CheckoutItem[] }
 type Props = { appointment: AccountingAppointment; mode: 'pay' | 'price'; onClose: () => void }
 
 export function PaymentDialog({ appointment, mode, onClose }: Props) {
   const paying = mode === 'pay'
   const methods = usePaymentMethods('accounting', paying)
-  const { control, handleSubmit } = useForm<PaymentPayload>({
+  const { control, handleSubmit } = useForm<PaymentFormValues>({
     resolver: zodResolver(paymentSchema.extend({
+      items: saleItemsSchema,
       paymentMethodId: paying ? paymentSchema.shape.paymentMethodId : z.number(),
       paymentDate: paying ? paymentSchema.shape.paymentDate : z.string(),
       paymentReference: paying ? paymentSchema.shape.paymentReference : z.string(),
     })),
-    defaultValues: { basePrice: appointment.basePrice ?? undefined, discountPercent: appointment.discountPercent, paymentMethodId: 0, paymentDate: '', paymentReference: '' },
+    defaultValues: { basePrice: appointment.basePrice ?? undefined, discountPercent: appointment.discountPercent, paymentMethodId: 0, paymentDate: '', paymentReference: '', items: [] },
   })
   const pay = usePayAppointment(onClose)
   const price = useUpdateAppointmentPricing(onClose)
@@ -33,25 +40,13 @@ export function PaymentDialog({ appointment, mode, onClose }: Props) {
         <Stack spacing={2.5} sx={{ pt: 1 }}>
           <Typography>{appointment.patientName} · {appointment.specialistName ?? 'Sin especialista'}</Typography>
           <Typography color="text.secondary">Importes en USD</Typography>
-          <PricingFields control={control} disabled={pending || paying || appointment.basePrice !== null} />
+          <PricingFields control={control} totalLabel="Total de la cita" disabled={pending || paying || appointment.basePrice !== null} />
           {paying && <>
-            <Controller name="paymentDate" control={control} render={({ field, fieldState }) => (
-              <TextField {...field} type="date" label="Fecha de pago" required fullWidth disabled={pending}
-                error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Indica el día en que se realizó el pago.'}
-                slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: paymentToday() } }} />
-            )} />
-            <Controller name="paymentReference" control={control} render={({ field, fieldState }) => (
-              <TextField {...field} label="Número de referencia" required fullWidth disabled={pending}
-                error={!!fieldState.error} helperText={fieldState.error?.message} slotProps={{ htmlInput: { maxLength: 100 } }} />
-            )} />
-            {methods.isError && <Alert severity="error">No se pudieron cargar los métodos. <Button onClick={() => void methods.refetch()}>Reintentar</Button></Alert>}
-            {!methods.isLoading && !methods.isError && available.length === 0 && <Alert severity="warning">Crea o activa un método de pago en Catálogos para continuar.</Alert>}
-            <Controller name="paymentMethodId" control={control} render={({ field, fieldState }) => (
-              <TextField {...field} select label="Método de pago" value={field.value || ''} onChange={(e) => field.onChange(Number(e.target.value))}
-                disabled={methods.isLoading || pending} error={!!fieldState.error} helperText={fieldState.error?.message} fullWidth>
-                {available.map((method) => <MenuItem key={method.id} value={method.id} sx={{ borderLeft: '5px solid', borderLeftColor: method.color }}>{method.name}</MenuItem>)}
-              </TextField>
-            )} />
+            <Controller name="items" control={control} render={({ field, fieldState }) => <Stack spacing={1}>
+              <CheckoutItems value={field.value} onChange={field.onChange} disabled={pending} appointmentTotal={appointment.total ?? 0} />
+              {fieldState.error && <Typography color="error.main">Revisa las cantidades: deben ser enteras entre 1 y 10.000.</Typography>}
+            </Stack>} />
+            <PaymentDetailsFields control={control} dateName="paymentDate" disabled={pending} />
           </>}
         </Stack>
       </DialogContent>

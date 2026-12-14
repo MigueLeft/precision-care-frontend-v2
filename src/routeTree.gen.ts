@@ -25,6 +25,7 @@ import { Route as AppIngresablesRouteImport } from './routes/_app/ingresables'
 import { Route as AppEspecialistasRouteImport } from './routes/_app/especialistas'
 import { Route as AppEntregablesRouteImport } from './routes/_app/entregables'
 import { Route as AppContabilidadRouteImport } from './routes/_app/contabilidad'
+import { Route as AppConfiguracionRouteImport } from './routes/_app/configuracion'
 import { Route as AppCitasRouteImport } from './routes/_app/citas'
 import { Route as AppCatalogosRouteImport } from './routes/_app/catalogos'
 import { Route as MobileAgendaIndexRouteImport } from './routes/_mobile/agenda/index'
@@ -132,6 +133,13 @@ const AppContabilidadRoute = AppContabilidadRouteImport.update({
   getParentRoute: () => AppRouteRoute,
 } as any).lazy(() =>
   import('./routes/_app/contabilidad.lazy').then((d) => d.Route),
+)
+const AppConfiguracionRoute = AppConfiguracionRouteImport.update({
+  id: '/configuracion',
+  path: '/configuracion',
+  getParentRoute: () => AppRouteRoute,
+} as any).lazy(() =>
+  import('./routes/_app/configuracion.lazy').then((d) => d.Route),
 )
 const AppCitasRoute = AppCitasRouteImport.update({
   id: '/citas',
@@ -294,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/catalogos': typeof AppCatalogosRoute
   '/citas': typeof AppCitasRoute
+  '/configuracion': typeof AppConfiguracionRoute
   '/contabilidad': typeof AppContabilidadRoute
   '/entregables': typeof AppEntregablesRoute
   '/especialistas': typeof AppEspecialistasRoute
@@ -336,6 +345,7 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/catalogos': typeof AppCatalogosRoute
   '/citas': typeof AppCitasRoute
+  '/configuracion': typeof AppConfiguracionRoute
   '/contabilidad': typeof AppContabilidadRoute
   '/entregables': typeof AppEntregablesRoute
   '/especialistas': typeof AppEspecialistasRoute
@@ -380,6 +390,7 @@ export interface FileRoutesById {
   '/_mobile': typeof MobileRouteRouteWithChildren
   '/_app/catalogos': typeof AppCatalogosRoute
   '/_app/citas': typeof AppCitasRoute
+  '/_app/configuracion': typeof AppConfiguracionRoute
   '/_app/contabilidad': typeof AppContabilidadRoute
   '/_app/entregables': typeof AppEntregablesRoute
   '/_app/especialistas': typeof AppEspecialistasRoute
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/'
     | '/catalogos'
     | '/citas'
+    | '/configuracion'
     | '/contabilidad'
     | '/entregables'
     | '/especialistas'
@@ -467,6 +479,7 @@ export interface FileRouteTypes {
     | '/'
     | '/catalogos'
     | '/citas'
+    | '/configuracion'
     | '/contabilidad'
     | '/entregables'
     | '/especialistas'
@@ -510,6 +523,7 @@ export interface FileRouteTypes {
     | '/_mobile'
     | '/_app/catalogos'
     | '/_app/citas'
+    | '/_app/configuracion'
     | '/_app/contabilidad'
     | '/_app/entregables'
     | '/_app/especialistas'
@@ -670,6 +684,13 @@ declare module '@tanstack/react-router' {
       path: '/contabilidad'
       fullPath: '/contabilidad'
       preLoaderRoute: typeof AppContabilidadRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/configuracion': {
+      id: '/_app/configuracion'
+      path: '/configuracion'
+      fullPath: '/configuracion'
+      preLoaderRoute: typeof AppConfiguracionRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/citas': {
@@ -921,6 +942,7 @@ const AppPacientesPatientIdRouteRouteWithChildren =
 interface AppRouteRouteChildren {
   AppCatalogosRoute: typeof AppCatalogosRoute
   AppCitasRoute: typeof AppCitasRoute
+  AppConfiguracionRoute: typeof AppConfiguracionRoute
   AppContabilidadRoute: typeof AppContabilidadRoute
   AppEntregablesRoute: typeof AppEntregablesRoute
   AppEspecialistasRoute: typeof AppEspecialistasRoute
@@ -941,6 +963,7 @@ interface AppRouteRouteChildren {
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppCatalogosRoute: AppCatalogosRoute,
   AppCitasRoute: AppCitasRoute,
+  AppConfiguracionRoute: AppConfiguracionRoute,
   AppContabilidadRoute: AppContabilidadRoute,
   AppEntregablesRoute: AppEntregablesRoute,
   AppEspecialistasRoute: AppEspecialistasRoute,

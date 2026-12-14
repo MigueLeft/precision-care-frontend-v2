@@ -14,7 +14,8 @@ export async function fetchAccountingTransactions(filters: AccountingTransaction
   return (await api.get<AccountingTransactionsList>('/accounting/transactions', { params })).data
 }
 export async function payAppointment(id: number, payload: PaymentPayload) {
-  return (await api.post<{ payment: { id: number } }>(`/accounting/appointments/${id}/payment`, payload)).data.payment
+  const items = payload.items?.map(({ catalogItemId, quantity, unitAmount }) => ({ catalogItemId, quantity, unitAmount }))
+  return (await api.post<{ payment: { id: number } }>(`/accounting/appointments/${id}/payment`, { ...payload, items })).data.payment
 }
 export async function updateAppointmentPricing(id: number, payload: PricingPayload) {
   return (await api.patch<{ appointment: { id: number } }>(`/accounting/appointments/${id}/pricing`, payload)).data.appointment

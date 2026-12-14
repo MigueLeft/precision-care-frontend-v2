@@ -43,7 +43,7 @@ export const sidebarNavConfig: SidebarNavSection[] = [
       { label: 'Contabilidad', icon: AccountBalanceWalletOutlinedIcon, to: '/contabilidad' },
       { label: 'Catálogos', icon: Inventory2OutlinedIcon, to: '/catalogos' },
       { label: 'Usuarios y roles', icon: AdminPanelSettingsOutlinedIcon, to: '/usuarios-y-roles' },
-      { label: 'Configuración', icon: SettingsOutlinedIcon },
+      { label: 'Configuración', icon: SettingsOutlinedIcon, to: '/configuracion' },
     ],
   },
 ]

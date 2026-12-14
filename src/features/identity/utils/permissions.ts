@@ -11,6 +11,7 @@ export const PAGE_PERMISSIONS: Record<string, string> = {
   '/pacientes': 'pacientes:read',
   '/citas': 'citas:read',
   '/contabilidad': 'contabilidad:read',
+  '/configuracion': 'contabilidad:read',
   '/ingresables': 'ingresables:read',
   '/entregables': 'plantillas_entregable:read',
   '/especialistas': 'especialistas:read',

@@ -20,7 +20,7 @@ export function AccountingTable({ appointments, onPay, onPrice, onVoid }: Props)
               <TableCell><Typography sx={{ fontWeight: 600 }}>{a.patientName}</Typography><Typography variant="body2" color="text.secondary">{a.paidSpecialistName ?? a.specialistName ?? 'Sin especialista'}</Typography></TableCell>
               <TableCell>{formatAmount(a.basePrice)}</TableCell>
               <TableCell>{a.discountPercent} %</TableCell>
-              <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(a.paidAt ? a.paidAmount : a.total)}</TableCell>
+              <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(a.paidAt ? a.paidAmount : a.total)}{a.additionalAmount > 0 && <Typography variant="caption" sx={{ display: 'block' }}>Incluye {formatAmount(a.additionalAmount)} en adicionales</Typography>}</TableCell>
               <TableCell>
                 <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
                   <Chip size="small" label={a.paidAt ? 'Pagada' : 'Por pagar'} color={a.paidAt ? 'success' : 'warning'} />

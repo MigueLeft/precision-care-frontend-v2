@@ -24,10 +24,12 @@ export function AccountingAudit() {
             <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 } }}>
               <Stack direction={{ xs: 'column', md: 'row' }} spacing={4}>
                 <Stack sx={{ flex: 2 }}><Typography color="text.secondary">Ingresos cobrados</Typography><Typography sx={{ fontSize: 28, fontWeight: 600, color: 'primary.main', fontVariantNumeric: 'tabular-nums' }}>{formatAmount(report.income)} USD</Typography><Typography variant="caption">{report.paidCount} pagos · {formatAmount(report.discounts)} USD en descuentos</Typography></Stack>
-                <Stack sx={{ flex: 1 }}><Typography color="text.secondary">Cuentas por cobrar</Typography><Typography variant="h2">{formatAmount(report.receivables.amount)} USD</Typography><Typography variant="caption">{report.receivables.count} citas pendientes del período</Typography></Stack>
+                <Stack sx={{ flex: 1 }}><Typography color="text.secondary">Gastos registrados</Typography><Typography variant="h2">{formatAmount(report.expenses)} USD</Typography><Typography variant="caption">{report.expenseCount} movimientos</Typography></Stack>
+                <Stack sx={{ flex: 1 }}><Typography color="text.secondary">Saldo neto</Typography><Typography sx={{ fontSize: 28, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(report.netIncome)} USD</Typography><Typography variant="caption">Ingresos menos gastos del período</Typography></Stack>
               </Stack>
             </Paper>
-            <Typography color="text.secondary" variant="body2">Los ingresos se calculan por fecha de pago. Las cuentas por cobrar corresponden a citas del rango seleccionado; excluyen cancelaciones y ausencias. Fechas en tu zona horaria local.</Typography>
+            <Typography color="text.secondary" variant="body2">Los ingresos incluyen {formatAmount(report.catalogIncome)} USD de productos y servicios. Los gastos se restan por su fecha de movimiento. Los movimientos anulados se excluyen. Fechas en tu zona horaria local.</Typography>
+            <Typography color="text.secondary">Cuentas por cobrar: {formatAmount(report.receivables.amount)} USD · {report.receivables.count} citas pendientes del período (excluye cancelaciones y ausencias).</Typography>
             {report.receivables.unpricedCount > 0 && <Alert severity="warning">Hay {report.receivables.unpricedCount} citas sin precio. Sus importes aún no están incluidos en las cuentas por cobrar.</Alert>}
             <Stack direction={{ xs: 'column', lg: 'row' }} spacing={3}>
               <AccountingBreakdown title="Ingresos por especialista" rows={report.specialists} />

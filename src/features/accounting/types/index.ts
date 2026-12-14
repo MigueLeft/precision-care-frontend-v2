@@ -1,4 +1,5 @@
 export interface AccountingAppointment {
+  additionalAmount: number
   id: number
   startAtUtc: string
   status: string
@@ -23,13 +24,17 @@ export interface AccountingList {
   pageSize: number
 }
 export interface AccountingGroup {
-  id: number
+  id: number | null
   name: string
   amount: number
   count: number
   color?: string
 }
 export interface AccountingReport {
+  catalogIncome: number
+  expenses: number
+  netIncome: number
+  expenseCount: number
   income: number
   paidCount: number
   discounts: number
@@ -39,9 +44,10 @@ export interface AccountingReport {
 }
 export type AccountingFilters = { page: number; pageSize: number; status: 'all' | 'paid' | 'unpaid'; q?: string; from?: string; to?: string }
 export type PricingPayload = { basePrice: number; discountPercent: number }
-export type PaymentPayload = PricingPayload & { paymentMethodId: number; paymentDate: string; paymentReference: string }
+export type PaymentPayload = PricingPayload & { paymentMethodId: number; paymentDate: string; paymentReference: string; items?: import('./catalog').SaleItem[] }
 
 export interface AccountingTransaction {
+  additionalAmount: number
   id: number
   appointmentId: number
   appointmentDate: string | null
