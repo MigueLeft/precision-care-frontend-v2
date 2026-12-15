@@ -11,6 +11,7 @@ import {
 import { appointmentsKeys } from './appointments.keys'
 import { getApiErrorMessage } from '@/utils/get-api-error-message'
 import type { ClinicalNotesDraft, Consultation } from '@/features/consultations'
+import type { CancellationStatus } from '../schemas/appointment-status.schema'
 import type {
   Appointment,
   CreateAppointmentPayload,
@@ -74,11 +75,11 @@ export function useUpdatePreloadNotes(id: number) {
 export function useCancelAppointment(options?: { onSuccess?: () => void }) {
   const invalidate = useInvalidateAppointments()
   return useMutation({
-    mutationFn: (id: number) =>
-      updateAppointment(id, { status: 'cancelled_by_clinic' }),
-    onSuccess: () => {
+    mutationFn: ({ id, status }: { id: number; status: CancellationStatus }) =>
+      updateAppointment(id, { status }),
+    onSuccess: (appointment) => {
       invalidate()
-      toast.success('Cita cancelada')
+      toast.success(appointment.status === 'no_show' ? 'Cita marcada como no asistió' : 'Cita cancelada')
       options?.onSuccess?.()
     },
     onError: (error) => {

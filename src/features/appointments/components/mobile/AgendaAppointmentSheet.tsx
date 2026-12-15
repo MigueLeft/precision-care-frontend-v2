@@ -1,3 +1,4 @@
+import { isAwaitingConsultation } from '../../utils/appointment-helpers'
 import { Box, Stack, SwipeableDrawer, Typography } from '@mui/material'
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
@@ -87,11 +88,12 @@ export function AgendaAppointmentSheet({ appointment, onClose, onCancel }: Agend
             </Stack>
           )}
 
+          {appointment.status === 'no_show' && <RescheduleAppointmentButton appointment={appointment} />}
           {!isCancelled(appointment.status) && (
             <Stack spacing={1}>
               <ConfirmAppointmentButton appointment={appointment} />
               <RescheduleAppointmentButton appointment={appointment} />
-              {(appointment.status === 'scheduled' || appointment.status === 'confirmed') && can('citas:update') && (
+              {(isAwaitingConsultation(appointment.status)) && can('citas:update') && (
                 <AppButton variant="outlined" color="error" startIcon={<CancelOutlinedIcon />} onClick={() => onCancel(appointment)}>
                   Cancelar cita
                 </AppButton>

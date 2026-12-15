@@ -1,7 +1,7 @@
 ﻿import { api } from '@/utils/api'
 import type { CalendarColors, PendingTemplate, PendingTemplateInput } from '../types'
 export async function fetchCalendarColors() {
-  const { data } = await api.get<{ colors: CalendarColors | null }>('/workflow-settings/calendar-colors')
+  const { data } = await api.get<{ colors: Partial<CalendarColors> | null }>('/workflow-settings/calendar-colors')
   return data.colors
 }
 export async function saveCalendarColors(colors: CalendarColors) {

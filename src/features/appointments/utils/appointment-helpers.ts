@@ -6,6 +6,8 @@ import type {
 } from '../types'
 
 export const APPOINTMENT_STATUS_LABELS: Record<AppointmentStatus, string> = {
+  rescheduled_by_patient: 'Reprogramada por paciente',
+  rescheduled_by_clinic: 'Reprogramada por clínica',
   scheduled: 'Sin confirmar',
   confirmed: 'Confirmada',
   in_progress: 'En curso',
@@ -19,6 +21,8 @@ export const APPOINTMENT_STATUS_COLORS: Record<
   AppointmentStatus,
   'success' | 'info' | 'warning' | 'default' | 'error'
 > = {
+  rescheduled_by_patient: 'warning',
+  rescheduled_by_clinic: 'warning',
   scheduled: 'default',
   confirmed: 'info',
   in_progress: 'success',
@@ -44,6 +48,10 @@ const CANCELLED_STATUSES: AppointmentStatus[] = [
   'cancelled_by_clinic',
   'no_show',
 ]
+
+export function isAwaitingConsultation(status: AppointmentStatus): boolean {
+  return ['scheduled', 'confirmed', 'rescheduled_by_patient', 'rescheduled_by_clinic'].includes(status)
+}
 
 export function isCancelled(status: AppointmentStatus): boolean {
   return CANCELLED_STATUSES.includes(status)

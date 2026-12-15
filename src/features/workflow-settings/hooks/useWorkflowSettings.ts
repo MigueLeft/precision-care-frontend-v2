@@ -1,4 +1,4 @@
-﻿import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { blue, green, orange, grey, red, purple, teal } from '@mui/material/colors'
 import { useCan, useMe } from '@/features/identity'
 import { toast } from '@/utils/toast'
@@ -6,12 +6,13 @@ import { getApiErrorMessage } from '@/utils/get-api-error-message'
 import { fetchCalendarColors, fetchPendingTemplates, saveCalendarColors, savePendingTemplate } from '../services/workflow-settings.service'
 import type { CalendarColors, PendingTemplateInput } from '../types'
 export const DEFAULT_CALENDAR_COLORS: CalendarColors = {
+  rescheduled_by_patient: orange[700], rescheduled_by_clinic: purple[600],
   scheduled: blue[700], confirmed: teal[700], in_progress: orange[800], completed: green[700],
   cancelled_by_patient: red[700], cancelled_by_clinic: purple[700], no_show: grey[700],
 }
 export function useCalendarColors() {
   const { data: me } = useMe()
-  return useQuery({ queryKey: ['workflow-settings', 'calendar-colors', me?.id], queryFn: fetchCalendarColors, enabled: !!me?.permissions.includes('citas:read'), staleTime: 60_000 })
+  return useQuery({ queryKey: ['workflow-settings', 'calendar-colors', me?.id], queryFn: async () => ({ ...DEFAULT_CALENDAR_COLORS, ...await fetchCalendarColors() }), enabled: !!me?.permissions.includes('citas:read'), staleTime: 60_000 })
 }
 export function useSaveCalendarColors() {
   const client = useQueryClient()

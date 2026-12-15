@@ -1,4 +1,4 @@
-﻿import { z } from 'zod'
+import { z } from 'zod'
 export const pendingTemplateSchema = z.object({
   name: z.string().trim().min(1, 'Escribe el nombre del grupo.').max(100),
   active: z.boolean(),
@@ -7,4 +7,4 @@ export const pendingTemplateSchema = z.object({
 })
 export type PendingTemplateValues = z.infer<typeof pendingTemplateSchema>
 const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un color hexadecimal de seis dígitos.')
-export const calendarColorsSchema = z.object({ scheduled: color, confirmed: color, in_progress: color, completed: color, cancelled_by_patient: color, cancelled_by_clinic: color, no_show: color })
+export const calendarColorsSchema = z.object({ rescheduled_by_patient: color, rescheduled_by_clinic: color, scheduled: color, confirmed: color, in_progress: color, completed: color, cancelled_by_patient: color, cancelled_by_clinic: color, no_show: color })

@@ -6,11 +6,12 @@ import { AppButton } from '@/components/AppButton'
 import { hasPermission, useMe, VIEW_ALL_APPOINTMENTS } from '@/features/identity'
 import { useConsultationByAppointment } from '@/features/consultations'
 import type { Appointment } from '../types'
-import { getPrimarySpecialist, isCancelled } from '../utils/appointment-helpers'
+import { getPrimarySpecialist, isCancelled, isAwaitingConsultation } from '../utils/appointment-helpers'
 import { useStartConsultation } from '../hooks/useAppointmentMutations'
 import { AppointmentPreparationActions } from './AppointmentPreparationActions'
 import { ConfirmAppointmentButton } from './ConfirmAppointmentButton'
 import { useAppointmentWorkflow } from '../hooks/useAppointmentWorkflow'
+import { RescheduleAppointmentButton } from './workflow/RescheduleAppointmentButton'
 
 interface AppointmentActionsProps {
   appointment: Appointment
@@ -51,9 +52,10 @@ export function AppointmentActions({ appointment, onEdit, onCancel }: Appointmen
 
   if (isCancelled(appointment.status)) {
     return (
-      <Typography sx={{ fontSize: '13px', color: 'text.secondary', mt: 2 }}>
-        Esta cita fue cancelada.
-      </Typography>
+      <Stack spacing={1} sx={{ mt: 2 }}>
+        <Typography sx={{ fontSize: '13px', color: 'text.secondary' }}>{appointment.status === 'no_show' ? 'El paciente no asistió a esta cita.' : 'Esta cita fue cancelada.'}</Typography>
+        {appointment.status === 'no_show' && <RescheduleAppointmentButton appointment={appointment} />}
+      </Stack>
     )
   }
 
@@ -83,7 +85,7 @@ export function AppointmentActions({ appointment, onEdit, onCancel }: Appointmen
         </AppButton>
       )}
 
-      {(appointment.status === 'scheduled' || appointment.status === 'confirmed') && (
+      {(isAwaitingConsultation(appointment.status)) && (
         <>
           <ConfirmAppointmentButton appointment={appointment} />
           {canStart && (

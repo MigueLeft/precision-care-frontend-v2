@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Box, Fab, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
-import { ConfirmDialog } from '@/components/ConfirmDialog'
+import { CancelAppointmentDialog } from '../CancelAppointmentDialog'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
 import { useAgendaAppointments } from '../../hooks/useAgendaAppointments'
-import { useCancelAppointment, useCreateAppointment } from '../../hooks/useAppointmentMutations'
+import { useCreateAppointment } from '../../hooks/useAppointmentMutations'
 import { appointmentFormDefaultValues, type AppointmentFormValues } from '../../schemas/appointment-form.schema'
 import { mapFormToPayload } from '../../utils/appointment-mappers'
 import { isCreatableDay, startOfDay, toDateKey } from '../../utils/calendar-dates'
@@ -23,7 +23,7 @@ const AGENDA_FILTERS: AppointmentFilters = {
   q: '',
   from: '',
   to: '',
-  statuses: ['scheduled', 'confirmed', 'in_progress', 'completed'],
+  statuses: ['scheduled', 'confirmed', 'rescheduled_by_patient', 'rescheduled_by_clinic', 'in_progress', 'completed'],
   modality: '',
   specialistId: '',
   confirmation: '',
@@ -40,7 +40,6 @@ export function MobileAgendaPage() {
   const agenda = useAgendaAppointments(filters, selected, view === 'month' ? 'month' : 'week')
 
   const createMutation = useCreateAppointment({ onSuccess: () => setDraft(null) })
-  const cancelMutation = useCancelAppointment({ onSuccess: () => setCancelling(null) })
   const openAppointment = agenda.all.find((a) => a.id === openId) ?? null
   const select = (day: Date) => setSelected(startOfDay(day))
   const openDay = (day: Date) => {
@@ -106,19 +105,7 @@ export function MobileAgendaPage() {
         onSubmit={(values) => createMutation.mutate(mapFormToPayload(values))}
         onClose={() => setDraft(null)}
       />
-      <ConfirmDialog
-        open={cancelling !== null}
-        title="Cancelar cita"
-        description={`¿Cancelar la cita de ${cancelling?.patientName ?? 'este paciente'}?`}
-        confirmLabel="Cancelar cita"
-        isConfirming={cancelMutation.isPending}
-        onConfirm={() => {
-          if (!cancelling) return
-          cancelMutation.mutate(cancelling.id)
-          setOpenId(null)
-        }}
-        onClose={() => setCancelling(null)}
-      />
+      <CancelAppointmentDialog id={cancelling?.id ?? null} onClose={() => setCancelling(null)} />
     </>
   )
 }

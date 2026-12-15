@@ -1,3 +1,4 @@
+import { isAwaitingConsultation } from '../utils/appointment-helpers'
 import { Box, Stack, Typography } from '@mui/material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { useNavigate } from '@tanstack/react-router'
@@ -29,7 +30,7 @@ export function ConsultationPreloadPage({ appointmentId }: { appointmentId: numb
   }
 
   const start = new Date(appointment.startAtUtc)
-  const canPreload = appointment.status === 'scheduled' || appointment.status === 'confirmed'
+  const canPreload = isAwaitingConsultation(appointment.status)
 
   return (
     <Box>

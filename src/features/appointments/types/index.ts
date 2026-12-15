@@ -15,6 +15,8 @@ export type AppointmentStatus =
   | 'cancelled_by_patient'
   | 'cancelled_by_clinic'
   | 'no_show'
+  | 'rescheduled_by_patient'
+  | 'rescheduled_by_clinic'
 
 export type AppointmentRole = 'primary' | 'companion'
 

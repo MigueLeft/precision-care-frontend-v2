@@ -1,4 +1,4 @@
-﻿export const APPOINTMENT_STATES = ['scheduled', 'confirmed', 'in_progress', 'completed', 'cancelled_by_patient', 'cancelled_by_clinic', 'no_show'] as const
+export const APPOINTMENT_STATES = ['scheduled', 'confirmed', 'rescheduled_by_patient', 'rescheduled_by_clinic', 'in_progress', 'completed', 'cancelled_by_patient', 'cancelled_by_clinic', 'no_show'] as const
 export type CalendarColors = Record<(typeof APPOINTMENT_STATES)[number], string>
 export interface PendingTemplateItem { code: string; label: string }
 export interface PendingTemplate { id: number; name: string; active: boolean; items: PendingTemplateItem[] }

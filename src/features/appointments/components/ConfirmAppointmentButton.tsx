@@ -18,7 +18,7 @@ export function ConfirmAppointmentButton({ appointment }: ConfirmAppointmentButt
   const isCreator = me != null && appointment.createdBy === me.id && me.permissions.includes('citas:update')
   if (!canConfirmAppointments(me) && !isCreator) return null
 
-  if (appointment.status === 'scheduled') {
+  if (['scheduled', 'rescheduled_by_patient', 'rescheduled_by_clinic'].includes(appointment.status)) {
     return (
       <AppButton
         variant="contained"

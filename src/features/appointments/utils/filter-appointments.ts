@@ -21,7 +21,7 @@ export const defaultAppointmentFilters: AppointmentFilters = {
   q: '',
   from: '',
   to: '',
-  statuses: ['scheduled', 'confirmed', 'in_progress'],
+  statuses: ['scheduled', 'confirmed', 'rescheduled_by_patient', 'rescheduled_by_clinic', 'in_progress'],
   modality: '',
   specialistId: '',
   confirmation: '',
