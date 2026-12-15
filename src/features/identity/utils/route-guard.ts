@@ -7,8 +7,12 @@ import { hasPermission } from './permissions'
 // `beforeLoad` de una ruta que exige un permiso: sin él se vuelve al inicio
 // (antes de que el loader pida datos que responderían 403).
 export function requirePermission(code: string) {
+  return requireAnyPermission([code])
+}
+
+export function requireAnyPermission(codes: string[]) {
   return async ({ context }: { context: { queryClient: QueryClient } }) => {
     const me = await context.queryClient.ensureQueryData({ queryKey: identityKeys.me, queryFn: fetchMe })
-    if (!hasPermission(me, code)) throw redirect({ to: '/' })
+    if (!codes.some((code) => hasPermission(me, code))) throw redirect({ to: '/' })
   }
 }

@@ -126,7 +126,7 @@ export function AppointmentFormFields({ control, lockPatient, setValue, priceLoc
         </Grid>
       )}
 
-      <AppointmentScheduleFields control={control} />
+      <AppointmentScheduleFields control={control} disabled={priceLocked} />
 
       <AppointmentAdditionalFields control={control} />
     </Grid>

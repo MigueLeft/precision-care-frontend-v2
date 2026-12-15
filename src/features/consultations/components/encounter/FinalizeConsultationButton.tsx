@@ -3,7 +3,8 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { useNavigate } from '@tanstack/react-router'
 import { AppButton } from '@/components/AppButton'
-import { ConfirmDialog } from '@/components/ConfirmDialog'
+import { FinalizeConsultationDialog } from './FinalizeConsultationDialog'
+import type { PendingSelection } from '@/features/workflow-settings'
 import { useUpdateConsultation } from '../../hooks/useConsultationDetail'
 import {
   clearConsultationDraft,
@@ -46,13 +47,13 @@ export function FinalizeConsultationButton({ consultation, readOnly }: FinalizeC
   }
 
   // Primero llega a la base lo pendiente del respaldo local; al finalizar se borra.
-  async function finalizeConsultation() {
+  async function finalizeConsultation(pendingItems: PendingSelection[]) {
     setFlushing(true)
     const ready = await flushBeforeFinalize(consultation.id)
     setFlushing(false)
     if (!ready) return
     finalize.mutate(
-      { status: 'completed' },
+      { status: 'completed', pendingItems },
       {
         onSuccess: () => {
           clearConsultationDraft(consultation.id)
@@ -90,16 +91,12 @@ export function FinalizeConsultationButton({ consultation, readOnly }: FinalizeC
       >
         Finalizar consulta
       </AppButton>
-      <ConfirmDialog
-        open={confirmOpen}
-        title="Finalizar consulta"
+      {confirmOpen && <FinalizeConsultationDialog
         description={finalizeDescription(consultation)}
-        confirmLabel="Finalizar"
-        color="primary"
-        isConfirming={flushing || finalize.isPending}
+        loading={flushing || finalize.isPending}
         onConfirm={finalizeConsultation}
         onClose={() => setConfirmOpen(false)}
-      />
+      />}
     </>
   )
 }

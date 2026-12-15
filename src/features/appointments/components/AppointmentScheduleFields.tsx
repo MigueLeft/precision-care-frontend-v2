@@ -7,13 +7,14 @@ import type { AppointmentFormValues } from '../schemas/appointment-form.schema'
 
 type AppointmentScheduleFieldsProps = {
   control: Control<AppointmentFormValues>
+  disabled?: boolean
 }
 
 const todayIso = new Date().toLocaleDateString('en-CA')
 
 // Fecha y duración en una fila; la hora (hora, minutos y a. m./p. m.) ocupa la
 // suya propia para que sus tres selectores no queden apretados.
-export function AppointmentScheduleFields({ control }: AppointmentScheduleFieldsProps) {
+export function AppointmentScheduleFields({ control, disabled }: AppointmentScheduleFieldsProps) {
   return (
     <>
       <Grid size={{ xs: 12, sm: 6 }}>
@@ -25,6 +26,7 @@ export function AppointmentScheduleFields({ control }: AppointmentScheduleFields
               {...field}
               type="date"
               label="Fecha"
+              disabled={disabled}
               error={!!error}
               helperText={error?.message}
               slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: todayIso } }}
@@ -41,6 +43,7 @@ export function AppointmentScheduleFields({ control }: AppointmentScheduleFields
             <TextField
               type="number"
               label="Duración (min)"
+              disabled={disabled}
               value={field.value ?? ''}
               onChange={(e) =>
                 field.onChange(e.target.value === '' ? undefined : Number(e.target.value))
@@ -64,6 +67,7 @@ export function AppointmentScheduleFields({ control }: AppointmentScheduleFields
           render={({ field, fieldState: { error } }) => (
             <TimeField12h
               label="Hora"
+              disabled={disabled}
               value={field.value}
               onChange={field.onChange}
               onBlur={field.onBlur}

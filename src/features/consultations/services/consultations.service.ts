@@ -1,4 +1,5 @@
 import { api } from '@/utils/api'
+import type { PendingSelection } from '@/features/workflow-settings'
 import type {
   Consultation,
   ConsultationProblems,
@@ -66,7 +67,7 @@ export type UpdateConsultationPatch = Partial<
     | 'status'
     | 'visitType'
   >
-> & { problems?: ConsultationProblems }
+> & { problems?: ConsultationProblems; pendingItems?: PendingSelection[] }
 
 export async function updateConsultation(
   id: number,

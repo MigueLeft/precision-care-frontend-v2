@@ -14,7 +14,9 @@ export const Route = createFileRoute('/_app')({
 function AppLayout() {
   const { can } = useCan()
   // Pantallas sin permiso de lectura no aparecen en el menú.
-  const isNavAllowed = (to: string) => !PAGE_PERMISSIONS[to] || can(PAGE_PERMISSIONS[to])
+  const isNavAllowed = (to: string) => to === '/configuracion'
+    ? ['citas:read', 'catalogos:read', 'contabilidad:read'].some(can)
+    : !PAGE_PERMISSIONS[to] || can(PAGE_PERMISSIONS[to])
   return (
     <AppShell isNavAllowed={isNavAllowed}>
       <Outlet />

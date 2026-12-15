@@ -59,6 +59,7 @@ function AppointmentFormDialog({
     <Dialog open onClose={isSubmitting ? undefined : onClose} maxWidth="sm" fullWidth fullScreen={fullScreen}>
       <DialogTitle>{mode === 'create' ? 'Nueva cita' : 'Editar cita'}</DialogTitle>
       <DialogContent>
+        {mode === 'edit' && <Alert severity="info" sx={{ mb: 2 }}>Para cambiar la fecha, hora o duración, usa Reprogramar cita desde el detalle e indica el motivo.</Alert>}
         <AppointmentFormFields control={control} setValue={setValue} lockPatient={lockPatient} priceLocked={priceLocked} />
         <Stack spacing={1} sx={{ mt: 3 }}>
           <Typography variant="body2" color="text.secondary">Precio de la cita en USD{priceLocked ? ' · Precio y descuento guardados: importe protegido' : ''}</Typography>

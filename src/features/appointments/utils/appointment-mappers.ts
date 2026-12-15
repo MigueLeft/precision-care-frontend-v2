@@ -51,3 +51,14 @@ export function mapAppointmentToForm(
     remindEmail: true,
   }
 }
+
+// La edición de datos conserva el horario exacto; solo Reprogramar lo modifica.
+export function mapFormToUpdatePayload(values: AppointmentFormValues) {
+  return {
+    modality: values.modality,
+    type: values.type,
+    reason: values.reason?.trim() || undefined,
+    telemedicineLink: values.telemedicineLink?.trim() || undefined,
+    location: values.location?.trim() || undefined,
+  }
+}

@@ -18,7 +18,7 @@ export function AppShell({ children, isNavAllowed }: AppShellProps) {
       <Sidebar compact={compactSidebar} isAllowed={isNavAllowed} />
       <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <TopBar />
-        <Box sx={{ flex: 1, p: 4, bgcolor: 'background.default' }}>{children}</Box>
+        <Box sx={{ flex: 1, p: { xs: 2, sm: 4 }, bgcolor: 'background.default' }}>{children}</Box>
       </Box>
     </Box>
   )

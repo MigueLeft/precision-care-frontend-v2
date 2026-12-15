@@ -3,7 +3,7 @@ import { Box, Stack, Typography } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
 import { AppButton } from '@/components/AppButton'
 import { hasPermission } from '@/features/identity'
-import { ConfirmDialog } from '@/components/ConfirmDialog'
+import { CancelAppointmentDialog } from './CancelAppointmentDialog'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
 import {
   canViewAllAppointments,
@@ -13,27 +13,20 @@ import {
 } from '@/features/identity'
 import { useAppointments } from '../hooks/useAppointments'
 import { useCalendarNavigation } from '../hooks/useCalendarNavigation'
-import {
-  useCreateAppointment,
-  useUpdateAppointment,
-  useCancelAppointment,
-} from '../hooks/useAppointmentMutations'
+import { useCreateAppointment, useUpdateAppointment } from '../hooks/useAppointmentMutations'
 import {
   defaultAppointmentFilters,
   filterAppointments,
   type AppointmentFilters,
 } from '../utils/filter-appointments'
-import { mapFormToPayload, mapAppointmentToForm } from '../utils/appointment-mappers'
+import { mapFormToPayload, mapFormToUpdatePayload, mapAppointmentToForm } from '../utils/appointment-mappers'
 import { AppointmentsToolbar } from './AppointmentsToolbar'
 import { AppointmentsViewBody } from './AppointmentsViewBody'
 import { AppointmentFormModal } from './AppointmentFormModal'
 import { AppointmentDetailDrawer } from './AppointmentDetailDrawer'
 import { CalendarHeader } from './calendar/CalendarHeader'
 import { SpecialistLegend } from './calendar/SpecialistLegend'
-import {
-  appointmentFormDefaultValues,
-  type AppointmentFormValues,
-} from '../schemas/appointment-form.schema'
+import { appointmentFormDefaultValues, type AppointmentFormValues } from '../schemas/appointment-form.schema'
 
 export function AppointmentsPage() {
   const { data: appointments = [], isLoading, isError, error } = useAppointments()
@@ -50,7 +43,6 @@ export function AppointmentsPage() {
 
   const createMutation = useCreateAppointment({ onSuccess: () => setCreateDraft(null) })
   const updateMutation = useUpdateAppointment({ onSuccess: () => setEditingId(null) })
-  const cancelMutation = useCancelAppointment({ onSuccess: () => setCancelingId(null) })
 
   const editing = appointments.find((a) => a.id === editingId) ?? null
   const canViewAll = canViewAllAppointments(me)
@@ -72,7 +64,7 @@ export function AppointmentsPage() {
 
   function handleSubmit(values: AppointmentFormValues) {
     if (editingId) {
-      updateMutation.mutate({ id: editingId, payload: mapFormToPayload(values) })
+      updateMutation.mutate({ id: editingId, payload: mapFormToUpdatePayload(values) })
     } else {
       createMutation.mutate(mapFormToPayload(values))
     }
@@ -110,9 +102,9 @@ export function AppointmentsPage() {
         onToday={calendar.goToday}
         onNavigate={calendar.navigate}
       />
-      {isCalendar && canViewAll && (
+      {isCalendar && (
         <SpecialistLegend
-          specialists={specialists}
+          specialists={canViewAll ? specialists : []}
           selectedId={filters.specialistId}
           onSelect={(specialistId) => updateFilters({ specialistId })}
         />
@@ -152,15 +144,7 @@ export function AppointmentsPage() {
         onCancel={(id) => setCancelingId(id)}
       />
 
-      <ConfirmDialog
-        open={cancelingId !== null}
-        title="Cancelar cita"
-        description="¿Cancelar esta cita? El paciente y el especialista dejarán de verla como activa."
-        confirmLabel="Cancelar cita"
-        isConfirming={cancelMutation.isPending}
-        onConfirm={() => cancelingId && cancelMutation.mutate(cancelingId)}
-        onClose={() => setCancelingId(null)}
-      />
+      <CancelAppointmentDialog id={cancelingId} onClose={() => setCancelingId(null)} />
     </Box>
   )
 }

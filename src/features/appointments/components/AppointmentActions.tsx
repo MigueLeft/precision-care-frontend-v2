@@ -1,19 +1,16 @@
 import { Stack, Typography } from '@mui/material'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
-import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined'
-import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
-import PlaylistAddCheckIcon from '@mui/icons-material/PlaylistAddCheck'
 import { useNavigate } from '@tanstack/react-router'
 import { AppButton } from '@/components/AppButton'
 import { hasPermission, useMe, VIEW_ALL_APPOINTMENTS } from '@/features/identity'
 import { useConsultationByAppointment } from '@/features/consultations'
 import type { Appointment } from '../types'
 import { getPrimarySpecialist, isCancelled } from '../utils/appointment-helpers'
-import { useStartConsultation, useSendReminder } from '../hooks/useAppointmentMutations'
-import { SendIntakeAssignmentButton } from './SendIntakeAssignmentButton'
+import { useStartConsultation } from '../hooks/useAppointmentMutations'
+import { AppointmentPreparationActions } from './AppointmentPreparationActions'
 import { ConfirmAppointmentButton } from './ConfirmAppointmentButton'
+import { useAppointmentWorkflow } from '../hooks/useAppointmentWorkflow'
 
 interface AppointmentActionsProps {
   appointment: Appointment
@@ -32,7 +29,7 @@ export function AppointmentActions({ appointment, onEdit, onCancel }: Appointmen
         params: { consultationId: String(result.consultation.id) },
       }),
   })
-  const reminderMutation = useSendReminder()
+  const workflow = useAppointmentWorkflow(appointment.id)
 
   const primary = getPrimarySpecialist(appointment)
   const isAssignedSpecialist =
@@ -94,54 +91,13 @@ export function AppointmentActions({ appointment, onEdit, onCancel }: Appointmen
               variant="contained"
               startIcon={<PlayArrowIcon sx={{ fontSize: 18 }} />}
               loading={startMutation.isPending}
+              disabled={!workflow.data || workflow.isFetching || workflow.isError}
               onClick={() => startMutation.mutate(appointment.id)}
             >
               Iniciar consulta
             </AppButton>
           )}
-          {canUpdate && (
-            <>
-              <AppButton
-                variant="outlined"
-                startIcon={<PlaylistAddCheckIcon sx={{ fontSize: 18 }} />}
-                onClick={() =>
-                  navigate({
-                    to: '/citas/$appointmentId/precarga',
-                    params: { appointmentId: String(appointment.id) },
-                  })
-                }
-              >
-                Precargar datos de la consulta
-              </AppButton>
-              <AppButton
-                variant="outlined"
-                startIcon={<EditOutlinedIcon sx={{ fontSize: 16 }} />}
-                onClick={onEdit}
-              >
-                Editar cita
-              </AppButton>
-              <AppButton
-                variant="outlined"
-                color="error"
-                startIcon={<CancelOutlinedIcon sx={{ fontSize: 16 }} />}
-                onClick={onCancel}
-              >
-                Cancelar cita
-              </AppButton>
-              <AppButton
-                variant="text"
-                startIcon={<NotificationsNoneIcon sx={{ fontSize: 16 }} />}
-                loading={reminderMutation.isPending}
-                onClick={() => reminderMutation.mutate(appointment.id)}
-              >
-                Enviar recordatorio manual
-              </AppButton>
-              <SendIntakeAssignmentButton
-                appointmentId={appointment.id}
-                patientId={appointment.patientId}
-              />
-            </>
-          )}
+          {canUpdate && <AppointmentPreparationActions appointment={appointment} onEdit={onEdit} onCancel={onCancel} />}
         </>
       )}
     </Stack>

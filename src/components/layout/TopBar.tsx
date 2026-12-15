@@ -15,16 +15,18 @@ export function TopBar() {
       component="header"
       sx={{
         display: 'flex',
-        alignItems: 'center',
+        flexDirection: { xs: 'column', sm: 'row' },
+        alignItems: { xs: 'stretch', sm: 'center' },
         justifyContent: 'space-between',
-        px: 4,
+        gap: 2,
+        px: { xs: 2, sm: 4 },
         py: 2,
         borderBottom: '1px solid',
         borderColor: 'divider',
         bgcolor: 'background.paper',
       }}
     >
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0, overflowWrap: 'anywhere' }}>
         {breadcrumbs.map((crumb, index) => (
           <Stack key={crumb.label} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             {index > 0 && (
@@ -45,7 +47,7 @@ export function TopBar() {
         ))}
       </Stack>
 
-      <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'flex-end', flexShrink: 0 }}>
         <ButtonGroup size="small" aria-label="Idioma">
           {(['ES', 'EN'] as const).map((option) => (
             <Button

@@ -14,6 +14,8 @@ import {
 } from '../../utils/appointment-helpers'
 import { ConfirmAppointmentButton } from '../ConfirmAppointmentButton'
 import { useCan } from '@/features/identity'
+import { AppointmentWorkflowPanel } from '../workflow/AppointmentWorkflowPanel'
+import { RescheduleAppointmentButton } from '../workflow/RescheduleAppointmentButton'
 
 type AgendaAppointmentSheetProps = {
   appointment: Appointment | null
@@ -88,6 +90,7 @@ export function AgendaAppointmentSheet({ appointment, onClose, onCancel }: Agend
           {!isCancelled(appointment.status) && (
             <Stack spacing={1}>
               <ConfirmAppointmentButton appointment={appointment} />
+              <RescheduleAppointmentButton appointment={appointment} />
               {(appointment.status === 'scheduled' || appointment.status === 'confirmed') && can('citas:update') && (
                 <AppButton variant="outlined" color="error" startIcon={<CancelOutlinedIcon />} onClick={() => onCancel(appointment)}>
                   Cancelar cita
@@ -95,6 +98,7 @@ export function AgendaAppointmentSheet({ appointment, onClose, onCancel }: Agend
               )}
             </Stack>
           )}
+          <AppointmentWorkflowPanel key={appointment.id} appointment={appointment} />
         </Stack>
       )}
     </SwipeableDrawer>

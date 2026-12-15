@@ -1,10 +1,10 @@
 import { alpha, Box, ButtonBase, Chip, Stack, Typography } from '@mui/material'
 import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined'
 import type { Appointment } from '../../types'
+import { useCalendarColors, DEFAULT_CALENDAR_COLORS } from '@/features/workflow-settings'
 import { appointmentColor, isUnconfirmed } from '../../utils/calendar-colors'
 import { formatTime } from '../../utils/calendar-dates'
 import {
-  APPOINTMENT_STATUS_COLORS,
   APPOINTMENT_STATUS_LABELS,
   getPrimarySpecialistName,
 } from '../../utils/appointment-helpers'
@@ -19,7 +19,8 @@ type AgendaAppointmentCardProps = {
 // Una cita en la agenda del teléfono: hora, paciente y estado. Las sin
 // confirmar llevan borde punteado.
 export function AgendaAppointmentCard({ appointment, showDoctor, onOpen }: AgendaAppointmentCardProps) {
-  const color = appointmentColor(appointment)
+  const { data: colors } = useCalendarColors()
+  const color = appointmentColor(appointment, colors ?? DEFAULT_CALENDAR_COLORS)
   const unconfirmed = isUnconfirmed(appointment)
   const start = new Date(appointment.startAtUtc)
   const end = new Date(appointment.endAtUtc)
@@ -60,9 +61,8 @@ export function AgendaAppointmentCard({ appointment, showDoctor, onOpen }: Agend
           <Chip
             size="small"
             label={APPOINTMENT_STATUS_LABELS[appointment.status]}
-            color={APPOINTMENT_STATUS_COLORS[appointment.status]}
             variant={unconfirmed ? 'outlined' : 'filled'}
-            sx={{ height: 22, fontSize: '11.5px' }}
+            sx={(theme) => ({ height: 22, fontSize: '11.5px', bgcolor: color, color: theme.palette.getContrastText(color) })}
           />
           {appointment.modality === 'telemedicine' && (
             <VideocamOutlinedIcon sx={{ fontSize: 18, color: 'text.secondary' }} />

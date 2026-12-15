@@ -1,5 +1,7 @@
 import { alpha, Box, Tooltip, Typography } from '@mui/material'
 import type { Appointment } from '../../types'
+import { useCalendarColors, DEFAULT_CALENDAR_COLORS } from '@/features/workflow-settings'
+import { APPOINTMENT_STATUS_LABELS } from '../../utils/appointment-helpers'
 import { appointmentColor, isUnconfirmed } from '../../utils/calendar-colors'
 import { formatTime } from '../../utils/calendar-dates'
 import { getPrimarySpecialistName } from '../../utils/appointment-helpers'
@@ -14,13 +16,14 @@ type CalendarEventCardProps = {
 // Tarjeta de una cita. Confirmada = relleno de color del médico; sin
 // confirmar = fondo claro con borde (como un evento tentativo de Google).
 export function CalendarEventCard({ appointment, compact = false, onClick }: CalendarEventCardProps) {
-  const color = appointmentColor(appointment)
+  const { data: colors } = useCalendarColors()
+  const color = appointmentColor(appointment, colors ?? DEFAULT_CALENDAR_COLORS)
   const unconfirmed = isUnconfirmed(appointment)
   const start = new Date(appointment.startAtUtc)
   const end = new Date(appointment.endAtUtc)
   const patient = appointment.patientName ?? 'Paciente'
   const doctor = getPrimarySpecialistName(appointment)
-  const tooltip = `${patient} · ${formatTime(start)} – ${formatTime(end)}${doctor ? ` · ${doctor}` : ''}${unconfirmed ? ' · Sin confirmar' : ''}`
+  const tooltip = `${patient} · ${formatTime(start)} – ${formatTime(end)}${doctor ? ` · ${doctor}` : ''} · ${APPOINTMENT_STATUS_LABELS[appointment.status]}`
 
   return (
     <Tooltip title={tooltip} placement="top" enterDelay={400} disableInteractive>
@@ -40,7 +43,7 @@ export function CalendarEventCard({ appointment, compact = false, onClick }: Cal
           overflow: 'hidden',
           cursor: 'pointer',
           bgcolor: unconfirmed ? 'background.paper' : color,
-          color: unconfirmed ? color : 'common.white',
+          color: (theme) => theme.palette.getContrastText(unconfirmed ? theme.palette.background.paper : color),
           border: `1px solid ${unconfirmed ? color : 'transparent'}`,
           borderLeft: unconfirmed ? `4px solid ${color}` : undefined,
           backgroundImage: unconfirmed
@@ -60,7 +63,7 @@ export function CalendarEventCard({ appointment, compact = false, onClick }: Cal
             </Typography>
             <Typography noWrap sx={{ fontSize: '11px', lineHeight: 1.3, opacity: 0.9, color: 'inherit' }}>
               {formatTime(start)} – {formatTime(end)}
-              {unconfirmed ? ' · Sin confirmar' : ''}
+              {' · '}{APPOINTMENT_STATUS_LABELS[appointment.status]}
             </Typography>
           </>
         )}

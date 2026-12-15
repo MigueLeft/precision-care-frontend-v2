@@ -1,4 +1,4 @@
 import { createLazyFileRoute } from '@tanstack/react-router'
-import { AccountingCatalogPage } from '@/features/accounting'
+import { WorkflowSettingsPage } from '@/features/configuration'
 
-export const Route = createLazyFileRoute('/_app/configuracion')({ component: AccountingCatalogPage })
+export const Route = createLazyFileRoute('/_app/configuracion')({ component: WorkflowSettingsPage })
