@@ -1,4 +1,5 @@
-import { Stack, TextField, Typography } from '@mui/material'
+import { DateInput } from '@/components/ui/DateInput'
+import { Stack, Typography } from '@mui/material'
 import SaveIcon from '@mui/icons-material/Save'
 import { toast } from '@/utils/toast'
 import { AppButton } from '@/components/AppButton'
@@ -48,6 +49,7 @@ export function ProfileResultsCapture({ patientId, consultationId, onAdded }: Pr
         <Stack sx={{ flex: 1, minWidth: 0 }}>
           <SearchableMultiSelect
             compact
+            expanded={consultationId != null}
             maxVisibleOptions={5}
             label="Perfiles de laboratorio"
             placeholder="Elige uno o más perfiles…"
@@ -63,6 +65,7 @@ export function ProfileResultsCapture({ patientId, consultationId, onAdded }: Pr
         <Stack sx={{ flex: 1, minWidth: 0 }}>
           <SearchableMultiSelect
             compact
+            expanded={consultationId != null}
             maxVisibleOptions={5}
             label="Categorías de laboratorio"
             placeholder="Elige una o más categorías…"
@@ -72,7 +75,7 @@ export function ProfileResultsCapture({ patientId, consultationId, onAdded }: Pr
           />
         </Stack>
       </Stack>
-      <CatalogStudiesSelect value={draft.studyIds} onChange={draft.setStudyIds} />
+      <CatalogStudiesSelect expanded={consultationId != null} value={draft.studyIds} onChange={draft.setStudyIds} />
 
       {draft.blocks.map((block) => (
         <ProfileResultsBlock
@@ -88,12 +91,12 @@ export function ProfileResultsCapture({ patientId, consultationId, onAdded }: Pr
 
       {draft.blocks.length > 0 && (
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flexWrap: 'wrap' }} useFlexGap>
-          <TextField
+          <DateInput
             size="small"
             type="date"
             label="Fecha del resultado"
             value={draft.date}
-            onChange={(event) => draft.setDate(event.target.value)}
+            onChange={(event) => draft.setDate(event)}
             slotProps={{ inputLabel: { shrink: true } }}
             sx={{ width: 180 }}
           />

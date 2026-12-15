@@ -1,3 +1,5 @@
+import { InlineFilters } from '@/components/ui/InlineFilters'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { Alert, Button, MenuItem, Stack, TextField, Typography } from '@mui/material'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
@@ -17,11 +19,11 @@ export function AccountingTransactions({ voidedOnly = false }: { voidedOnly?: bo
   return (
     <Stack spacing={2}>
       <Typography color="text.secondary">Historial de cobros, ordenado por fecha de pago. Las transacciones anuladas conservan su importe y motivo.</Typography>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      <InlineFilters>
         <TextField label="Buscar paciente" value={filters.q ?? ''} onChange={(e) => update({ q: e.target.value })} />
-        <TextField type="date" label="Pago desde" value={filters.from} onChange={(e) => update({ from: e.target.value })}
+        <DateInput type="date" label="Pago desde" value={filters.from} onChange={(e) => update({ from: e })}
           slotProps={{ inputLabel: { shrink: true } }} />
-        <TextField type="date" label="Pago hasta (inclusive)" value={filters.to} onChange={(e) => update({ to: e.target.value })}
+        <DateInput type="date" label="Pago hasta (inclusive)" value={filters.to} onChange={(e) => update({ to: e })}
           slotProps={{ inputLabel: { shrink: true } }} />
         <TextField select disabled={voidedOnly} label="Estado" value={filters.status} sx={{ minWidth: 180 }}
           onChange={(e) => update({ status: e.target.value as AccountingTransactionFilters['status'] })}>
@@ -29,7 +31,7 @@ export function AccountingTransactions({ voidedOnly = false }: { voidedOnly?: bo
         </TextField>
         <Button onClick={() => setFilters(defaults)}>Limpiar filtros</Button>
         <Button disabled={!valid || query.isFetching} onClick={() => void query.refetch()}>Actualizar</Button>
-      </Stack>
+      </InlineFilters>
       {!valid ? <Alert severity="warning">La fecha final debe ser posterior o igual a la inicial.</Alert> : (
         <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
           <AccountingTransactionsTable transactions={query.data?.transactions ?? []} />

@@ -1,4 +1,5 @@
-import { Autocomplete, Chip, TextField, createFilterOptions } from '@mui/material'
+import { Autocomplete, TextField, createFilterOptions } from '@mui/material'
+import { CompactSelectedValues } from '@/components/ui/CompactSelectedValues'
 import { useParaclinicalCategories, useParaclinicals } from '@/features/catalogs'
 
 // Estudio de la orden: del catálogo (id) o escrito a mano (id null).
@@ -33,7 +34,6 @@ export function StudyItemsPicker({ value, onChange, disabled }: StudyItemsPicker
   return (
     <Autocomplete<StudyOption, true, false, true>
       multiple
-      filterSelectedOptions
       freeSolo
       disableCloseOnSelect
       disabled={disabled}
@@ -54,14 +54,7 @@ export function StudyItemsPicker({ value, onChange, disabled }: StudyItemsPicker
         // Sin repetidos (un texto igual a otro ya elegido se ignora).
         onChange(items.filter((item, index) => items.findIndex((other) => sameStudy(other, item)) === index))
       }}
-      renderValue={(items, getItemProps) =>
-        items.map((option, index) => {
-          const { key, ...itemProps } = getItemProps({ index })
-          const label = typeof option === 'string' ? option : option.name
-          const manual = typeof option !== 'string' && option.paraclinicalCatalogId === null
-          return <Chip {...itemProps} key={key} label={label} size="small" variant={manual ? 'outlined' : 'filled'} />
-        })
-      }
+      renderValue={(items, getItemProps) => <CompactSelectedValues labels={items.map((item) => typeof item === 'string' ? item : item.name)} getItemProps={getItemProps} />}
       renderInput={(params) => (
         <TextField
           {...params}

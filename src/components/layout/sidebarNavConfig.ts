@@ -31,7 +31,7 @@ export const sidebarNavConfig: SidebarNavSection[] = [
       { label: 'Dashboard', icon: DashboardOutlinedIcon, to: '/' },
       { label: 'Pacientes', icon: PeopleAltOutlinedIcon, to: '/pacientes' },
       { label: 'Citas', icon: EventOutlinedIcon, to: '/citas' },
-      { label: 'Calendario', icon: CalendarMonthOutlinedIcon },
+      { label: 'Calendario', icon: CalendarMonthOutlinedIcon, to: '/calendario' },
       { label: 'Ingresables', icon: AssignmentOutlinedIcon, to: '/ingresables' },
       { label: 'Entregables', icon: DescriptionOutlinedIcon, to: '/entregables' },
     ],

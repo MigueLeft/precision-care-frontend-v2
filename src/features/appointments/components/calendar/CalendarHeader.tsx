@@ -1,78 +1,27 @@
-import { IconButton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material'
+﻿import { IconButton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material'
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
-import ViewListIcon from '@mui/icons-material/ViewList'
-import CalendarViewWeekIcon from '@mui/icons-material/CalendarViewWeek'
-import ViewDayOutlinedIcon from '@mui/icons-material/ViewDayOutlined'
-import CalendarMonthIcon from '@mui/icons-material/CalendarMonth'
 import { AppButton } from '@/components/AppButton'
-import { calendarTitle, type CalendarView } from '../../utils/calendar-dates'
-
-type CalendarHeaderProps = {
-  view: CalendarView
-  anchor: Date
-  count: number
-  onViewChange: (view: CalendarView) => void
-  onToday: () => void
-  onNavigate: (direction: 1 | -1) => void
-}
-
-// Barra estilo Google Calendar: Hoy, anterior/siguiente, título del periodo
-// y selector de vista.
-export function CalendarHeader({ view, anchor, count, onViewChange, onToday, onNavigate }: CalendarHeaderProps) {
-  const isCalendar = view !== 'list'
+import { DateInput } from '@/components/ui/DateInput'
+import { calendarTitle, toDateKey, type CalendarView } from '../../utils/calendar-dates'
+type Props = { view: Exclude<CalendarView, 'list'>; anchor: Date; count: number; onViewChange: (view: Exclude<CalendarView, 'list'>) => void; onToday: () => void; onNavigate: (direction: 1 | -1) => void; onSelectDate: (date: Date) => void }
+export function CalendarHeader({ view, anchor, count, onViewChange, onToday, onNavigate, onSelectDate }: Props) {
   const unit = view === 'month' ? 'Mes' : view === 'day' ? 'Día' : 'Semana'
-
-  return (
-    <Stack
-      direction={{ xs: 'column', sm: 'row' }}
-      spacing={1.5}
-      sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, mb: 2 }}
-    >
-      {isCalendar ? (
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          <AppButton variant="outlined" size="small" onClick={onToday} sx={{ borderRadius: '18px', px: 2 }}>
-            Hoy
-          </AppButton>
-          <Tooltip title={`${unit} anterior`}>
-            <IconButton size="small" onClick={() => onNavigate(-1)} aria-label={`${unit} anterior`}>
-              <ChevronLeftIcon />
-            </IconButton>
-          </Tooltip>
-          <Tooltip title={`${unit} siguiente`}>
-            <IconButton size="small" onClick={() => onNavigate(1)} aria-label={`${unit} siguiente`}>
-              <ChevronRightIcon />
-            </IconButton>
-          </Tooltip>
-          <Typography sx={{ fontSize: '20px', fontWeight: 500, textTransform: 'capitalize', ml: 1 }}>
-            {calendarTitle(view, anchor)}
-          </Typography>
-        </Stack>
-      ) : (
-        <Typography variant="body1" color="text.secondary">
-          {count} citas con los filtros actuales.
-        </Typography>
-      )}
-
-      <ToggleButtonGroup
-        size="small"
-        exclusive
-        value={view}
-        onChange={(_event, value: CalendarView | null) => value && onViewChange(value)}
-      >
-        <ToggleButton value="list">
-          <ViewListIcon sx={{ fontSize: 16, mr: 0.5 }} /> Lista
-        </ToggleButton>
-        <ToggleButton value="day">
-          <ViewDayOutlinedIcon sx={{ fontSize: 16, mr: 0.5 }} /> Día
-        </ToggleButton>
-        <ToggleButton value="week">
-          <CalendarViewWeekIcon sx={{ fontSize: 16, mr: 0.5 }} /> Semana
-        </ToggleButton>
-        <ToggleButton value="month">
-          <CalendarMonthIcon sx={{ fontSize: 16, mr: 0.5 }} /> Mes
-        </ToggleButton>
+  return <Stack spacing={1.5}>
+    <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ alignItems: { md: 'center' }, justifyContent: 'space-between' }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }} useFlexGap>
+        <AppButton variant="outlined" size="small" onClick={onToday}>Hoy</AppButton>
+        <Tooltip title={`${unit} anterior`}><IconButton aria-label={`${unit} anterior`} onClick={() => onNavigate(-1)}><ChevronLeftIcon /></IconButton></Tooltip>
+        <Tooltip title={`${unit} siguiente`}><IconButton aria-label={`${unit} siguiente`} onClick={() => onNavigate(1)}><ChevronRightIcon /></IconButton></Tooltip>
+        <Typography variant="h2" sx={{ textTransform: 'capitalize' }}>{calendarTitle(view, anchor)}</Typography>
+      </Stack>
+      <ToggleButtonGroup exclusive size="small" value={view} aria-label="Vista del calendario" onChange={(_, next: Exclude<CalendarView, 'list'> | null) => next && onViewChange(next)}>
+        <ToggleButton value="day">Día</ToggleButton><ToggleButton value="week">Semana</ToggleButton><ToggleButton value="month">Mes</ToggleButton>
       </ToggleButtonGroup>
     </Stack>
-  )
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+      <DateInput label="Ir a fecha" value={toDateKey(anchor)} onChange={(date) => date && onSelectDate(new Date(`${date}T12:00:00`))} sx={{ width: 180 }} />
+      <Typography variant="body2" color="text.secondary">{count} citas visibles</Typography>
+    </Stack>
+  </Stack>
 }

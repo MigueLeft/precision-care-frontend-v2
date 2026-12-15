@@ -1,166 +1,34 @@
-import {
-  Stack,
-  TextField,
-  InputAdornment,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-  Button,
-} from '@mui/material'
+﻿import { Button, FormControl, InputAdornment, InputLabel, MenuItem, Select, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
 import FilterAltOffOutlinedIcon from '@mui/icons-material/FilterAltOffOutlined'
+import { DateInput } from '@/components/ui/DateInput'
+import { InlineFilters } from '@/components/ui/InlineFilters'
 import type { SpecialistLookup } from '@/features/identity'
-import {
-  defaultAppointmentFilters,
-  isDefaultFilters,
-  type AppointmentFilters,
-} from '../utils/filter-appointments'
+import { defaultAppointmentFilters, isDefaultFilters, type AppointmentFilters } from '../utils/filter-appointments'
 import { APPOINTMENT_MODALITY_LABELS } from '../utils/appointment-helpers'
 import type { AppointmentModality } from '../types'
 import { ConfirmationFilterSelect } from './ConfirmationFilterSelect'
 import { StatusFilterSelect } from './StatusFilterSelect'
-
-interface AppointmentsToolbarProps {
-  filters: AppointmentFilters
-  specialists: SpecialistLookup[]
-  onChange: (patch: Partial<AppointmentFilters>) => void
-  // Un especialista solo ve sus citas: se oculta el toggle "Mis citas / Todas".
-  isSpecialist: boolean
-  // Solo quien ve las sin confirmar puede filtrar por confirmación.
-  showConfirmationFilter: boolean
-  // En semana/mes el periodo lo define el calendario: sin "desde/hasta".
-  showDateRange: boolean
-}
-
-const MODALITY_KEYS: AppointmentModality[] = ['in_person', 'telemedicine']
-
-export function AppointmentsToolbar({
-  filters,
-  specialists,
-  onChange,
-  isSpecialist,
-  showConfirmationFilter,
-  showDateRange,
-}: AppointmentsToolbarProps) {
-  const hasActiveFilters = !isDefaultFilters(filters)
-
-  return (
-    <Stack
-      direction="row"
-      spacing={1.5}
-      useFlexGap
-      sx={{ alignItems: 'center', flexWrap: 'wrap', mb: 3 }}
-    >
-      {!isSpecialist && (
-        <ToggleButtonGroup
-          size="small"
-          exclusive
-          value={filters.scope}
-          onChange={(_e, value) => value && onChange({ scope: value })}
-        >
-          <ToggleButton value="mine">Mis citas</ToggleButton>
-          <ToggleButton value="all">Todas</ToggleButton>
-        </ToggleButtonGroup>
-      )}
-
-      <TextField
-        placeholder="Buscar paciente o motivo…"
-        value={filters.q}
-        onChange={(e) => onChange({ q: e.target.value })}
-        sx={{ minWidth: 240 }}
-        slotProps={{
-          input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
-              </InputAdornment>
-            ),
-          },
-        }}
-      />
-
-      {showDateRange && (
-        <>
-          <TextField
-            type="date"
-            value={filters.from}
-            onChange={(e) => onChange({ from: e.target.value })}
-            slotProps={{ inputLabel: { shrink: true } }}
-            sx={{ width: 160 }}
-          />
-          <Typography sx={{ color: 'text.secondary' }}>→</Typography>
-          <TextField
-            type="date"
-            value={filters.to}
-            onChange={(e) => onChange({ to: e.target.value })}
-            slotProps={{ inputLabel: { shrink: true } }}
-            sx={{ width: 160 }}
-          />
-        </>
-      )}
-
-      {showConfirmationFilter && (
-        <ConfirmationFilterSelect
-          value={filters.confirmation}
-          onChange={(confirmation) => onChange({ confirmation })}
-        />
-      )}
-
-      <StatusFilterSelect value={filters.statuses} onChange={(statuses) => onChange({ statuses })} />
-
-      <FormControl sx={{ minWidth: 150 }}>
-        <InputLabel id="appt-modality-label">Modalidad</InputLabel>
-        <Select
-          labelId="appt-modality-label"
-          label="Modalidad"
-          value={filters.modality}
-          onChange={(e) =>
-            onChange({ modality: e.target.value as AppointmentModality | '' })
-          }
-        >
-          <MenuItem value="">Todas</MenuItem>
-          {MODALITY_KEYS.map((key) => (
-            <MenuItem key={key} value={key}>
-              {APPOINTMENT_MODALITY_LABELS[key]}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-
-      <FormControl sx={{ minWidth: 170 }}>
-        <InputLabel id="appt-specialist-label">Especialista</InputLabel>
-        <Select<number | ''>
-          labelId="appt-specialist-label"
-          label="Especialista"
-          value={filters.specialistId}
-          onChange={(e) => {
-            const raw = e.target.value
-            onChange({ specialistId: raw === '' ? '' : Number(raw) })
-          }}
-        >
-          <MenuItem value="">Todos</MenuItem>
-          {specialists.map((s) => (
-            <MenuItem key={s.id} value={s.id}>
-              {s.name} {s.lastName}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-
-      {hasActiveFilters && (
-        <Button
-          size="small"
-          color="inherit"
-          startIcon={<FilterAltOffOutlinedIcon sx={{ fontSize: 18 }} />}
-          onClick={() => onChange(defaultAppointmentFilters)}
-        >
-          Limpiar filtros
-        </Button>
-      )}
-    </Stack>
-  )
+type Props = { filters: AppointmentFilters; specialists: SpecialistLookup[]; onChange: (patch: Partial<AppointmentFilters>) => void; isSpecialist: boolean; showConfirmationFilter: boolean; showDateRange: boolean }
+export function AppointmentsToolbar({ filters, specialists, onChange, isSpecialist, showConfirmationFilter, showDateRange }: Props) {
+  return <InlineFilters>
+    {!isSpecialist && <ToggleButtonGroup size="small" exclusive value={filters.scope} onChange={(_, value: 'mine' | 'all' | null) => value && onChange({ scope: value })}>
+      <ToggleButton value="mine">Mis citas</ToggleButton><ToggleButton value="all">Todas</ToggleButton>
+    </ToggleButtonGroup>}
+    <TextField label="Buscar paciente o motivo" value={filters.q} onChange={(event) => onChange({ q: event.target.value })}
+      slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment> } }} />
+    {showDateRange && <>
+      <DateInput label="Desde" value={filters.from} onChange={(from) => onChange({ from })} />
+      <DateInput label="Hasta" value={filters.to} onChange={(to) => onChange({ to })} />
+    </>}
+    {showConfirmationFilter && <ConfirmationFilterSelect value={filters.confirmation} onChange={(confirmation) => onChange({ confirmation })} />}
+    <StatusFilterSelect value={filters.statuses} onChange={(statuses) => onChange({ statuses })} />
+    <FormControl><InputLabel id="appt-modality-label">Modalidad</InputLabel><Select labelId="appt-modality-label" label="Modalidad" value={filters.modality} onChange={(event) => onChange({ modality: event.target.value as AppointmentModality | '' })}>
+      <MenuItem value="">Todas</MenuItem>{(['in_person', 'telemedicine'] as const).map((key) => <MenuItem key={key} value={key}>{APPOINTMENT_MODALITY_LABELS[key]}</MenuItem>)}
+    </Select></FormControl>
+    <FormControl><InputLabel id="appt-specialist-label">Especialista</InputLabel><Select<number | ''> labelId="appt-specialist-label" label="Especialista" value={filters.specialistId} onChange={(event) => onChange({ specialistId: event.target.value === '' ? '' : Number(event.target.value) })}>
+      <MenuItem value="">Todos</MenuItem>{specialists.map((specialist) => <MenuItem key={specialist.id} value={specialist.id}>{specialist.name} {specialist.lastName}</MenuItem>)}
+    </Select></FormControl>
+    {!isDefaultFilters(filters) && <Button color="inherit" startIcon={<FilterAltOffOutlinedIcon fontSize="small" />} onClick={() => onChange(defaultAppointmentFilters)}>Limpiar filtros</Button>}
+  </InlineFilters>
 }

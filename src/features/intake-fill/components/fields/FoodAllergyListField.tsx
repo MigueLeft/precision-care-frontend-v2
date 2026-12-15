@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CompactSelectedValues } from '@/components/ui/CompactSelectedValues'
 import { Autocomplete, Chip, Stack, TextField } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
 import { toast } from '@/utils/toast'
@@ -37,11 +38,11 @@ export function FoodAllergyListField({ value, onChange }: QuestionFieldProps) {
     <Stack spacing={1.5}>
       <Autocomplete
         multiple
-        filterSelectedOptions
-        disableCloseOnSelect
+          disableCloseOnSelect
         size="small"
         options={[...catalogNames, OTHER]}
         value={otherOpen ? [...selected, OTHER] : selected}
+        renderValue={(items, getItemProps) => <CompactSelectedValues labels={items} getItemProps={getItemProps} />}
         onChange={(_event, options) => {
           setOtherOpen(options.includes(OTHER))
           onChange(toFoodAllergyDraft([...options.filter((name) => name !== OTHER), ...custom]))

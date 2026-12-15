@@ -8,3 +8,9 @@
 - **Configuración → Productos, servicios y gastos:** conserva los catálogos contables y el botón para volver a Contabilidad.
 
 Las acciones de configuración y los botones se muestran según los permisos existentes. El servidor aplica la privacidad de las notas, la pertenencia de los pendientes al paciente y el aislamiento de los colores por usuario.
+
+- **Citas:** muestra exclusivamente la lista y conserva sus filtros y acciones.
+- **Calendario:** reúne las cuadrículas de día, semana y mes. Se busca por paciente o motivo; alcance, modalidad, especialista y estados se eligen con chips. Se pueden combinar estados, mostrar todos o desmarcarlos todos para vaciar la vista.
+- **Fechas y horas:** los campos abren DateCalendar y DigitalClock en desplegables. Los valores que recibe la API conservan sus formatos originales, incluidas las fechas parciales de antecedentes.
+- **Selectores:** mantienen una altura fija y las selecciones múltiples muestran el primer elemento y el contador de elementos adicionales. La captura de paraclínicos dentro de la consulta conserva sus selecciones desplegadas.
+- **Contabilidad:** los filtros de cada sección se alinean en fila y se ajustan al espacio disponible en pantallas pequeñas.

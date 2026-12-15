@@ -1,3 +1,4 @@
+import { DateInput } from '@/components/ui/DateInput'
 import { Box, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material'
 import { AppButton } from '@/components/AppButton'
 import { ANTHROPOMETRY_GROUPS } from '../config'
@@ -39,12 +40,12 @@ export function AnthropometryForm({
   return (
     <Stack spacing={2.5}>
       {showDate && (
-        <TextField
+        <DateInput
           type="date"
           size="small"
           label="Fecha de medición"
           value={form.date}
-          onChange={(event) => form.setDate(event.target.value)}
+          onChange={(event) => form.setDate(event)}
           slotProps={{ inputLabel: { shrink: true } }}
           sx={{ width: 200 }}
         />

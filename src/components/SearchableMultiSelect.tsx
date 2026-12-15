@@ -1,4 +1,5 @@
 import { Autocomplete, Box, TextField, Chip } from '@mui/material'
+import { CompactSelectedValues } from './ui/CompactSelectedValues'
 import type { SearchableOption } from './SearchableSelect'
 
 interface SearchableMultiSelectProps {
@@ -14,6 +15,7 @@ interface SearchableMultiSelectProps {
   maxVisibleOptions?: number
   /** Selección acotada con scroll y opciones elegidas ocultas en la lista. */
   compact?: boolean
+  expanded?: boolean
 }
 
 // Alto de cada fila de la lista (px); coincide con el `minHeight` fijado abajo.
@@ -32,6 +34,7 @@ export function SearchableMultiSelect({
   placeholder,
   maxVisibleOptions,
   compact = false,
+  expanded = false,
 }: SearchableMultiSelectProps) {
   const selected = options.filter((option) => value.includes(option.id))
 
@@ -39,7 +42,8 @@ export function SearchableMultiSelect({
     <Autocomplete
       multiple
       disableCloseOnSelect
-      filterSelectedOptions
+      filterSelectedOptions={expanded}
+      data-expanded-selection={expanded ? 'true' : undefined}
       options={options}
       value={selected}
       disabled={disabled}
@@ -59,6 +63,7 @@ export function SearchableMultiSelect({
           : undefined
       }
       renderValue={(items, getItemProps) => {
+        if (!expanded) return <CompactSelectedValues labels={items.map((item) => item.label)} getItemProps={getItemProps} />
         const chips = items.map((option, index) => {
           const { key, ...itemProps } = getItemProps({ index })
           return (

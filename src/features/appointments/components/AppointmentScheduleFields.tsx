@@ -1,3 +1,4 @@
+import { DateInput } from '@/components/ui/DateInput'
 import { Controller } from 'react-hook-form'
 import type { Control } from 'react-hook-form'
 import { Grid, TextField } from '@mui/material'
@@ -12,8 +13,7 @@ type AppointmentScheduleFieldsProps = {
 
 const todayIso = new Date().toLocaleDateString('en-CA')
 
-// Fecha y duración en una fila; la hora (hora, minutos y a. m./p. m.) ocupa la
-// suya propia para que sus tres selectores no queden apretados.
+// Fecha y duración en una fila; la hora abre el reloj digital en su desplegable.
 export function AppointmentScheduleFields({ control, disabled }: AppointmentScheduleFieldsProps) {
   return (
     <>
@@ -22,7 +22,7 @@ export function AppointmentScheduleFields({ control, disabled }: AppointmentSche
           name="date"
           control={control}
           render={({ field, fieldState: { error } }) => (
-            <TextField
+            <DateInput
               {...field}
               type="date"
               label="Fecha"

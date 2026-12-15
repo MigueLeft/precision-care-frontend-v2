@@ -11,6 +11,7 @@ export function useCalendarNavigation(initialView: CalendarView = 'list') {
     anchor,
     range: visibleRange(view, anchor),
     setView,
+    selectDate: (date: Date) => setAnchor(startOfDay(date)),
     goToday: () => setAnchor(startOfDay(new Date())),
     navigate: (direction: 1 | -1) => setAnchor((current) => shiftAnchor(view, current, direction)),
     // Clic en el número de un día o "+N más": abre la vista de ese día.

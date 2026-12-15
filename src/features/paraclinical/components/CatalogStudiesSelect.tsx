@@ -5,13 +5,14 @@ import { categoryWithDescendants, useParaclinicalCategories, useParaclinicals } 
 import { RootCategorySelect } from './RootCategorySelect'
 
 type CatalogStudiesSelectProps = {
+  expanded?: boolean
   value: number[]
   onChange: (ids: number[]) => void
 }
 
 // Varios estudios sueltos del catálogo para capturarlos juntos. La categoría
 // solo filtra la lista: lo ya elegido se conserva al cambiarla.
-export function CatalogStudiesSelect({ value, onChange }: CatalogStudiesSelectProps) {
+export function CatalogStudiesSelect({ value, onChange, expanded = false }: CatalogStudiesSelectProps) {
   const { data: categories = [] } = useParaclinicalCategories()
   const { data: catalog = [] } = useParaclinicals()
   const [categoryId, setCategoryId] = useState<number | ''>('')
@@ -35,6 +36,7 @@ export function CatalogStudiesSelect({ value, onChange }: CatalogStudiesSelectPr
           value={value}
           onChange={onChange}
           maxVisibleOptions={8}
+          expanded={expanded}
         />
       </Stack>
     </Stack>

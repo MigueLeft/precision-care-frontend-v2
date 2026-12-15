@@ -9,6 +9,7 @@ const PATHNAME_LABELS: Record<string, string> = {
   '/': 'Dashboard',
   '/pacientes': 'Pacientes',
   '/citas': 'Citas',
+  '/calendario': 'Calendario',
   '/catalogos': 'Catálogos',
   '/usuarios-y-roles': 'Usuarios y roles',
   '/especialistas': 'Especialistas',

@@ -1,3 +1,4 @@
+import { DateInput } from '@/components/ui/DateInput'
 import { Controller } from 'react-hook-form'
 import type { Control } from 'react-hook-form'
 import { Grid, TextField } from '@mui/material'
@@ -88,7 +89,7 @@ export function PatientFormFields({ control, countries }: PatientFormFieldsProps
           name="birthDate"
           control={control}
           render={({ field, fieldState: { error } }) => (
-            <TextField
+            <DateInput
               {...field}
               type="date"
               label="Fecha de nacimiento"

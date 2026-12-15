@@ -1,3 +1,5 @@
+import { InlineFilters } from '@/components/ui/InlineFilters'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { Alert, Button, MenuItem, Stack, TextField, Typography } from '@mui/material'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
@@ -16,16 +18,16 @@ export function AccountingAppointments() {
   const update = (patch: Partial<AccountingFilters>) => setFilters({ ...filters, ...patch, page: 1 })
   return (
     <Stack spacing={2}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} useFlexGap sx={{ alignItems: { sm: 'center' }, flexWrap: 'wrap' }}>
+      <InlineFilters>
         <TextField select label="Estado de pago" value={filters.status} sx={{ minWidth: 200 }} onChange={(e) => setFilters({ ...filters, page: 1, status: e.target.value as AccountingFilters['status'] })}>
           <MenuItem value="all">Todas las citas</MenuItem><MenuItem value="unpaid">Por pagar</MenuItem><MenuItem value="paid">Pagadas</MenuItem>
         </TextField>
         <TextField label="Buscar paciente" value={filters.q ?? ''} onChange={(e) => update({ q: e.target.value })} />
-        <TextField type="date" label="Cita desde" value={filters.from ?? ''} onChange={(e) => update({ from: e.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
-        <TextField type="date" label="Cita hasta" value={filters.to ?? ''} onChange={(e) => update({ to: e.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
-        <Typography color="text.secondary" sx={{ flex: 1 }}>De la fecha de cita más reciente a la más antigua · USD</Typography>
+        <DateInput type="date" label="Cita desde" value={filters.from ?? ''} onChange={(e) => update({ from: e })} slotProps={{ inputLabel: { shrink: true } }} />
+        <DateInput type="date" label="Cita hasta" value={filters.to ?? ''} onChange={(e) => update({ to: e })} slotProps={{ inputLabel: { shrink: true } }} />
         <Button onClick={() => void query.refetch()} disabled={query.isFetching}>Actualizar</Button>
-      </Stack>
+      </InlineFilters>
+        <Typography color="text.secondary">De la fecha de cita más reciente a la más antigua · USD</Typography>
       {!valid && <Alert severity="warning">La fecha final debe ser posterior o igual a la inicial.</Alert>}
       <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
         <AccountingTable appointments={query.data?.appointments ?? []} onPay={(appointment) => setDialog({ appointment, mode: 'pay' })}

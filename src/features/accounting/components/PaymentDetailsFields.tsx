@@ -1,3 +1,4 @@
+import { DateInput } from '@/components/ui/DateInput'
 import { Controller, useWatch, type Control, type FieldValues, type Path } from 'react-hook-form'
 import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
 import { paymentMethodRequiresReference, usePaymentMethods } from '@/features/catalogs'
@@ -10,7 +11,7 @@ export function PaymentDetailsFields<T extends FieldValues>({ control, dateName,
   const methodId = useWatch({ control, name: 'paymentMethodId' as Path<T> })
   const method = available.find((item) => item.id === methodId)
   return <Stack spacing={2}>
-    <Controller name={dateName} control={control} render={({ field, fieldState }) => <TextField {...field} type="date" label="Fecha del movimiento" required fullWidth disabled={disabled}
+    <Controller name={dateName} control={control} render={({ field, fieldState }) => <DateInput {...field} type="date" label="Fecha del movimiento" required fullWidth disabled={disabled}
       error={!!fieldState.error} helperText={fieldState.error?.message} slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: paymentToday() } }} />} />
     {methods.isError && <Alert severity="error" action={<Button onClick={() => void methods.refetch()}>Reintentar</Button>}>No se pudieron cargar los métodos de pago.</Alert>}
     {!methods.isLoading && !methods.isError && !available.length && <Alert severity="warning">Crea o activa un método de pago en Catálogos para continuar.</Alert>}

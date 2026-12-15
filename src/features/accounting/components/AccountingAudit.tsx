@@ -1,5 +1,7 @@
+import { InlineFilters } from '@/components/ui/InlineFilters'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
-import { Alert, Button, Paper, Stack, TextField, Typography } from '@mui/material'
+import { Alert, Button, Paper, Stack, Typography } from '@mui/material'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
 import { useAccountingReport } from '../hooks/useAccounting'
 import { currentMonthRange, formatAmount, reportRange } from '../utils/accounting-format'
@@ -12,12 +14,12 @@ export function AccountingAudit() {
   const report = query.data
   return (
     <Stack spacing={3}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <TextField type="date" label="Desde" value={dates.from} onChange={(e) => setDates({ ...dates, from: e.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
-        <TextField type="date" label="Hasta (inclusive)" value={dates.to} onChange={(e) => setDates({ ...dates, to: e.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
+      <InlineFilters>
+        <DateInput type="date" label="Desde" value={dates.from} onChange={(e) => setDates({ ...dates, from: e })} slotProps={{ inputLabel: { shrink: true } }} />
+        <DateInput type="date" label="Hasta (inclusive)" value={dates.to} onChange={(e) => setDates({ ...dates, to: e })} slotProps={{ inputLabel: { shrink: true } }} />
         <Button onClick={() => setDates(currentMonthRange())}>Mes actual</Button>
         <Button disabled={!range.valid || query.isFetching} onClick={() => void query.refetch()}>Actualizar</Button>
-      </Stack>
+      </InlineFilters>
       {!range.valid ? <Alert severity="warning">Selecciona un rango de fechas válido.</Alert> : (
         <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
           {report && <>

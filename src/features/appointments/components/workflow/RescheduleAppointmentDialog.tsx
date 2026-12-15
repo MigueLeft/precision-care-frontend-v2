@@ -1,4 +1,5 @@
-﻿import { Controller, useForm } from 'react-hook-form'
+import { DateInput } from '@/components/ui/DateInput'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Alert, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Stack, TextField, Typography } from '@mui/material'
@@ -26,7 +27,7 @@ export function RescheduleAppointmentDialog({ appointment, onClose }: Props) {
     <DialogContent><Stack spacing={2} sx={{ pt: 1 }}>
       <Alert severity="info">Se conservarán el horario anterior, el motivo, el autor y la fecha del cambio. El precio y los pagos de esta cita se mantienen.</Alert>
       <Typography variant="body2" color="text.secondary">Horario actual: {new Date(appointment.startAtUtc).toLocaleString('es-VE', { timeZone: appointment.originTimezone })} ({appointment.originTimezone}). Las nuevas horas se ingresan en {timezone}.</Typography>
-      {(['start', 'end'] as const).map((name) => <Controller key={name} name={name} control={control} render={({ field, fieldState }) => <TextField {...field} type="datetime-local" label={name === 'start' ? 'Nuevo inicio' : 'Nuevo fin'} error={!!fieldState.error} helperText={fieldState.error?.message} slotProps={{ inputLabel: { shrink: true } }} fullWidth />} />)}
+      {(['start', 'end'] as const).map((name) => <Controller key={name} name={name} control={control} render={({ field, fieldState }) => <DateInput {...field} type="datetime-local" label={name === 'start' ? 'Nuevo inicio' : 'Nuevo fin'} error={!!fieldState.error} helperText={fieldState.error?.message} slotProps={{ inputLabel: { shrink: true } }} fullWidth />} />)}
       <Controller name="reason" control={control} render={({ field, fieldState }) => <TextField {...field} label="Motivo de la reprogramación" required multiline minRows={2} error={!!fieldState.error} helperText={fieldState.error?.message ?? 'El motivo forma parte del historial de la cita.'} fullWidth />} />
       <Controller name="content" control={control} render={({ field, fieldState }) => <TextField {...field} label="Nota personal (opcional)" multiline minRows={3} error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Solo tú puedes ver esta nota, salvo que la compartas.'} fullWidth />} />
       <Controller name="sharedWithSpecialist" control={control} render={({ field }) => <FormControlLabel label="Ver especialista: permitir al especialista asignado ver esta nota" control={<Checkbox checked={field.value} onChange={field.onChange} />} />} />

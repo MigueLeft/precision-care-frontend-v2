@@ -112,6 +112,9 @@ export const theme = createTheme({
     // Todos los Select (incluidos los de TextField select) muestran como máximo
     // 5 items; con más items la lista hace scroll.
     MuiSelect: {
+      styleOverrides: {
+        select: { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minHeight: '20px', lineHeight: '20px' },
+      },
       defaultProps: {
         MenuProps: {
           slotProps: {
@@ -127,6 +130,7 @@ export const theme = createTheme({
           fontFamily: "'Montserrat', sans-serif",
           fontSize: '14px',
           backgroundColor: '#ffffff',
+          '&:has(.MuiSelect-select)': { height: 44 },
           '& .MuiOutlinedInput-notchedOutline': {
             borderColor: '#d1d5db', // gray-300
           },
@@ -155,6 +159,10 @@ export const theme = createTheme({
     // tamaños: 3px de contenedor + 9px de input + 20px de texto.
     MuiAutocomplete: {
       styleOverrides: {
+        root: {
+          '&:not([data-expanded-selection="true"]) .MuiAutocomplete-inputRoot': { height: 44, minHeight: 44, flexWrap: 'nowrap' },
+          '&:not([data-expanded-selection="true"]) .MuiAutocomplete-input': { minWidth: '24px !important' },
+        },
         inputRoot: {
           '&.MuiOutlinedInput-root, &.MuiOutlinedInput-root.MuiInputBase-sizeSmall': {
             paddingTop: 3,

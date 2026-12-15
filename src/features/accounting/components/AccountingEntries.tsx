@@ -1,3 +1,5 @@
+import { InlineFilters } from '@/components/ui/InlineFilters'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { Alert, Button, Chip, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material'
 import { QueryBoundary } from '@/components/ui/QueryBoundary'
@@ -20,13 +22,13 @@ export function AccountingEntries({ kind, voidedOnly = false }: { kind: 'income'
   const query = useAccountingEntries(filters, valid)
   const update = (patch: Partial<AccountingEntryFilters>) => setFilters({ ...filters, ...patch, page: 1 })
   return <Stack spacing={2}>
-    <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: { md: 'center' } }}>
+    <InlineFilters>
       <TextField label="Buscar concepto o referencia" value={filters.q ?? ''} onChange={(event) => update({ q: event.target.value })} />
       <TextField select disabled={voidedOnly} label="Estado" value={filters.status} onChange={(event) => update({ status: event.target.value as AccountingEntryFilters['status'] })} sx={{ minWidth: 150 }}><MenuItem value="posted">Vigentes</MenuItem><MenuItem value="voided">Anulados</MenuItem><MenuItem value="all">Todos</MenuItem></TextField>
-      <TextField type="date" label="Desde" value={filters.from ?? ''} onChange={(event) => update({ from: event.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
-      <TextField type="date" label="Hasta" value={filters.to ?? ''} onChange={(event) => update({ to: event.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
+      <DateInput type="date" label="Desde" value={filters.from ?? ''} onChange={(event) => update({ from: event })} slotProps={{ inputLabel: { shrink: true } }} />
+      <DateInput type="date" label="Hasta" value={filters.to ?? ''} onChange={(event) => update({ to: event })} slotProps={{ inputLabel: { shrink: true } }} />
       {!voidedOnly && can('contabilidad:create') && <Button variant="contained" onClick={() => setAdding(true)}>Registrar {kind === 'expense' ? 'gasto' : 'venta'}</Button>}
-    </Stack>
+    </InlineFilters>
     <Typography color="text.secondary">{voidedOnly ? 'Ventas y gastos anulados. El motivo se conserva junto al movimiento original.' : kind === 'expense' ? 'Gastos realizados: se restan de los ingresos del mismo período.' : 'Ventas independientes y productos o servicios cobrados con una cita.'} Importes en USD.</Typography>
     {!valid ? <Alert severity="warning">Revisa el rango de fechas.</Alert> : <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
       {!query.data?.entries.length ? <EmptyState message="Sin movimientos para los filtros seleccionados." /> : <TableContainer component={Paper} variant="outlined"><Table size="small" sx={{ minWidth: 800 }}>

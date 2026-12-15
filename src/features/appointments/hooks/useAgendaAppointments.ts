@@ -21,8 +21,9 @@ export function useAgendaAppointments(filters: AppointmentFilters, selected: Dat
   const byStart = (a: Appointment, b: Appointment) =>
     new Date(a.startAtUtc).getTime() - new Date(b.startAtUtc).getTime()
 
-  const periodAppointments = filterAppointments(all, filters, { ...context, range: visibleRange(period, selected) })
-  const dayAppointments = filterAppointments(all, filters, { ...context, range: visibleRange('day', selected) }).sort(byStart)
+  const source = filters.statuses.length ? all : []
+  const periodAppointments = filterAppointments(source, filters, { ...context, range: visibleRange(period, selected) })
+  const dayAppointments = filterAppointments(source, filters, { ...context, range: visibleRange('day', selected) }).sort(byStart)
   const countByDay = new Map<string, number>()
   for (const appointment of periodAppointments) {
     const key = toDateKey(new Date(appointment.startAtUtc))

@@ -28,6 +28,7 @@ import { Route as AppContabilidadRouteImport } from './routes/_app/contabilidad'
 import { Route as AppConfiguracionRouteImport } from './routes/_app/configuracion'
 import { Route as AppCitasRouteImport } from './routes/_app/citas'
 import { Route as AppCatalogosRouteImport } from './routes/_app/catalogos'
+import { Route as AppCalendarioRouteImport } from './routes/_app/calendario'
 import { Route as MobileAgendaIndexRouteImport } from './routes/_mobile/agenda/index'
 import { Route as MobileAgendaPacientesRouteImport } from './routes/_mobile/agenda/pacientes'
 import { Route as AppIngresablesIdRouteImport } from './routes/_app/ingresables_.$id'
@@ -151,6 +152,13 @@ const AppCatalogosRoute = AppCatalogosRouteImport.update({
   path: '/catalogos',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppCalendarioRoute = AppCalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => AppRouteRoute,
+} as any).lazy(() =>
+  import('./routes/_app/calendario.lazy').then((d) => d.Route),
+)
 const MobileAgendaIndexRoute = MobileAgendaIndexRouteImport.update({
   id: '/agenda/',
   path: '/agenda/',
@@ -300,6 +308,7 @@ const AppCitasAppointmentIdPrecargaRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/calendario': typeof AppCalendarioRoute
   '/catalogos': typeof AppCatalogosRoute
   '/citas': typeof AppCitasRoute
   '/configuracion': typeof AppConfiguracionRoute
@@ -343,6 +352,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/calendario': typeof AppCalendarioRoute
   '/catalogos': typeof AppCatalogosRoute
   '/citas': typeof AppCitasRoute
   '/configuracion': typeof AppConfiguracionRoute
@@ -388,6 +398,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteRouteWithChildren
   '/_auth': typeof AuthRouteRouteWithChildren
   '/_mobile': typeof MobileRouteRouteWithChildren
+  '/_app/calendario': typeof AppCalendarioRoute
   '/_app/catalogos': typeof AppCatalogosRoute
   '/_app/citas': typeof AppCitasRoute
   '/_app/configuracion': typeof AppConfiguracionRoute
@@ -434,6 +445,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/calendario'
     | '/catalogos'
     | '/citas'
     | '/configuracion'
@@ -477,6 +489,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/calendario'
     | '/catalogos'
     | '/citas'
     | '/configuracion'
@@ -521,6 +534,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_auth'
     | '/_mobile'
+    | '/_app/calendario'
     | '/_app/catalogos'
     | '/_app/citas'
     | '/_app/configuracion'
@@ -705,6 +719,13 @@ declare module '@tanstack/react-router' {
       path: '/catalogos'
       fullPath: '/catalogos'
       preLoaderRoute: typeof AppCatalogosRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/calendario': {
+      id: '/_app/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof AppCalendarioRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_mobile/agenda/': {
@@ -940,6 +961,7 @@ const AppPacientesPatientIdRouteRouteWithChildren =
   )
 
 interface AppRouteRouteChildren {
+  AppCalendarioRoute: typeof AppCalendarioRoute
   AppCatalogosRoute: typeof AppCatalogosRoute
   AppCitasRoute: typeof AppCitasRoute
   AppConfiguracionRoute: typeof AppConfiguracionRoute
@@ -961,6 +983,7 @@ interface AppRouteRouteChildren {
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppCalendarioRoute: AppCalendarioRoute,
   AppCatalogosRoute: AppCatalogosRoute,
   AppCitasRoute: AppCitasRoute,
   AppConfiguracionRoute: AppConfiguracionRoute,

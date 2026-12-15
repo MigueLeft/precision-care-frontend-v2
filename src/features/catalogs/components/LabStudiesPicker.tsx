@@ -1,4 +1,5 @@
-import { Autocomplete, Box, Chip, TextField, Typography, createFilterOptions } from '@mui/material'
+import { Autocomplete, Box, TextField, Typography, createFilterOptions } from '@mui/material'
+import { CompactSelectedValues } from '@/components/ui/CompactSelectedValues'
 import type { LabStudyOption } from '../utils/lab-studies'
 
 type LabStudiesPickerProps = {
@@ -26,7 +27,6 @@ export function LabStudiesPicker({ options, value, onChange, error, helperText }
   return (
     <Autocomplete
       multiple
-      filterSelectedOptions
       disableCloseOnSelect
       options={options}
       value={selected}
@@ -47,12 +47,7 @@ export function LabStudiesPicker({ options, value, onChange, error, helperText }
           </Box>
         </Box>
       )}
-      renderValue={(items, getItemProps) =>
-        items.map((option, index) => {
-          const { key, ...itemProps } = getItemProps({ index })
-          return <Chip {...itemProps} key={key} label={option.name} size="small" />
-        })
-      }
+      renderValue={(items, getItemProps) => <CompactSelectedValues labels={items.map((item) => item.name)} getItemProps={getItemProps} />}
       renderInput={(params) => (
         <TextField
           {...params}

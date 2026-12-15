@@ -14,6 +14,7 @@ export {
   useSendReminder,
 } from './hooks/useAppointmentMutations'
 export { AppointmentsPage } from './components/AppointmentsPage'
+export { CalendarPage } from './components/CalendarPage'
 export { MobileAgendaPage } from './components/mobile/MobileAgendaPage'
 export { ConsultationPreloadPage } from './components/ConsultationPreloadPage'
 export {

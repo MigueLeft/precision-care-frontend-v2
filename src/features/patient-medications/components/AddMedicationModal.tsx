@@ -20,7 +20,7 @@ import {
   medicationFormDefaultValues,
   type MedicationFormValues,
 } from '../schemas/medication-form.schema'
-import { MedicationFrequencyField } from './MedicationFrequencyField'
+import { MedicationDoseFields } from './MedicationDoseFields'
 
 interface AddMedicationModalProps {
   open: boolean
@@ -104,59 +104,7 @@ export function AddMedicationModal({
             </Grid>
           )}
 
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name="dose"
-              control={control}
-              render={({ field }) => (
-                <TextField {...field} value={field.value ?? ''} label="Dosis" />
-              )}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name="frequency"
-              control={control}
-              render={({ field }) => (
-                <MedicationFrequencyField value={field.value ?? ''} onChange={field.onChange} />
-              )}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name="duration"
-              control={control}
-              render={({ field }) => (
-                <TextField {...field} value={field.value ?? ''} label="Duración" />
-              )}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name="quantity"
-              control={control}
-              render={({ field }) => (
-                <TextField {...field} value={field.value ?? ''} label="Cantidad" />
-              )}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name="startAt"
-              control={control}
-              render={({ field, fieldState: { error } }) => (
-                <TextField
-                  {...field}
-                  value={field.value ?? ''}
-                  type="date"
-                  label="Desde"
-                  error={!!error}
-                  helperText={error?.message}
-                  slotProps={{ inputLabel: { shrink: true } }}
-                />
-              )}
-            />
-          </Grid>
+          <MedicationDoseFields control={control} />
         </Grid>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
