@@ -29,6 +29,7 @@ export function mapFormToPayload(
     telemedicineLink: values.telemedicineLink?.trim() || undefined,
     location: values.location?.trim() || undefined,
     specialistIds: [{ specialistId: values.specialistId, role: 'primary' }],
+    ...(values.privateNote.trim() ? { note: { content: values.privateNote.trim(), sharedWithSpecialist: values.sharePrivateNote } } : {}),
   }
 }
 
@@ -51,7 +52,7 @@ export function mapAppointmentToForm(
     telemedicineCity: appointment.telemedicineCity ?? '',
     date: `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`,
     time: `${pad(start.getHours())}:${pad(start.getMinutes())}`,
-    durationMin: getDurationMinutes(appointment) || 30,
+    durationMin: getDurationMinutes(appointment) || 60,
     reason: appointment.reason ?? '',
     telemedicineLink: appointment.telemedicineLink ?? '',
     location: appointment.location ?? '',
@@ -60,10 +61,16 @@ export function mapAppointmentToForm(
 }
 
 // La edición de datos conserva el horario exacto; solo Reprogramar lo modifica.
-export function mapFormToUpdatePayload(values: AppointmentFormValues) {
+export function mapFormToUpdatePayload(values: AppointmentFormValues, current?: Appointment) {
   return {
     modality: values.modality,
-    type: values.type,
+    appointmentTypeId: values.appointmentTypeId,
+    ...(current && getPrimarySpecialist(current)?.specialistId === values.specialistId ? {} : {
+      specialistIds: [{ specialistId: values.specialistId, role: 'primary' as const }, ...(current?.specialists.filter((s) => s.role !== 'primary' && s.specialistId !== values.specialistId).map((s) => ({ specialistId: s.specialistId, role: s.role })) ?? [])],
+    }),
+    telemedicineCountry: values.telemedicineCountry || null,
+    telemedicineState: values.telemedicineState || null,
+    telemedicineCity: values.telemedicineCity || null,
     reason: values.reason?.trim() || undefined,
     telemedicineLink: values.telemedicineLink?.trim() || undefined,
     location: values.location?.trim() || undefined,

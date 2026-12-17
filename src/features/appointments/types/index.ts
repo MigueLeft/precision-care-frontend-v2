@@ -103,6 +103,7 @@ export interface CreateAppointmentPayload {
   location?: string
   reason?: string
   specialistIds: { specialistId: number; role: AppointmentRole }[]
+  note?: { content: string; sharedWithSpecialist: boolean }
 }
 
 export type UpdateAppointmentPayload = Partial<

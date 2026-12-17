@@ -26,7 +26,7 @@ export function useAppointmentWorkspace(mode: 'list' | 'calendar') {
   })
   const updateFilters = (patch: Partial<AppointmentFilters>) => setFilters((previous) => ({ ...previous, ...patch }))
   function submit(values: AppointmentFormValues) {
-    if (editingId) update.mutate({ id: editingId, payload: mapFormToUpdatePayload(values) })
+    if (editingId) update.mutate({ id: editingId, payload: mapFormToUpdatePayload(values, query.data?.find((a) => a.id === editingId)) })
     else create.mutate(mapFormToPayload(values))
   }
   function createAt(date: string, time: string) {

@@ -16,7 +16,7 @@ export function VoidPaymentDialog({ appointment, onClose }: Props) {
       <DialogTitle>Anular pago · Cita #{appointment.id}</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
-          <Alert severity="warning">La cita volverá a estar pendiente y sus productos o servicios adicionales se anularán. El pago original y el motivo quedarán en el historial.</Alert>
+          <Alert severity="warning">Se anularán todos los cobros vigentes de esta cita y el importe volverá al saldo pendiente. Los pagos originales y el motivo quedarán en el historial. Las ventas registradas en cuentas separadas conservan sus propios movimientos.</Alert>
           <Controller name="reason" control={control} render={({ field, fieldState }) => (
             <TextField {...field} label="Motivo de la anulación" multiline minRows={3} error={!!fieldState.error} helperText={fieldState.error?.message} />
           )} />

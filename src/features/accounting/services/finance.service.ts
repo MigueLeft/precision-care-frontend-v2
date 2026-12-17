@@ -17,4 +17,5 @@ export async function saveFinancePayment(payload: FinancePaymentPayload, editing
   return editing ? api.patch(`${url}/payments/${editing.id}`, { ...payload, version: editing.version, reason: editing.reason }) : api.post(`${url}/payments`, payload)
 }
 export async function fetchFinanceHistory(id: number) { return (await api.get<{ items: FinanceRevision[] }>(`${url}/payments/${id}/history`)).data.items }
+export async function voidFinancePayment(id: number, payload: { version: number; reason: string }) { return api.delete(`${url}/payments/${id}`, { data: payload }) }
 export async function fetchFinanceReport(params: FinanceFilters) { return (await api.get<FinanceReport>(`${url}/report`, { params })).data }

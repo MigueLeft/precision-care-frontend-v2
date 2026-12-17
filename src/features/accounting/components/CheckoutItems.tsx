@@ -1,4 +1,5 @@
-import { Button, Paper, Stack, TextField, Typography } from '@mui/material'
+import { NumberTextField } from '@/components/ui/NumberTextField'
+import { Button, Paper, Stack, Typography } from '@mui/material'
 import { CatalogItemPicker } from './catalog/CatalogItemPicker'
 import type { CheckoutItem } from '../types/catalog'
 import { formatAmount } from '../utils/accounting-format'
@@ -15,7 +16,7 @@ export function CheckoutItems({ value, onChange, disabled, appointmentTotal }: P
       <Stack spacing={1}>
         <Typography sx={{ fontWeight: 600 }}>{item.name} · {formatAmount(item.unitAmount)} USD</Typography>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'center' } }}>
-          <TextField type="number" label="Cantidad" value={item.quantity} disabled={disabled} slotProps={{ htmlInput: { min: 1, max: 10000, step: 1 } }} onChange={(event) => onChange(value.map((row, i) => i === index ? { ...row, quantity: Number(event.target.value) } : row))} />
+          <NumberTextField label="Cantidad" value={item.quantity} disabled={disabled} slotProps={{ htmlInput: { min: 1, max: 10000, step: 1 } }} onChange={(event) => onChange(value.map((row, i) => i === index ? { ...row, quantity: Number(event.target.value) } : row))} />
           <Typography sx={{ flex: 1, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(Math.round(item.unitAmount * 100) * item.quantity / 100)} USD</Typography>
           <Button onClick={() => onChange(value.filter((_, i) => i !== index))} disabled={disabled}>Quitar</Button>
         </Stack>

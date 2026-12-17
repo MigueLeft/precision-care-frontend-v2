@@ -53,7 +53,7 @@ export interface FinanceSummary {
   equivalentUsd: number
   count: number
 }
-export type FinanceFilters = { page: number; pageSize: number; from?: string; to?: string }
+export type FinanceFilters = { page: number; pageSize: number; from?: string; to?: string; voided?: 'true' | 'false' }
 export interface FinanceReport {
   items: FinanceSummary[]
   methods: { id: number; name: string; amount: number; count: number }[]

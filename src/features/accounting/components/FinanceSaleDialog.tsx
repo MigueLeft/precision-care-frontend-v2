@@ -1,3 +1,4 @@
+import { NumberTextField } from '@/components/ui/NumberTextField'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -22,7 +23,7 @@ export function FinanceSaleDialog({ onClose }: { onClose: () => void }) {
       }} error={!!fieldState.error} helperText={fieldState.error?.message} disabled={save.isPending || query.isLoading}>
         {items.map((c) => <MenuItem key={c.id} value={c.id}>{c.name}</MenuItem>)}
       </TextField>} />
-      <Controller name="totalUsd" control={control} render={({ field, fieldState }) => <TextField {...field} type="number" label="Precio de esta venta (USD)" onChange={(e) => field.onChange(Number(e.target.value))} error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Ajustable para esta venta. Después podrás abonar en USD, Bs o ambas monedas.'} disabled={save.isPending} />} />
+      <Controller name="totalUsd" control={control} render={({ field, fieldState }) => <NumberTextField {...field} label="Precio de esta venta (USD)" onChange={(e) => field.onChange(Number(e.target.value))} error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Ajustable para esta venta. Después podrás abonar en USD, Bs o ambas monedas.'} disabled={save.isPending} />} />
     </Stack></DialogContent>
     <DialogActions><Button onClick={onClose} disabled={save.isPending}>Cancelar</Button><AppButton variant="contained" loading={save.isPending} disabled={query.isError || !items.length} onClick={handleSubmit((v) => save.mutate(v))}>Crear venta</AppButton></DialogActions>
   </Dialog>

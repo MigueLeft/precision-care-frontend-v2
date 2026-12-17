@@ -25,12 +25,13 @@ interface AppointmentFormFieldsProps {
   control: Control<AppointmentFormValues>
   lockPatient?: boolean
   priceLocked?: boolean
+  original?: { specialistId: number; appointmentTypeId: number }
   setValue: UseFormSetValue<AppointmentFormValues>
 }
 
 const MODALITIES: AppointmentModality[] = ['in_person', 'telemedicine']
 
-export function AppointmentFormFields({ control, lockPatient, setValue, priceLocked }: AppointmentFormFieldsProps) {
+export function AppointmentFormFields({ control, lockPatient, setValue, priceLocked, original }: AppointmentFormFieldsProps) {
   const { data: patients = [] } = usePatients()
   const modality = useWatch({ control, name: 'modality' })
   return (
@@ -80,7 +81,7 @@ export function AppointmentFormFields({ control, lockPatient, setValue, priceLoc
       </Grid>
 
       <Grid size={{ xs: 12, sm: 6 }}>
-        <AppointmentTypeField control={control} />
+        <AppointmentTypeField control={control} original={original} />
       </Grid>
       {modality === 'telemedicine' ? (
         <Grid size={{ xs: 12, sm: 6 }}>

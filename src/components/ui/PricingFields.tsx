@@ -1,5 +1,6 @@
+import { NumberTextField } from '@/components/ui/NumberTextField'
 import { Controller, useWatch, type Control, type FieldValues, type Path } from 'react-hook-form'
-import { Stack, TextField, Typography } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 
 type Props<T extends FieldValues> = { control: Control<T>; disabled?: boolean; totalLabel?: string }
 
@@ -13,14 +14,14 @@ export function PricingFields<T extends FieldValues>({ control, disabled, totalL
     <Stack spacing={2}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         <Controller name={'basePrice' as Path<T>} control={control} render={({ field, fieldState }) => (
-          <TextField {...field} value={field.value ?? ''} onChange={(e) => field.onChange(e.target.value === '' ? null : Number(e.target.value))}
-            label="Precio de la cita" type="number" fullWidth disabled={disabled}
+          <NumberTextField {...field} value={field.value ?? ''} onChange={(e) => field.onChange(e.target.value === '' ? null : Number(e.target.value))}
+            label="Precio de la cita" fullWidth disabled={disabled}
             error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Importe antes del descuento.'}
             slotProps={{ htmlInput: { min: 0, max: 99999999.99, step: 0.01 } }} />
         )} />
         <Controller name={'discountPercent' as Path<T>} control={control} render={({ field, fieldState }) => (
-          <TextField {...field} onChange={(e) => field.onChange(e.target.value === '' ? 0 : Number(e.target.value))}
-            label="Descuento (%)" type="number" fullWidth disabled={disabled}
+          <NumberTextField {...field} onChange={(e) => field.onChange(e.target.value === '' ? 0 : Number(e.target.value))}
+            label="Descuento (%)" fullWidth disabled={disabled}
             error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Entre 0 y 100 %.'}
             slotProps={{ htmlInput: { min: 0, max: 100, step: 0.01 } }} />
         )} />

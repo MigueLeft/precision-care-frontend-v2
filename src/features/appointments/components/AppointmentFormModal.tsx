@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Alert, CircularProgress, Dialog, DialogTitle, DialogContent, DialogActions, Button, Stack, Typography, useMediaQuery, useTheme } from '@mui/material'
 import { AppButton } from '@/components/AppButton'
 import { AppointmentFormFields } from './AppointmentFormFields'
+import { AppointmentCreationNote } from './AppointmentCreationNote'
 import { useSpecialistsLookup } from '@/features/identity'
 import { PricingFields } from '@/components/ui/PricingFields'
 import { specialistAppointmentPrice } from '../utils/specialist-pricing'
@@ -60,7 +61,8 @@ function AppointmentFormDialog({
       <DialogTitle>{mode === 'create' ? 'Nueva cita' : 'Editar cita'}</DialogTitle>
       <DialogContent>
         {mode === 'edit' && <Alert severity="info" sx={{ mb: 2 }}>Para cambiar la fecha, hora o duración, usa Reprogramar cita desde el detalle e indica el motivo.</Alert>}
-        <AppointmentFormFields control={control} setValue={setValue} lockPatient={lockPatient} priceLocked={priceLocked} />
+        <AppointmentFormFields control={control} setValue={setValue} lockPatient={lockPatient} priceLocked={priceLocked} original={mode === 'edit' ? values : undefined} />
+        {mode === 'create' && <AppointmentCreationNote control={control} disabled={isSubmitting} />}
         <Stack spacing={1} sx={{ mt: 3 }}>
           <Typography variant="body2" color="text.secondary">Precio de la cita en USD{priceLocked ? ' · Precio y descuento guardados: importe protegido' : ''}</Typography>
           <PricingFields control={control} disabled={priceLocked || !hasSpecialist} />

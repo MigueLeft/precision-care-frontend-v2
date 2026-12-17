@@ -13,7 +13,7 @@ type AppointmentScheduleFieldsProps = {
 
 const todayIso = new Date().toLocaleDateString('en-CA')
 
-// Fecha y duración en una fila; la hora abre el reloj digital en su desplegable.
+// Fecha y duración en una fila; hora, minutos y período se seleccionan por separado.
 export function AppointmentScheduleFields({ control, disabled }: AppointmentScheduleFieldsProps) {
   return (
     <>

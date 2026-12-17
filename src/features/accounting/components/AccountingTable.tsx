@@ -6,7 +6,7 @@ import { formatAmount } from '../utils/accounting-format'
 import { AppointmentPaymentStatus } from './AppointmentPaymentStatus'
 
 type Props = { appointments: AccountingAppointment[]; onPay: (a: AccountingAppointment) => void; onPrice: (a: AccountingAppointment) => void; onVoid: (a: AccountingAppointment) => void }
-export function AccountingTable({ appointments, onPay, onPrice }: Props) {
+export function AccountingTable({ appointments, onPay, onPrice, onVoid }: Props) {
   const { can } = useCan()
   if (!appointments.length) return <EmptyState message="No hay citas para este estado de pago." />
   return (
@@ -30,6 +30,7 @@ export function AccountingTable({ appointments, onPay, onPrice }: Props) {
                   {a.balanceUsd !== 0 && !excluded && can('contabilidad:create') && <Button variant="contained" size="small" onClick={() => onPay(a)}>Pagar</Button>}
                   {(a.balanceUsd === 0 || excluded || !can('contabilidad:create')) && <Button size="small" onClick={() => onPay(a)}>Ver pagos</Button>}
                   {!a.paidAt && can('contabilidad:update') && <Button size="small" onClick={() => onPrice(a)}>Precio</Button>}
+                  {a.collectedUsd > 0 && can('contabilidad:delete') && <Button size="small" color="error" onClick={() => onVoid(a)}>Anular cobros</Button>}
                   {a.collectedUsd > 0 && <Typography variant="caption">Cobrado: {formatAmount(a.collectedUsd)} USD · Saldo: {formatAmount(a.balanceUsd)} USD. Editar en Transacciones.</Typography>}
                 </Stack>
               </TableCell>

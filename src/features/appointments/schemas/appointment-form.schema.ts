@@ -53,6 +53,8 @@ const baseAppointmentFormSchema = z.object({
   telemedicineLink: z.string().url('Enlace inválido.').optional().or(z.literal('')),
   location: z.string().optional(),
   remindEmail: z.boolean(),
+  privateNote: z.string().trim().max(5000),
+  sharePrivateNote: z.boolean(),
 })
 
 export function getAppointmentFormSchema(mode: 'create' | 'edit') {
@@ -78,9 +80,11 @@ export const appointmentFormDefaultValues: AppointmentFormValues = {
   telemedicineCity: '',
   date: '',
   time: '09:00',
-  durationMin: 30,
+  durationMin: 60,
   reason: '',
   telemedicineLink: '',
   location: '',
   remindEmail: true,
+  privateNote: '',
+  sharePrivateNote: false,
 }

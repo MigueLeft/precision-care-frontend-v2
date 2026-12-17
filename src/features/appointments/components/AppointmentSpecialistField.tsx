@@ -16,6 +16,7 @@ export function AppointmentSpecialistField({ control, setValue, priceLocked }: P
         onChange={(e) => {
           const id = Number(e.target.value)
           field.onChange(id)
+          if (id !== selected) setValue('appointmentTypeId', 0, { shouldDirty: true })
           if (!priceLocked) setValue('basePrice', specialistAppointmentPrice(query.data ?? [], id), { shouldDirty: true, shouldValidate: true })
         }}>
         <MenuItem value={0}>Selecciona un especialista</MenuItem>

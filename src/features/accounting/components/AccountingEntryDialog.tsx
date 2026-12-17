@@ -1,7 +1,8 @@
+import { NumberTextField } from '@/components/ui/NumberTextField'
 import { useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material'
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material'
 import { AppButton } from '@/components/AppButton'
 import { usePaymentMethods } from '@/features/catalogs'
 import { useCreateAccountingEntry } from '../hooks/useAccountingCatalog'
@@ -26,7 +27,7 @@ export function AccountingEntryDialog({ kind, onClose }: Props) {
       <DialogContent><Stack spacing={2.5} sx={{ pt: 1 }}>
         <Controller name="catalogItemId" control={control} render={({ field, fieldState }) => <CatalogItemPicker kind={kind} value={selected} disabled={mutation.isPending} error={fieldState.error?.message}
           onChange={(item) => { setSelected(item); field.onChange(item?.id ?? 0); setValue('unitAmount', item?.unitAmount ?? 0) }} />} />
-        <Controller name="quantity" control={control} render={({ field, fieldState }) => <TextField {...field} type="number" label="Cantidad" required disabled={mutation.isPending}
+        <Controller name="quantity" control={control} render={({ field, fieldState }) => <NumberTextField {...field} label="Cantidad" required disabled={mutation.isPending}
           onChange={(event) => field.onChange(Number(event.target.value))} error={!!fieldState.error} helperText={fieldState.error?.message} slotProps={{ htmlInput: { min: 1, max: 10000, step: 1 } }} />} />
         <Typography sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>Total: {formatAmount(Math.round((selected?.unitAmount ?? 0) * 100) * quantity / 100)} USD</Typography>
         <PaymentDetailsFields control={control} dateName="entryDate" disabled={mutation.isPending} onMethodChange={() => { setValue('paymentReference', ''); clearErrors('paymentReference') }} />

@@ -5,8 +5,9 @@ export interface AppointmentTypeCatalog {
   name: string
   active: boolean
   legacyType: string | null
+  specialistIds: number[]
 }
-export type AppointmentTypePayload = { name: string; active: boolean }
+export type AppointmentTypePayload = { name: string; active: boolean; specialistIds: number[] }
 
 export async function fetchAppointmentTypes(scope: 'catalogs' | 'appointments') {
   return (await api.get<{ appointmentTypes: AppointmentTypeCatalog[] }>(`/${scope}/appointment-types`)).data.appointmentTypes

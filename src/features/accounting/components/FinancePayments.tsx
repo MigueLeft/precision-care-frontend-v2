@@ -9,17 +9,19 @@ import { FinancePaymentDialog } from './FinancePaymentDialog'
 import { FinanceHistoryDialog } from './FinanceHistoryDialog'
 import { AccountingPagination } from './AccountingPagination'
 import { FinanceTransactionAmount } from './FinanceTransactionAmount'
+import { FinanceVoidPaymentDialog } from './FinanceVoidPaymentDialog'
 
-export function FinancePayments() {
+export function FinancePayments({ voidedOnly = false }: { voidedOnly?: boolean }) {
   const [filters, setFilters] = useState<FinanceFilters>({ page: 1, pageSize: 25 })
+  const [voiding, setVoiding] = useState<FinancePayment | null>(null)
   const [editing, setEditing] = useState<FinancePayment | 'expense' | null>(null)
   const [history, setHistory] = useState<number | null>(null)
-  const query = useFinancePayments(filters)
+  const query = useFinancePayments({ ...filters, voided: voidedOnly ? 'true' : undefined })
   const { can } = useCan()
   return <Stack spacing={2}>
     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
       {(['from', 'to'] as const).map((name) => <TextField key={name} type="date" label={name === 'from' ? 'Desde' : 'Hasta'} value={filters[name] ?? ''} onChange={(e) => setFilters({ ...filters, [name]: e.target.value || undefined, page: 1 })} slotProps={{ inputLabel: { shrink: true } }} />)}
-      {can('contabilidad:create') && <Button variant="contained" onClick={() => setEditing('expense')}>Registrar gasto</Button>}
+      {!voidedOnly && can('contabilidad:create') && <Button variant="contained" onClick={() => setEditing('expense')}>Registrar gasto</Button>}
     </Stack>
     <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
       {!query.data?.items.length ? <EmptyState message="No hay movimientos en este período." /> : <TableContainer component={Paper} variant="outlined"><Table size="small" sx={{ minWidth: 650 }}>
@@ -28,12 +30,13 @@ export function FinancePayments() {
           <TableCell><Typography sx={{ fontWeight: 600 }}>{p.concept}</Typography><Typography variant="caption">{p.paymentDate} · {p.paymentMethodName}{p.paymentReference ? ` · Ref. ${p.paymentReference}` : ''}</Typography></TableCell>
           <TableCell><Chip size="small" label={p.voided ? 'Anulado' : p.kind === 'expense' ? 'Gasto' : p.kind === 'sale' ? 'Producto / servicio' : 'Cita'} /></TableCell>
           <TableCell><FinanceTransactionAmount {...p} /></TableCell>
-          <TableCell><Stack direction="row">{!p.voided && can('contabilidad:update') && <Button onClick={() => setEditing(p)}>Editar</Button>}<Button onClick={() => setHistory(p.id)}>Historial{p.version > 1 ? ` (${p.version})` : ''}</Button></Stack></TableCell>
+          <TableCell><Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap' }}>{!p.voided && can('contabilidad:update') && <Button onClick={() => setEditing(p)}>Editar</Button>}{!p.voided && can('contabilidad:delete') && <Button color="error" onClick={() => setVoiding(p)}>Anular</Button>}<Button onClick={() => setHistory(p.id)}>Historial{p.version > 1 ? ` (${p.version})` : ''}</Button></Stack></TableCell>
         </TableRow>)}</TableBody>
       </Table></TableContainer>}
       <AccountingPagination page={filters.page} pageSize={filters.pageSize} total={query.data?.total ?? 0} label="Movimientos por página" onChange={(v) => setFilters({ ...filters, ...v })} />
     </QueryBoundary>
     {editing && <FinancePaymentDialog payment={editing === 'expense' ? undefined : editing} onClose={() => setEditing(null)} />}
     {history !== null && <FinanceHistoryDialog id={history} onClose={() => setHistory(null)} />}
+    {voiding && <FinanceVoidPaymentDialog payment={voiding} onClose={() => setVoiding(null)} />}
   </Stack>
 }
