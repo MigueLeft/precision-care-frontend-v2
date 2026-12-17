@@ -9,6 +9,7 @@ import { useUpdateAppointment } from '../hooks/useAppointmentMutations'
 import { mapAppointmentToForm } from '../utils/appointment-mappers'
 import { addMinutesIso, browserTimezone, combineDateTimeToUtc } from '../utils/appointment-helpers'
 import type { Appointment } from '../types'
+import { DURATION_MIN, DURATION_MAX, DURATION_STEP_MIN } from '../schemas/appointment-form.schema'
 
 const schema = z.object({
   date: z.iso.date('Selecciona una fecha válida.'),
@@ -26,7 +27,7 @@ export function ConfirmAppointmentDialog({ appointment, onClose }: { appointment
       <Alert severity="info">El horario tentativo se reservará al confirmar. Se verificará la disponibilidad del especialista.</Alert>
       <Controller name="date" control={control} render={({ field, fieldState }) => <DateInput {...field} type="date" label="Fecha" slotProps={{ inputLabel: { shrink: true } }} error={!!fieldState.error} helperText={fieldState.error?.message} disabled={update.isPending} />} />
       <Controller name="time" control={control} render={({ field, fieldState }) => <TimeField12h label="Hora" value={field.value} onChange={field.onChange} onBlur={field.onBlur} disabled={update.isPending} error={!!fieldState.error} helperText={fieldState.error?.message} />} />
-      <Controller name="durationMin" control={control} render={({ field, fieldState }) => <TextField {...field} type="number" label="Duración (min)" onChange={(e) => field.onChange(Number(e.target.value))} error={!!fieldState.error} helperText={fieldState.error?.message} disabled={update.isPending} />} />
+      <Controller name="durationMin" control={control} render={({ field, fieldState }) => <TextField {...field} value={field.value ?? ''} type="number" label="Duración (min)" onChange={(e) => field.onChange(e.target.value === '' ? '' : Number(e.target.value))} slotProps={{ htmlInput: { min: DURATION_MIN, max: DURATION_MAX, step: DURATION_STEP_MIN } }} error={!!fieldState.error} helperText={fieldState.error?.message} disabled={update.isPending} />} />
     </Stack></DialogContent>
     <DialogActions><Button onClick={onClose} disabled={update.isPending}>Cancelar</Button><AppButton variant="contained" loading={update.isPending} onClick={handleSubmit((v) => {
       const startAtUtc = combineDateTimeToUtc(v.date, v.time)

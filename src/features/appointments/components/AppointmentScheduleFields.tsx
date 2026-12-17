@@ -46,7 +46,7 @@ export function AppointmentScheduleFields({ control, disabled }: AppointmentSche
               disabled={disabled}
               value={field.value ?? ''}
               onChange={(e) =>
-                field.onChange(e.target.value === '' ? undefined : Number(e.target.value))
+                field.onChange(e.target.value === '' ? '' : Number(e.target.value))
               }
               onBlur={field.onBlur}
               error={!!error}
