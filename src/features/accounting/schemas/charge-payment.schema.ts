@@ -11,7 +11,6 @@ const draft = z.object({
   usdPart: money,
   rate: financePaymentFormSchema.shape.rate,
   rateCatalogId: z.number().int().positive().nullable(),
-  adjustBs: z.boolean(),
   overrideBs: money.nullable(),
   paymentMethodId: financePaymentFormSchema.shape.paymentMethodId,
   paymentDate: financePaymentFormSchema.shape.paymentDate,
@@ -27,7 +26,7 @@ export function getChargePaymentSchema(balance: number) {
     if (value.currency === 'mixed' && value.usdPart > payment.targetUsd) error('usdPart', 'La parte en USD no puede superar el monto de este pago.')
     if (payment.needsRate && !value.rate) error('rate', 'Selecciona o introduce la tasa para calcular los Bs.')
     if (payment.bsAmount > 99999999.99) error('overrideBs', 'El monto en Bs supera el máximo permitido por movimiento.')
-    if (payment.creditedUsd <= 0) error('amountUsd', 'El pago debe ser mayor que cero.')
+    if (payment.creditedUsd <= 0) error(value.currency === 'mixed' ? 'usdPart' : 'amountUsd', 'El pago debe ser mayor que cero.')
     if (payment.remainingUsd < 0) error('overrideBs', 'El pago supera el saldo pendiente. Revisa los montos o la tasa.')
   })
 }

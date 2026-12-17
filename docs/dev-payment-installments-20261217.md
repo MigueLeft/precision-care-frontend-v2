@@ -1,5 +1,7 @@
 # Cobros y abonos en dev
 
+La disposición y el cálculo actuales del pago mixto se detallan en [Pago mixto y distribución del modal](dev-mixed-payment-layout-20261217.md).
+
 ## Comportamiento
 
 - El modal consulta el total, lo abonado, el saldo y el historial de la cuenta antes de cobrar. Abrirlo no crea una cuenta ni registra pagos.

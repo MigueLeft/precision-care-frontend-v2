@@ -25,7 +25,7 @@ export function ChargePaymentDialog({ onClose, chargeId, appointmentId, concept 
   const methods = usePaymentMethods('accounting')
   const form = useForm<ChargePaymentDraft>({ resolver: zodResolver(getChargePaymentSchema(balance)), defaultValues: {
     concept: concept ?? '', paymentPlan: 'total', currency: 'usd', amountUsd: 0, usdPart: 0,
-    rate: null, rateCatalogId: null, adjustBs: false, overrideBs: null,
+    rate: null, rateCatalogId: null, overrideBs: null,
     paymentMethodId: 0, paymentReference: '', paymentDate: new Date().toLocaleDateString('en-CA'),
   } })
   const values = useWatch({ control: form.control }) as ChargePaymentDraft
@@ -42,7 +42,7 @@ export function ChargePaymentDialog({ onClose, chargeId, appointmentId, concept 
   }, 'Pago registrado y saldo actualizado', async () => {
     await context.refetch()
     setPage(1)
-    form.reset({ ...form.getValues(), paymentPlan: 'partial', amountUsd: 0, usdPart: 0, adjustBs: false, overrideBs: null, paymentReference: '' })
+    form.reset({ ...form.getValues(), paymentPlan: 'partial', amountUsd: 0, usdPart: 0, overrideBs: form.getValues('currency') === 'mixed' ? 0 : null, paymentReference: '' })
   })
   const pending = save.isPending || context.isFetching
   const unavailable = catalogs.isLoading || catalogs.isError || methods.isLoading || methods.isError
@@ -50,9 +50,9 @@ export function ChargePaymentDialog({ onClose, chargeId, appointmentId, concept 
   const canPay = !context.isError && !!context.data?.payable && balance > 0 && can('contabilidad:create')
   return <Dialog open fullWidth fullScreen={fullScreen} maxWidth={canPay ? 'md' : 'sm'} onClose={save.isPending ? undefined : onClose}>
     <DialogTitle>{settled ? 'Cuenta saldada' : 'Pago de la cuenta'}</DialogTitle>
-    <DialogContent><QueryBoundary isLoading={context.isLoading} isError={context.isError} error={context.error}>
-      {context.data && <Stack direction={canPay ? { xs: 'column', md: 'row' } : 'column'} spacing={3} sx={{ pt: 1, alignItems: 'flex-start' }}>
-        <Stack spacing={2} sx={{ flex: 1, width: '100%', minWidth: 0 }}>
+    <DialogContent sx={{ display: canPay ? { xs: 'block', md: 'flex' } : 'block', minHeight: 0, overflowY: canPay ? { xs: 'auto', md: 'hidden' } : 'auto' }}><QueryBoundary isLoading={context.isLoading} isError={context.isError} error={context.error}>
+      {context.data && <Stack direction={canPay ? { xs: 'column', md: 'row' } : 'column'} spacing={2.5} sx={{ pt: 1, flex: canPay ? { md: 1 } : undefined, minHeight: { md: 0 }, width: '100%' }}>
+        <Stack spacing={2} sx={{ flex: canPay ? { md: 1 } : undefined, width: '100%', minWidth: 0, minHeight: { md: 0 }, overflowY: canPay ? { md: 'auto' } : undefined, pr: canPay ? { md: 1 } : 0, pt: 1, pb: 0.5 }}>
           {!canPay && concept && <Typography sx={{ fontWeight: 600 }}>{concept}</Typography>}
           {settled && <Alert severity="success">La deuda está cancelada en su totalidad.</Alert>}
           {!context.data.payable && <Alert severity="warning">Esta cuenta no admite nuevos pagos.</Alert>}
@@ -60,12 +60,12 @@ export function ChargePaymentDialog({ onClose, chargeId, appointmentId, concept 
           {!can('contabilidad:create') && !settled && <Alert severity="info">Puedes consultar los pagos. No tienes permiso para registrar abonos.</Alert>}
           {canPay && <>
             <Controller name="concept" control={form.control} render={({ field, fieldState }) => <TextField {...field} label="Concepto" disabled={pending} error={!!fieldState.error} helperText={fieldState.error?.message} />} />
-            <ChargePaymentAllocationFields form={form} balance={balance} rates={catalogs.data?.filter(r => r.kind === 'exchange_rate' && r.active) ?? []} disabled={pending} />
+            <PaymentDetailsFields control={form.control} dateName="paymentDate" disabled={pending} twoColumns onMethodChange={() => { form.setValue('paymentReference', ''); form.clearErrors('paymentReference') }} />
             {unavailable && <Alert severity={catalogs.isError || methods.isError ? 'error' : 'info'}>Cargando los métodos y las tasas. <Button onClick={() => { void catalogs.refetch(); void methods.refetch() }}>Reintentar</Button></Alert>}
-            <PaymentDetailsFields control={form.control} dateName="paymentDate" disabled={pending} onMethodChange={() => { form.setValue('paymentReference', ''); form.clearErrors('paymentReference') }} />
+            <ChargePaymentAllocationFields form={form} balance={balance} rates={catalogs.data?.filter(r => r.kind === 'exchange_rate' && r.active) ?? []} disabled={pending} />
           </>}
         </Stack>
-        <Stack sx={{ width: canPay ? { xs: '100%', md: 300 } : '100%', flexShrink: 0 }}><ChargePaymentHistory context={context.data} loading={pending} onPageChange={setPage} /></Stack>
+        <Stack sx={{ width: canPay ? { xs: '100%', md: 260 } : '100%', flexShrink: 0, minHeight: 0 }}><ChargePaymentHistory context={context.data} loading={pending} onPageChange={setPage} /></Stack>
       </Stack>}
     </QueryBoundary>
     {context.isError && <Button onClick={() => void context.refetch()}>Reintentar</Button>}
