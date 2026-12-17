@@ -41,7 +41,7 @@ export function PaymentDialog({ appointment, mode, onClose }: Props) {
         <Stack spacing={2.5} sx={{ pt: 1 }}>
           <Typography>{appointment.patientName} · {appointment.specialistName ?? 'Sin especialista'}</Typography>
           <Typography color="text.secondary">Importes en USD</Typography>
-          <PricingFields control={control} totalLabel="Total de la cita" disabled={pending || paying || appointment.basePrice !== null} />
+          <PricingFields control={control} totalLabel="Total de la cita" disabled={pending || paying} />
           {paying && <>
             <Controller name="items" control={control} render={({ field, fieldState }) => <Stack spacing={1}>
               <CheckoutItems value={field.value} onChange={field.onChange} disabled={pending} appointmentTotal={appointment.total ?? 0} />

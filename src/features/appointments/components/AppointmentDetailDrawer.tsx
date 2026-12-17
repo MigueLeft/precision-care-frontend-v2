@@ -1,4 +1,4 @@
-﻿import { Drawer, Box, Stack, Typography, IconButton, Chip, Divider } from '@mui/material'
+import { Drawer, Box, Stack, Typography, IconButton, Chip, Divider } from '@mui/material'
 import CloseIcon from '@mui/icons-material/Close'
 import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined'
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'

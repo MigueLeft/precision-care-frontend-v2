@@ -12,11 +12,11 @@ import { SearchableSelect } from '@/components/SearchableSelect'
 import { usePatients, formatPatientName } from '@/features/patients'
 import { AppointmentSpecialistField } from './AppointmentSpecialistField'
 import { AppointmentAdditionalFields } from './AppointmentAdditionalFields'
-import { appointmentTypeOptions } from '../schemas/appointment-form.schema'
+import { AppointmentTypeField } from './AppointmentTypeField'
+import { TelemedicineLocationFields } from './TelemedicineLocationFields'
 import type { AppointmentFormValues } from '../schemas/appointment-form.schema'
 import {
   APPOINTMENT_MODALITY_LABELS,
-  APPOINTMENT_TYPE_LABELS,
 } from '../utils/appointment-helpers'
 import type { AppointmentModality } from '../types'
 import { AppointmentScheduleFields } from './AppointmentScheduleFields'
@@ -80,22 +80,7 @@ export function AppointmentFormFields({ control, lockPatient, setValue, priceLoc
       </Grid>
 
       <Grid size={{ xs: 12, sm: 6 }}>
-        <Controller
-          name="type"
-          control={control}
-          render={({ field }) => (
-            <FormControl fullWidth>
-              <InputLabel id="appt-form-type">Tipo de cita</InputLabel>
-              <Select labelId="appt-form-type" label="Tipo de cita" {...field}>
-                {appointmentTypeOptions.map((t) => (
-                  <MenuItem key={t} value={t}>
-                    {APPOINTMENT_TYPE_LABELS[t]}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          )}
-        />
+        <AppointmentTypeField control={control} />
       </Grid>
       {modality === 'telemedicine' ? (
         <Grid size={{ xs: 12, sm: 6 }}>
@@ -126,6 +111,7 @@ export function AppointmentFormFields({ control, lockPatient, setValue, priceLoc
         </Grid>
       )}
 
+      {modality === 'telemedicine' && <TelemedicineLocationFields control={control} />}
       <AppointmentScheduleFields control={control} disabled={priceLocked} />
 
       <AppointmentAdditionalFields control={control} />

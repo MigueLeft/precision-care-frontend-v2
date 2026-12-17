@@ -61,6 +61,11 @@ export interface Appointment {
   endAtUtc: string
   originTimezone: string
   modality: AppointmentModality
+  appointmentTypeId: number | null
+  appointmentTypeName: string | null
+  telemedicineCountry: string | null
+  telemedicineState: string | null
+  telemedicineCity: string | null
   type: AppointmentType | null
   telemedicineLink: string | null
   location: string | null
@@ -89,6 +94,10 @@ export interface CreateAppointmentPayload {
   endAtUtc: string
   originTimezone: string
   modality: AppointmentModality
+  appointmentTypeId?: number
+  telemedicineCountry?: string | null
+  telemedicineState?: string | null
+  telemedicineCity?: string | null
   type?: AppointmentType
   telemedicineLink?: string
   location?: string

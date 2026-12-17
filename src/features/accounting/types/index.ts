@@ -1,5 +1,7 @@
 export interface AccountingAppointment {
   additionalAmount: number
+  collectedUsd: number
+  balanceUsd: number | null
   id: number
   startAtUtc: string
   status: string

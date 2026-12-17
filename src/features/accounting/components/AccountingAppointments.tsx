@@ -7,6 +7,7 @@ import { useAccountingAppointments } from '../hooks/useAccounting'
 import type { AccountingAppointment, AccountingFilters } from '../types'
 import { AccountingTable } from './AccountingTable'
 import { PaymentDialog } from './PaymentDialog'
+import { FinancePaymentDialog } from './FinancePaymentDialog'
 import { VoidPaymentDialog } from './VoidPaymentDialog'
 import { AccountingPagination } from './AccountingPagination'
 
@@ -36,6 +37,7 @@ export function AccountingAppointments() {
           label="Citas por página" onChange={(pagination) => setFilters({ ...filters, ...pagination })} />
       </QueryBoundary>
       {dialog && (dialog.mode === 'void' ? <VoidPaymentDialog appointment={dialog.appointment} onClose={() => setDialog(null)} />
+        : dialog.mode === 'pay' ? <FinancePaymentDialog appointmentId={dialog.appointment.id} concept={`Cita #${dialog.appointment.id} · ${dialog.appointment.patientName}`} balance={dialog.appointment.balanceUsd ?? dialog.appointment.total} onClose={() => setDialog(null)} />
         : <PaymentDialog key={`${dialog.mode}-${dialog.appointment.id}`} appointment={dialog.appointment} mode={dialog.mode} onClose={() => setDialog(null)} />)}
     </Stack>
   )

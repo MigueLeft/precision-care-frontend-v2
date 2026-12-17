@@ -139,6 +139,7 @@ export type {
   ReferralProvider,
   ReferralProviderPayload,
 } from './types'
+export { useAppointmentTypes } from './hooks/useAppointmentTypes'
 export { usePaymentMethods } from './hooks/usePaymentMethods'
 export type { PaymentMethod } from './types/payment-method'
 export { paymentMethodRequiresReference } from './utils/payment-method'

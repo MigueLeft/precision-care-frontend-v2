@@ -5,7 +5,7 @@ import type { AccountingAppointment } from '../types'
 import { formatAmount, formatPaymentDate } from '../utils/accounting-format'
 
 type Props = { appointments: AccountingAppointment[]; onPay: (a: AccountingAppointment) => void; onPrice: (a: AccountingAppointment) => void; onVoid: (a: AccountingAppointment) => void }
-export function AccountingTable({ appointments, onPay, onPrice, onVoid }: Props) {
+export function AccountingTable({ appointments, onPay, onPrice }: Props) {
   const { can } = useCan()
   if (!appointments.length) return <EmptyState message="No hay citas para este estado de pago." />
   return (
@@ -20,20 +20,20 @@ export function AccountingTable({ appointments, onPay, onPrice, onVoid }: Props)
               <TableCell><Typography sx={{ fontWeight: 600 }}>{a.patientName}</Typography><Typography variant="body2" color="text.secondary">{a.paidSpecialistName ?? a.specialistName ?? 'Sin especialista'}</Typography></TableCell>
               <TableCell>{formatAmount(a.basePrice)}</TableCell>
               <TableCell>{a.discountPercent} %</TableCell>
-              <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(a.paidAt ? a.paidAmount : a.total)}{a.additionalAmount > 0 && <Typography variant="caption" sx={{ display: 'block' }}>Incluye {formatAmount(a.additionalAmount)} en adicionales</Typography>}</TableCell>
+              <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(a.total)}</TableCell>
               <TableCell>
                 <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-                  <Chip size="small" label={a.paidAt ? 'Pagada' : 'Por pagar'} color={a.paidAt ? 'success' : 'warning'} />
+                  <Chip size="small" label={a.balanceUsd === 0 ? 'Pagada' : a.collectedUsd > 0 ? 'Abono parcial' : 'Por pagar'} color={a.balanceUsd === 0 ? 'success' : 'warning'} />
                   {a.paidAt && <><Chip size="small" variant="outlined" label={a.paymentMethodName} sx={{ borderColor: a.paymentMethodColor, borderLeftWidth: 5 }} /><Typography variant="caption">{a.paymentDate ? formatPaymentDate(a.paymentDate) : new Date(a.paidAt).toLocaleDateString('es-VE')}</Typography></>}
                   {a.paidAt && a.paymentReference && <Typography variant="caption">Ref. {a.paymentReference}</Typography>}
                   {excluded && <Typography variant="caption" color="text.secondary">{a.status === 'no_show' ? 'No asistió' : 'Cancelada'} · excluida de cuentas por cobrar</Typography>}
                 </Stack>
               </TableCell>
-              <TableCell align="left" sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', justifyContent: 'flex-start', '& .MuiButton-root': { m: 0 } }}>
-                  {!a.paidAt && a.basePrice !== null && !excluded && can('contabilidad:create') && <Button variant="contained" size="small" onClick={() => onPay(a)}>Pagar</Button>}
-                  {!a.paidAt && a.basePrice === null && can('contabilidad:update') && <Button size="small" onClick={() => onPrice(a)}>Definir precio</Button>}
-                  {a.paidAt && can('contabilidad:delete') && <Button color="error" size="small" onClick={() => onVoid(a)}>Anular</Button>}
+              <TableCell>
+                <Stack direction="row" spacing={1}>
+                  {a.balanceUsd !== 0 && !excluded && can('contabilidad:create') && <Button variant="contained" size="small" onClick={() => onPay(a)}>Pagar</Button>}
+                  {!a.paidAt && can('contabilidad:update') && <Button size="small" onClick={() => onPrice(a)}>Precio</Button>}
+                  {a.collectedUsd > 0 && <Typography variant="caption">Cobrado: {formatAmount(a.collectedUsd)} USD · Saldo: {formatAmount(a.balanceUsd)} USD. Editar en Transacciones.</Typography>}
                 </Stack>
               </TableCell>
             </TableRow>

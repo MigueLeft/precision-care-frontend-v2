@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FinanceCatalogsTab } from '@/features/accounting'
 import { Typography, Box, Tabs, Tab } from '@mui/material'
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined'
 import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined'
@@ -20,6 +21,7 @@ import { BodySystemsTab } from './BodySystemsTab'
 import { MedicalSpecialtiesTab } from './MedicalSpecialtiesTab'
 import { AntecedentCatalogsTab } from './AntecedentCatalogsTab'
 import { ReferralProvidersTab } from './ReferralProvidersTab'
+import { AppointmentTypesTab } from './AppointmentTypesTab'
 import { PaymentMethodsTab } from './PaymentMethodsTab'
 
 const TABS = [
@@ -34,6 +36,8 @@ const TABS = [
   { label: 'Cirugías y hospitalizaciones', icon: HistoryOutlinedIcon },
   { label: 'Centros de referencia', icon: ApartmentOutlinedIcon },
   { label: 'Métodos de pago', icon: ListOutlinedIcon },
+  { label: 'Tipos de cita', icon: ListOutlinedIcon },
+  { label: 'Contabilidad', icon: ListOutlinedIcon },
 ] as const
 
 export function CatalogsPage() {
@@ -65,6 +69,8 @@ export function CatalogsPage() {
       {tab === 8 && <AntecedentCatalogsTab />}
       {tab === 9 && <ReferralProvidersTab />}
       {tab === 10 && <PaymentMethodsTab />}
+      {tab === 11 && <AppointmentTypesTab />}
+      {tab === 12 && <FinanceCatalogsTab />}
     </Box>
   )
 }

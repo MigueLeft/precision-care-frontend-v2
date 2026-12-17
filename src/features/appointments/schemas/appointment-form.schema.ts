@@ -28,6 +28,10 @@ const baseAppointmentFormSchema = z.object({
     .positive('Selecciona un especialista.'),
   modality: z.enum(['in_person', 'telemedicine']),
   type: z.enum(appointmentTypeOptions),
+  appointmentTypeId: z.number().int().positive('Selecciona un tipo de cita.'),
+  telemedicineCountry: z.string().trim().max(100),
+  telemedicineState: z.string().trim().max(100),
+  telemedicineCity: z.string().trim().max(100),
   date: z
     .string()
     .min(1, 'La fecha es requerida.')
@@ -68,6 +72,10 @@ export const appointmentFormDefaultValues: AppointmentFormValues = {
   specialistId: 0,
   modality: 'in_person',
   type: 'first_consultation',
+  appointmentTypeId: 0,
+  telemedicineCountry: '',
+  telemedicineState: '',
+  telemedicineCity: '',
   date: '',
   time: '09:00',
   durationMin: 30,

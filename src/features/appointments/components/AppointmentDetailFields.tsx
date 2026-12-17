@@ -1,4 +1,5 @@
-﻿import { Box, Link, Stack, Typography } from '@mui/material'
+import { Box, Stack, Typography } from '@mui/material'
+import { AppointmentLocationDetails } from './AppointmentLocationDetails'
 import type { Appointment } from '../types'
 import { APPOINTMENT_TYPE_LABELS, getDurationMinutes, getPrimarySpecialistName } from '../utils/appointment-helpers'
 function Field({ label, value }: { label: string; value: string }) {
@@ -16,12 +17,9 @@ export function AppointmentDetailFields({ appointment }: { appointment: Appointm
     <Typography variant="caption" color="text.secondary">Zona horaria: {appointment.originTimezone}</Typography>
     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
       <Field label="Especialista" value={getPrimarySpecialistName(appointment) ?? '—'} />
-      <Field label="Tipo" value={appointment.type ? APPOINTMENT_TYPE_LABELS[appointment.type] : '—'} />
+      <Field label="Tipo" value={appointment.appointmentTypeName ?? (appointment.type ? APPOINTMENT_TYPE_LABELS[appointment.type] : '—')} />
     </Stack>
     <Field label="Motivo" value={appointment.reason ?? '—'} />
-    {appointment.modality === 'telemedicine' ? <Box>
-      <Typography sx={{ fontSize: 11, color: 'text.secondary', textTransform: 'uppercase' }}>Enlace de telemedicina</Typography>
-      {appointment.telemedicineLink ? <Link href={appointment.telemedicineLink} target="_blank" rel="noopener noreferrer" sx={{ fontSize: 14, fontWeight: 600, wordBreak: 'break-all' }}>{appointment.telemedicineLink}</Link> : <Typography>—</Typography>}
-    </Box> : <Field label="Ubicación" value={appointment.location ?? '—'} />}
+    <AppointmentLocationDetails appointment={appointment} />
   </Stack>
 }
