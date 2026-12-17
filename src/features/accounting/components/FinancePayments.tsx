@@ -8,7 +8,7 @@ import type { FinanceFilters, FinancePayment } from '../types/finance'
 import { FinancePaymentDialog } from './FinancePaymentDialog'
 import { FinanceHistoryDialog } from './FinanceHistoryDialog'
 import { AccountingPagination } from './AccountingPagination'
-import { formatAmount } from '../utils/accounting-format'
+import { FinanceTransactionAmount } from './FinanceTransactionAmount'
 
 export function FinancePayments() {
   const [filters, setFilters] = useState<FinanceFilters>({ page: 1, pageSize: 25 })
@@ -22,12 +22,12 @@ export function FinancePayments() {
       {can('contabilidad:create') && <Button variant="contained" onClick={() => setEditing('expense')}>Registrar gasto</Button>}
     </Stack>
     <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
-      {!query.data?.items.length ? <EmptyState message="No hay movimientos en este período." /> : <TableContainer component={Paper} variant="outlined"><Table size="small" sx={{ minWidth: 850 }}>
-        <TableHead><TableRow>{['Fecha / concepto', 'Tipo', 'USD', 'Bs', 'Tasa Bs/USD', 'Equivalente USD', 'Acciones'].map((label) => <TableCell key={label}>{label}</TableCell>)}</TableRow></TableHead>
+      {!query.data?.items.length ? <EmptyState message="No hay movimientos en este período." /> : <TableContainer component={Paper} variant="outlined"><Table size="small" sx={{ minWidth: 650 }}>
+        <TableHead><TableRow>{['Fecha / concepto', 'Tipo', 'Monto pagado', 'Acciones'].map((label) => <TableCell key={label}>{label}</TableCell>)}</TableRow></TableHead>
         <TableBody>{query.data.items.map((p) => <TableRow key={p.id}>
-          <TableCell><Typography sx={{ fontWeight: 600 }}>{p.concept}</Typography><Typography variant="caption">{p.paymentDate} · {p.paymentMethodName}</Typography></TableCell>
+          <TableCell><Typography sx={{ fontWeight: 600 }}>{p.concept}</Typography><Typography variant="caption">{p.paymentDate} · {p.paymentMethodName}{p.paymentReference ? ` · Ref. ${p.paymentReference}` : ''}</Typography></TableCell>
           <TableCell><Chip size="small" label={p.voided ? 'Anulado' : p.kind === 'expense' ? 'Gasto' : p.kind === 'sale' ? 'Producto / servicio' : 'Cita'} /></TableCell>
-          <TableCell>{formatAmount(p.usdAmount)}</TableCell><TableCell>{formatAmount(p.bsAmount)}</TableCell><TableCell>{p.rate ?? '—'}</TableCell><TableCell>{formatAmount(p.creditedUsd)}</TableCell>
+          <TableCell><FinanceTransactionAmount {...p} /></TableCell>
           <TableCell><Stack direction="row">{!p.voided && can('contabilidad:update') && <Button onClick={() => setEditing(p)}>Editar</Button>}<Button onClick={() => setHistory(p.id)}>Historial{p.version > 1 ? ` (${p.version})` : ''}</Button></Stack></TableCell>
         </TableRow>)}</TableBody>
       </Table></TableContainer>}

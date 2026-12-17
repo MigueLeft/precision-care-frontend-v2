@@ -61,3 +61,26 @@ export interface FinanceReport {
   receivables: { amount: number; count: number; unpricedCount: number }
 }
 export interface FinanceList<T> { items: T[]; total: number; page: number; pageSize: number }
+export interface FinanceReceipt {
+  id: number
+  paymentDate: string
+  usdAmount: number
+  bsAmount: number
+  rate: number | null
+  creditedUsd: number
+  paymentMethodName: string | null
+  paymentReference: string | null
+  voided: boolean
+  version: number
+}
+export interface FinancePaymentContext {
+  chargeId: number | null
+  totalUsd: number | null
+  collectedUsd: number
+  balanceUsd: number | null
+  payable: boolean
+  payments: FinanceReceipt[]
+  paymentCount: number
+  page: number
+  pageSize: number
+}

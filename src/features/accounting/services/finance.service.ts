@@ -1,7 +1,10 @@
 import { api } from '@/utils/api'
-import type { FinanceCatalog, FinanceCatalogPayload, FinanceCharge, FinanceFilters, FinanceList, FinancePayment, FinancePaymentPayload, FinanceRevision, FinanceReport } from '../types/finance'
+import type { FinanceCatalog, FinanceCatalogPayload, FinanceCharge, FinanceFilters, FinanceList, FinancePayment, FinancePaymentContext, FinancePaymentPayload, FinanceRevision, FinanceReport } from '../types/finance'
 
 const url = '/accounting/ledger'
+export async function fetchPaymentContext(scope: 'appointments' | 'charges', id: number, page: number) {
+  return (await api.get<FinancePaymentContext>(`${url}/${scope}/${id}/payment-context`, { params: { page, pageSize: 5 } })).data
+}
 export async function fetchFinanceCatalogs(scope: 'accounting' | 'catalogs' = 'accounting') { return (await api.get<{ items: FinanceCatalog[] }>(scope === 'catalogs' ? '/catalogs/finance' : `${url}/catalogs`)).data.items }
 export async function saveFinanceCatalog(id: number | undefined, payload: FinanceCatalogPayload) {
   return id === undefined ? api.post(`${url}/catalogs`, payload) : api.patch(`${url}/catalogs/${id}`, payload)

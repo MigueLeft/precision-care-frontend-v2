@@ -27,7 +27,7 @@ export function FinanceSales() {
         <TableBody>{query.data.items.map((c) => <TableRow key={c.id}>
           <TableCell><Typography sx={{ fontWeight: 600 }}>{c.concept}</Typography><Typography variant="caption">{c.patientName}</Typography></TableCell>
           <TableCell>{formatAmount(c.totalUsd)}</TableCell><TableCell>{formatAmount(c.collectedUsd)}</TableCell><TableCell sx={{ fontWeight: 600 }}>{formatAmount(c.balanceUsd)}</TableCell>
-          <TableCell>{c.balanceUsd != null && c.balanceUsd > 0 && can('contabilidad:create') && <Button onClick={() => setPaying(c)}>Registrar abono</Button>}</TableCell>
+          <TableCell><Button onClick={() => setPaying(c)}>{c.balanceUsd != null && c.balanceUsd > 0 && can('contabilidad:create') ? 'Pagar / abonar' : 'Ver pagos'}</Button></TableCell>
         </TableRow>)}</TableBody>
       </Table></TableContainer>}
       <AccountingPagination {...pagination} total={query.data?.total ?? 0} label="Cuentas por página" onChange={setPagination} />

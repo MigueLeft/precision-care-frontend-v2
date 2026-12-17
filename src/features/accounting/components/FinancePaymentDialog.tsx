@@ -8,10 +8,16 @@ import { prepareAppointmentCharge, saveFinancePayment } from '../services/financ
 import { financePaymentFormSchema, type FinancePaymentFormValues } from '../schemas/finance.schema'
 import type { FinancePayment } from '../types/finance'
 import { FinanceCurrencyFields } from './FinanceCurrencyFields'
+import { ChargePaymentDialog } from './ChargePaymentDialog'
 import { formatAmount } from '../utils/accounting-format'
 
 type Props = { onClose: () => void; chargeId?: number; appointmentId?: number; concept?: string; balance?: number | null; payment?: FinancePayment }
-export function FinancePaymentDialog({ onClose, chargeId, appointmentId, concept, balance, payment }: Props) {
+export function FinancePaymentDialog(props: Props) {
+  if (!props.payment && (props.appointmentId || props.chargeId)) return <ChargePaymentDialog {...props} />
+  return <ManualFinancePaymentDialog {...props} />
+}
+
+function ManualFinancePaymentDialog({ onClose, chargeId, appointmentId, concept, balance, payment }: Props) {
   const fullScreen = useMediaQuery(useTheme().breakpoints.down('sm'))
   const methods = usePaymentMethods('accounting')
   const catalogs = useFinanceCatalogs()
