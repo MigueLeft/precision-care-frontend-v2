@@ -9,14 +9,17 @@ export function SpecialistLegend({ specialists, selectedId, onSelect, statuses, 
   const { data: saved } = useCalendarColors()
   const colors = saved ?? DEFAULT_CALENDAR_COLORS
   const keys = Object.keys(colors) as AppointmentStatus[]
-  return <Stack spacing={1.5}>
-    {specialists.length > 0 && <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }} role="group" aria-label="Filtrar por especialista">
-      <Typography variant="caption" color="text.secondary">Especialista</Typography>
+  return <Stack spacing={3}>
+    {specialists.length > 0 && <Stack spacing={1.5} role="group" aria-label="Filtrar por especialista">
+      <Typography variant="caption" sx={{ fontWeight: 600 }}>Especialista</Typography>
+      <Stack direction="row" spacing={1.5} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', rowGap: 1.5 }}>
       <Chip label="Todos los especialistas" color={selectedId === '' ? 'primary' : 'default'} variant={selectedId === '' ? 'filled' : 'outlined'} aria-pressed={selectedId === ''} onClick={() => onSelect('')} />
       {specialists.map((specialist) => <Chip key={specialist.id} label={`${specialist.name} ${specialist.lastName}`} variant={selectedId === specialist.id ? 'filled' : 'outlined'} color={selectedId === specialist.id ? 'primary' : 'default'} aria-pressed={selectedId === specialist.id} onClick={() => onSelect(selectedId === specialist.id ? '' : specialist.id)} />)}
+      </Stack>
     </Stack>}
-    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }} role="group" aria-label="Filtrar por estado de cita">
-      <Typography variant="caption" color="text.secondary">Estados</Typography>
+    <Stack spacing={1.5} role="group" aria-label="Filtrar por estado de cita">
+      <Typography variant="caption" sx={{ fontWeight: 600 }}>Estados de la cita</Typography>
+      <Stack direction="row" spacing={1.5} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', rowGap: 1.5 }}>
       <Chip size="small" label="Todos los estados" aria-pressed={statuses.length === keys.length} variant="outlined" onClick={() => onStatusesChange(keys)} />
       <Chip size="small" label="Ninguno" aria-pressed={!statuses.length} variant="outlined" onClick={() => onStatusesChange([])} />
       {keys.map((status) => {
@@ -25,6 +28,7 @@ export function SpecialistLegend({ specialists, selectedId, onSelect, statuses, 
           onClick={() => onStatusesChange(active ? statuses.filter((item) => item !== status) : [...statuses, status])}
           variant={active ? 'filled' : 'outlined'} sx={(theme) => ({ bgcolor: active ? colors[status] : 'background.paper', borderColor: colors[status], color: active ? theme.palette.getContrastText(colors[status]) : 'text.primary', '& .MuiChip-icon': { color: 'inherit' } })} />
       })}
+      </Stack>
     </Stack>
   </Stack>
 }

@@ -23,7 +23,7 @@ export function FinanceCatalogsTab() {
     <Typography variant="h2">Catálogos de contabilidad</Typography>
     <Tabs value={tab} onChange={(_, v: number) => setTab(v)} variant="scrollable" scrollButtons="auto">{tabs.map((item) => <Tab key={item.kind} label={item.label} />)}</Tabs>
     <Typography color="text.secondary">Los cambios del catálogo se aplican a nuevos registros. Los movimientos conservan los valores utilizados.</Typography>
-    {can('catalogos:create') && <Button variant="contained" sx={{ alignSelf: 'flex-start' }} onClick={() => setEditing('new')}>Agregar</Button>}
+    {can('catalogos:create') && <Button variant="contained" size="small" sx={{ alignSelf: 'flex-start', height: 40, minHeight: 40, maxHeight: 40, px: 2, flexShrink: 0 }} onClick={() => setEditing('new')}>Crear concepto</Button>}
     <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error}>
       {!items.length && <EmptyState message="Todavía no hay conceptos en este catálogo." />}
       {items.map((item) => <Paper key={item.id} variant="outlined" sx={{ p: 2 }}><Stack spacing={1} direction={{ xs: 'column', sm: 'row' }} sx={{ alignItems: { sm: 'center' } }}>

@@ -25,6 +25,7 @@ export function StatusFilterSelect({ value, onChange }: StatusFilterSelectProps)
   return (
     <Autocomplete
       multiple
+      filterSelectedOptions
       disableCloseOnSelect
       options={STATUS_KEYS}
       value={value}

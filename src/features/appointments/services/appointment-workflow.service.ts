@@ -2,7 +2,7 @@ import { api } from '@/utils/api'
 import type { PatientPending } from '@/features/workflow-settings'
 import type { Appointment, AppointmentStatus } from '../types'
 export interface AppointmentNote { id: number; content: string; sharedWithSpecialist: boolean; createdAt: string; updatedAt: string; createdBy: number; authorName: string }
-export interface AppointmentReschedule { previousStatus: AppointmentStatus | null; status: AppointmentStatus | null; id: number; previousStartAtUtc: string; previousEndAtUtc: string; previousTimezone: string; startAtUtc: string; endAtUtc: string; originTimezone: string; reason: string; createdAt: string; authorName: string }
+export interface AppointmentReschedule { appointmentId: number; newAppointmentId: number | null; previousStatus: AppointmentStatus | null; status: AppointmentStatus | null; id: number; previousStartAtUtc: string; previousEndAtUtc: string; previousTimezone: string; startAtUtc: string; endAtUtc: string; originTimezone: string; reason: string; createdAt: string; authorName: string }
 export interface AppointmentWorkflow { reschedules: AppointmentReschedule[]; notes: AppointmentNote[]; pendingItems: PatientPending[] }
 export interface NoteInput { content: string; sharedWithSpecialist: boolean }
 export interface RescheduleInput { status: 'rescheduled_by_patient' | 'rescheduled_by_clinic' | 'no_show'; startAtUtc: string; endAtUtc: string; originTimezone: string; reason: string; note?: NoteInput }

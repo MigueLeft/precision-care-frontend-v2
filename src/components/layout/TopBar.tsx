@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Box, Stack, Typography, IconButton, ButtonGroup, Button } from '@mui/material'
-import { Link } from '@tanstack/react-router'
+import { Box, Stack, IconButton, ButtonGroup, Button } from '@mui/material'
+import { AppBreadcrumbs } from './AppBreadcrumbs'
 import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined'
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined'
 import { useBreadcrumbs } from '@/hooks/useBreadcrumbs'
@@ -26,26 +26,7 @@ export function TopBar() {
         bgcolor: 'background.paper',
       }}
     >
-      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0, overflowWrap: 'anywhere' }}>
-        {breadcrumbs.map((crumb, index) => (
-          <Stack key={crumb.label} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-            {index > 0 && (
-              <Typography sx={{ color: 'text.secondary', fontSize: '14px' }}>{'>'}</Typography>
-            )}
-            {crumb.to ? (
-              <Link to={crumb.to} style={{ textDecoration: 'none' }}>
-                <Typography sx={{ fontSize: '14px', color: 'text.secondary' }}>
-                  {crumb.label}
-                </Typography>
-              </Link>
-            ) : (
-              <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'text.primary' }}>
-                {crumb.label}
-              </Typography>
-            )}
-          </Stack>
-        ))}
-      </Stack>
+      <AppBreadcrumbs items={breadcrumbs} />
 
       <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'flex-end', flexShrink: 0 }}>
         <ButtonGroup size="small" aria-label="Idioma">

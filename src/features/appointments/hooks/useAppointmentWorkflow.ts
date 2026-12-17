@@ -10,9 +10,9 @@ export function useAppointmentWorkflow(id: number) {
 }
 export function useRescheduleAppointment(id: number, onSuccess: () => void) {
   const client = useQueryClient()
-  return useMutation({ mutationFn: (input: RescheduleInput) => rescheduleAppointment(id, input), onSuccess: async () => {
+  return useMutation({ mutationFn: (input: RescheduleInput) => rescheduleAppointment(id, input), onSuccess: async (appointment) => {
     await Promise.all([client.invalidateQueries({ queryKey: appointmentsKeys.all }), client.invalidateQueries({ queryKey: ['appointment-workflow'] }), client.invalidateQueries({ queryKey: ['accounting'] })])
-    toast.success('Cita reprogramada; se conservó su historial')
+    toast.success(`Se creó la cita #${appointment.id}. La anterior quedó como No asistió.`)
     onSuccess()
   }, onError: (error) => toast.error(getApiErrorMessage(error, 'No se pudo reprogramar la cita')) })
 }

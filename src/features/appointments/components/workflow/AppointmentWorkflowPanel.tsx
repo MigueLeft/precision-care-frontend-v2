@@ -20,6 +20,7 @@ export function AppointmentWorkflowPanel({ appointment }: { appointment: Appoint
           <Divider /><Typography variant="h3">Historial de reprogramaciones</Typography>
           {query.data.reschedules.map((change) => <Paper key={change.id} variant="outlined" sx={{ p: 1.5 }}><Stack spacing={1}>
             <Typography variant="caption" color="text.secondary">{change.authorName} · {new Date(change.createdAt).toLocaleString('es-VE')}</Typography>
+            {change.newAppointmentId && <Typography variant="body2" sx={{ fontWeight: 600 }}>Cita original #{change.appointmentId}: No asistió · Nueva cita #{change.newAppointmentId}</Typography>}
             <Typography variant="body2">Anterior: {schedule(change.previousStartAtUtc, change.previousEndAtUtc, change.previousTimezone)}</Typography>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>Nuevo: {schedule(change.startAtUtc, change.endAtUtc, change.originTimezone)}</Typography>
             <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>Motivo: {change.reason}</Typography>

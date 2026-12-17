@@ -1,8 +1,9 @@
-import { Button, Chip, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material'
+import { Button, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material'
 import { useCan } from '@/features/identity'
 import { EmptyState } from '@/components/EmptyState'
 import type { AccountingAppointment } from '../types'
-import { formatAmount, formatPaymentDate } from '../utils/accounting-format'
+import { formatAmount } from '../utils/accounting-format'
+import { AppointmentPaymentStatus } from './AppointmentPaymentStatus'
 
 type Props = { appointments: AccountingAppointment[]; onPay: (a: AccountingAppointment) => void; onPrice: (a: AccountingAppointment) => void; onVoid: (a: AccountingAppointment) => void }
 export function AccountingTable({ appointments, onPay, onPrice }: Props) {
@@ -22,12 +23,7 @@ export function AccountingTable({ appointments, onPay, onPrice }: Props) {
               <TableCell>{a.discountPercent} %</TableCell>
               <TableCell sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatAmount(a.total)}</TableCell>
               <TableCell>
-                <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-                  <Chip size="small" label={a.balanceUsd === 0 ? 'Pagada' : a.collectedUsd > 0 ? 'Abono parcial' : 'Por pagar'} color={a.balanceUsd === 0 ? 'success' : 'warning'} />
-                  {a.paidAt && <><Chip size="small" variant="outlined" label={a.paymentMethodName} sx={{ borderColor: a.paymentMethodColor, borderLeftWidth: 5 }} /><Typography variant="caption">{a.paymentDate ? formatPaymentDate(a.paymentDate) : new Date(a.paidAt).toLocaleDateString('es-VE')}</Typography></>}
-                  {a.paidAt && a.paymentReference && <Typography variant="caption">Ref. {a.paymentReference}</Typography>}
-                  {excluded && <Typography variant="caption" color="text.secondary">{a.status === 'no_show' ? 'No asistió' : 'Cancelada'} · excluida de cuentas por cobrar</Typography>}
-                </Stack>
+                <AppointmentPaymentStatus appointment={a} />
               </TableCell>
               <TableCell>
                 <Stack direction="row" spacing={1}>
