@@ -1,4 +1,5 @@
 import { Controller, type UseFormReturn } from 'react-hook-form'
+import { NumberTextField } from '@/components/ui/NumberTextField'
 import { MenuItem, Stack, TextField, Typography } from '@mui/material'
 import type { FinancePaymentFormValues } from '../schemas/finance.schema'
 import { useFinanceCurrency } from '../hooks/useFinanceCurrency'
@@ -15,7 +16,7 @@ export function FinanceCurrencyFields({ form, disabled, balance, methods, settle
     ((v.usdAmount > 0 && m.id === v.usdPaymentMethodId) || (v.bsAmount > 0 && m.id === v.bsPaymentMethodId)))
   const numeric = (name: 'usdAmount' | 'bsAmount' | 'bsEquivalentUsd', label: string, locked = false) =>
     <Controller name={name} control={form.control} render={({ field, fieldState }) =>
-      <TextField {...field} type="number" label={label} onChange={e => state.amount(name, Number(e.target.value))}
+      <NumberTextField {...field} label={label} onChange={e => state.amount(name, Number(e.target.value))}
         error={!!fieldState.error} helperText={fieldState.error?.message} disabled={disabled || locked}
         slotProps={{ htmlInput: { min: 0, step: '0.01' } }} />} />
   const method = (name: 'usdPaymentMethodId' | 'bsPaymentMethodId', label: string) =>
@@ -42,7 +43,7 @@ export function FinanceCurrencyFields({ form, disabled, balance, methods, settle
     {v.currency !== 'usd' && <Stack spacing={2}>
       {numeric('bsEquivalentUsd', 'Monto USD a convertir en Bs', state.full)}
       <Controller name="rate" control={form.control} render={({ field, fieldState }) =>
-        <TextField {...field} value={field.value ?? ''} type="number" label="Tasa aplicada (Bs por USD)"
+        <NumberTextField {...field} value={field.value ?? ''} label="Tasa aplicada (Bs por USD)"
           onChange={e => state.rate(e.target.value === '' ? null : Number(e.target.value))} disabled={disabled}
           error={!!fieldState.error} helperText={fieldState.error?.message ?? 'Tasa manual guardada en este movimiento.'}
           slotProps={{ htmlInput: { min: 0, step: '0.000001' } }} />} />

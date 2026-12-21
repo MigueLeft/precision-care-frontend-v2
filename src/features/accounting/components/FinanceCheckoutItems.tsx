@@ -1,4 +1,5 @@
 import { Controller, useFieldArray, useWatch, type UseFormReturn } from 'react-hook-form'
+import { NumberTextField } from '@/components/ui/NumberTextField'
 import { Alert, Button, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material'
 import type { FinancePaymentFormValues } from '../schemas/finance.schema'
 import type { FinanceCatalog, FinanceCheckoutContext } from '../types/finance'
@@ -37,11 +38,11 @@ export function FinanceCheckoutItems({ form, context, catalogs, disabled }: Prop
         <Typography sx={{ fontWeight: 600 }}>{catalogs.find(c => c.id === item.catalogId)?.name ?? 'Concepto adicional'}</Typography>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <Controller name={`items.${index}.quantity`} control={form.control} render={({ field, fieldState }) =>
-            <TextField {...field} label="Cantidad" type="number" fullWidth disabled={disabled}
+            <NumberTextField {...field} label="Cantidad" fullWidth disabled={disabled}
               onChange={e => field.onChange(Number(e.target.value))} error={!!fieldState.error} helperText={fieldState.error?.message}
               slotProps={{ htmlInput: { min: 1, max: 9999, step: 1 } }} />} />
           <Controller name={`items.${index}.unitPriceUsd`} control={form.control} render={({ field, fieldState }) =>
-            <TextField {...field} label="Precio unitario USD" type="number" fullWidth disabled={disabled}
+            <NumberTextField {...field} label="Precio unitario USD" fullWidth disabled={disabled}
               onChange={e => field.onChange(Number(e.target.value))} error={!!fieldState.error} helperText={fieldState.error?.message}
               slotProps={{ htmlInput: { min: 0, step: '0.01' } }} />} />
         </Stack>
