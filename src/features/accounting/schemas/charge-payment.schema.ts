@@ -12,7 +12,7 @@ const draft = z.object({
   rate: financePaymentFormSchema.shape.rate,
   rateCatalogId: z.number().int().positive().nullable(),
   overrideBs: money.nullable(),
-  paymentMethodId: financePaymentFormSchema.shape.paymentMethodId,
+  paymentMethodId: z.number().int().positive('Selecciona un método de pago.'),
   paymentDate: financePaymentFormSchema.shape.paymentDate,
   paymentReference: financePaymentFormSchema.shape.paymentReference,
 })

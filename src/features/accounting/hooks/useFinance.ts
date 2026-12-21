@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from '@/utils/toast'
 import { getApiErrorMessage } from '@/utils/get-api-error-message'
-import { fetchFinanceCatalogs, fetchFinanceCharges, fetchFinanceHistory, fetchFinancePayments, fetchFinanceReport, fetchPaymentContext } from '../services/finance.service'
+import { fetchFinanceCatalogs, fetchFinanceCharges, fetchFinanceHistory, fetchFinancePayments, fetchFinanceReport, fetchPaymentContext, fetchFinanceCheckout } from '../services/finance.service'
 import type { FinanceFilters } from '../types/finance'
 
 export function useFinanceCatalogs(scope: 'accounting' | 'catalogs' = 'accounting') { return useQuery({ queryKey: ['accounting', 'finance-catalogs', scope], queryFn: () => fetchFinanceCatalogs(scope) }) }
@@ -19,4 +19,8 @@ export function useFinanceMutation<T>(mutationFn: (payload: T) => Promise<unknow
     toast.success(message)
     await onSuccess()
   }, onError: (error) => toast.error(getApiErrorMessage(error, 'No se pudo guardar el movimiento.')) })
+}
+
+export function useFinanceCheckout(target: { chargeId?: number; appointmentId?: number }, enabled = true) {
+  return useQuery({ queryKey: ['accounting', 'checkout', target], queryFn: () => fetchFinanceCheckout(target), enabled, refetchOnWindowFocus: false, refetchOnReconnect: false, refetchOnMount: 'always' })
 }

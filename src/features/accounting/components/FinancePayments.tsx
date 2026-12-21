@@ -27,7 +27,9 @@ export function FinancePayments({ voidedOnly = false }: { voidedOnly?: boolean }
       {!query.data?.items.length ? <EmptyState message="No hay movimientos en este período." /> : <TableContainer component={Paper} variant="outlined"><Table size="small" sx={{ minWidth: 650 }}>
         <TableHead><TableRow>{['Fecha / concepto', 'Tipo', 'Monto pagado', 'Acciones'].map((label) => <TableCell key={label}>{label}</TableCell>)}</TableRow></TableHead>
         <TableBody>{query.data.items.map((p) => <TableRow key={p.id}>
-          <TableCell><Typography sx={{ fontWeight: 600 }}>{p.concept}</Typography><Typography variant="caption">{p.paymentDate} · {p.paymentMethodName}{p.paymentReference ? ` · Ref. ${p.paymentReference}` : ''}</Typography></TableCell>
+          <TableCell><Typography sx={{ fontWeight: 600 }}>{p.concept}</Typography><Typography variant="caption">{p.paymentDate}{p.paymentReference ? ` · Ref. ${p.paymentReference}` : ''}</Typography>
+            {p.usdAmount > 0 && <Typography variant="caption" sx={{ display: 'block' }}>USD · {p.usdPaymentMethodName ?? p.paymentMethodName ?? '—'}</Typography>}
+            {p.bsAmount > 0 && <Typography variant="caption" sx={{ display: 'block' }}>Bs · {p.bsPaymentMethodName ?? p.paymentMethodName ?? '—'}</Typography>}</TableCell>
           <TableCell><Chip size="small" label={p.voided ? 'Anulado' : p.kind === 'expense' ? 'Gasto' : p.kind === 'sale' ? 'Producto / servicio' : 'Cita'} /></TableCell>
           <TableCell><FinanceTransactionAmount {...p} /></TableCell>
           <TableCell><Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap' }}>{!p.voided && can('contabilidad:update') && <Button onClick={() => setEditing(p)}>Editar</Button>}{!p.voided && can('contabilidad:delete') && <Button color="error" onClick={() => setVoiding(p)}>Anular</Button>}<Button onClick={() => setHistory(p.id)}>Historial{p.version > 1 ? ` (${p.version})` : ''}</Button></Stack></TableCell>

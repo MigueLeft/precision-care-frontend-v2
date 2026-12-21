@@ -27,13 +27,18 @@ export interface FinancePaymentPayload {
   rate: number | null
   rateCatalogId?: number | null
   paymentReference?: string
-  paymentMethodId: number
+  paymentMethodId?: number | null
+  usdPaymentMethodId?: number | null
+  bsPaymentMethodId?: number | null
   paymentDate: string
 }
 export interface FinancePayment extends FinancePaymentPayload {
   id: number
   creditedUsd: number
   paymentMethodName: string | null
+  usdPaymentMethodName?: string | null
+  bsPaymentMethodName?: string | null
+  settlementMode?: 'partial' | 'full' | null
   version: number
   voided: boolean
   kind: 'expense' | 'appointment' | 'sale'
@@ -61,6 +66,36 @@ export interface FinanceReport {
   receivables: { amount: number; count: number; unpricedCount: number }
 }
 export interface FinanceList<T> { items: T[]; total: number; page: number; pageSize: number }
+
+export interface FinanceChargeItem {
+  id: number
+  catalogId: number
+  name: string
+  kind: 'product' | 'service'
+  quantity: number
+  unitPriceUsd: number
+}
+export interface FinanceCheckoutContext {
+  payable: boolean
+  chargeId: number | null
+  appointmentId: number | null
+  version: number | null
+  concept: string
+  baseTotalUsd: number | null
+  totalUsd: number | null
+  collectedUsd: number
+  balanceUsd: number | null
+  items: FinanceChargeItem[]
+}
+export interface FinanceCheckoutPayload extends FinancePaymentPayload {
+  appointmentId: number | null
+  version: number | null
+  expectedBalance: number
+  idempotencyKey: string
+  settlementMode: 'partial' | 'full'
+  items: { catalogId: number; quantity: number; unitPriceUsd: number }[]
+}
+
 export interface FinanceReceipt {
   id: number
   paymentDate: string
